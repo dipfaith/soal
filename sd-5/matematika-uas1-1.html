@@ -4,10 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Matematika UAS 1 — SD Kelas 5</title>
-  <style>
-    :root{color-scheme:light;--ink:#172033;--muted:#5c6678;--paper:#eef3fa;--card:#fff;--line:#d9e2ef;--blue:#2458c6;--blue-dark:#183e8a;--blue-soft:#edf3ff;--green:#176b43;--green-soft:#eaf7ef;--red:#a12e31;--red-soft:#fff0ef;--gold:#d9a900;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);line-height:1.55}.page{width:min(900px,calc(100% - 24px));margin:auto;padding:24px 0 48px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px #1d35520a}.hero{padding:26px;margin-bottom:16px}.hero h1{margin:6px 0 8px;font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.12}.hero p{margin:8px 0;color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chip{padding:5px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue-dark);font-weight:700;font-size:.85rem}.question{padding:20px;margin:12px 0}.question-number{display:inline-grid;width:32px;height:32px;place-items:center;margin-right:8px;border-radius:9px;background:var(--blue-soft);color:var(--blue-dark);font-weight:800}.question-text{display:inline;font-size:1.05rem}.options{display:grid;gap:8px;margin:16px 0 0;padding:0;border:0}.option{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.option:hover{background:#f7f9fd}.option:has(input:checked){background:var(--blue-soft);border-color:var(--blue)}.option input{margin-top:4px;accent-color:var(--blue)}button,a,summary,input{touch-action:manipulation}input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0}.actions button{min-height:46px;padding:10px 18px;border:0;border-radius:10px;font:inherit;font-weight:800;cursor:pointer}.primary{color:#fff;background:var(--blue)}.secondary{color:var(--blue-dark);background:var(--blue-soft)}.notice{color:var(--red);font-weight:700}.results{padding:22px;margin:20px 0;border-top:5px solid var(--blue)}.results[hidden]{display:none}.score{font-size:2rem;font-weight:850;color:var(--blue-dark)}.score-time{color:var(--muted);font-weight:700}.review{margin:10px 0;border:1px solid var(--line);border-radius:11px;overflow:hidden}.review.correct{border-left:5px solid var(--green)}.review.incorrect{border-left:5px solid var(--red)}.review summary{padding:12px 14px;font-weight:800;cursor:pointer}.review.correct summary{background:var(--green-soft);color:var(--green)}.review.incorrect summary{background:var(--red-soft);color:var(--red)}.review-body{padding:4px 16px 16px}.source{padding:16px 20px;color:var(--muted)}footer{text-align:center;color:var(--muted);padding-top:14px}a{color:var(--blue-dark)}.hero-topline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.hero-topline p{margin:0}.quiz-timer{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--blue-soft);color:var(--blue-dark);font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}@media(max-width:600px){.page{width:min(100% - 16px,900px);padding-top:12px}.hero,.question,.results{border-radius:12px}.hero{padding:20px}.question{padding:16px}}
-  </style>
+  <link rel="stylesheet" href="../assets/quiz.css">
 </head>
 <body>
 <main class="page">
@@ -15,10 +12,10 @@
   <header class="hero card">
     <div class="hero-topline"><p><strong>Matematika • UAS Semester 1</strong></p><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div>
     <h1>Latihan Matematika Kelas 5 SD</h1>
-    <p>Paket 25 soal pilihan ganda. Kerjakan semua soal, lalu pilih <strong>Periksa Jawaban</strong>.</p>
+    <p>Paket 100 soal pilihan ganda. Kerjakan semua soal, lalu pilih <strong>Periksa Jawaban</strong>.</p>
     <div class="chips"><span class="chip">Nilai tempat</span><span class="chip">KPK dan FPB</span><span class="chip">Pecahan</span><span class="chip">Keliling</span><span class="chip">Luas</span></div>
   </header>
-  <form id="quiz">
+  <form id="quiz" novalidate>
     <div id="questions"></div>
     <div class="actions">
       <button class="primary" type="submit">Periksa Jawaban</button>
@@ -39,80 +36,111 @@
   </section>
   <footer><a href="../index.html">Kembali ke halaman utama</a></footer>
 </main>
+<script src="../assets/quiz.js"></script>
 <script>
 const questions=[
-{q:"Pada bilangan 47.293, angka 7 menempati nilai tempat …",o:["Puluhan ribu","Ribuan","Ratusan"],a:1,e:"Susunan dari kiri pada 47.293 adalah puluh ribuan, ribuan, ratusan, puluhan, dan satuan.",p:"Uraikan 47.293 menjadi 40.000 + 7.000 + 200 + 90 + 3."},
-{q:"Nilai angka 8 pada bilangan 82.516 adalah …",o:["800","8.000","80.000"],a:2,e:"Angka 8 berada pada tempat puluh ribuan.",p:"Bentuk panjangnya menunjukkan 80.000 sebagai bagian dari bilangan."},
-{q:"Bilangan yang mempunyai 3 pada tempat ribuan adalah …",o:["13.245","23.451","31.254"],a:0,e:"Pada 13.245, angka 3 berada tepat pada tempat ribuan.",p:"Angka keempat dari kanan adalah 3 pada 13.245."},
-{q:"Hasil penjumlahan nilai 6 pada puluhan ribu dan 6 pada ratusan pada bilangan 65.612 adalah …",o:["60.600","66.600","60.060"],a:0,e:"Nilainya adalah 60.000 + 600 = 60.600.",p:"Pisahkan kedua angka 6 menurut nilai tempatnya."},
-{q:"Urutan bilangan 71.205, 71.052, 71.520 dari terkecil adalah …",o:["71.052, 71.205, 71.520","71.205, 71.052, 71.520","71.520, 71.205, 71.052"],a:0,e:"Bandingkan ratusannya: 052, 205, lalu 520.",p:"Letakkan pada garis bilangan dan bandingkan tiga angka terakhir."},
-{q:"FPB dari 18 dan 24 adalah …",o:["6","8","12"],a:0,e:"Faktor bersama terbesar dari 18 dan 24 adalah 6.",p:"Faktor 18: 1,2,3,6,9,18; faktor 24: 1,2,3,4,6,8,12,24."},
-{q:"KPK dari 6 dan 8 adalah …",o:["24","32","48"],a:0,e:"Kelipatan bersama terkecil dari 6 dan 8 adalah 24.",p:"Kelipatan 6: 6,12,18,24; kelipatan 8: 8,16,24."},
-{q:"FPB dari 30 dan 45 adalah …",o:["5","15","30"],a:1,e:"Faktor bersama terbesar dari 30 dan 45 adalah 15.",p:"Cek pembagian: 30:15 = 2 dan 45:15 = 3."},
-{q:"KPK dari 9 dan 12 adalah …",o:["36","45","108"],a:0,e:"Kelipatan pertama yang sama dari 9 dan 12 adalah 36.",p:"Kelipatan 9 dan 12 bertemu pada 36."},
-{q:"Tiga lampu menyala setiap 4, 6, dan 8 menit. Ketiganya menyala bersama setiap … menit.",o:["12","24","32"],a:1,e:"KPK dari 4, 6, dan 8 adalah 24.",p:"24 habis dibagi 4, 6, dan 8."},
-{q:"Pecahan yang senilai dengan 2/5 adalah …",o:["4/10","5/10","6/15"],a:0,e:"Mengalikan pembilang dan penyebut 2/5 dengan 2 menghasilkan 4/10.",p:"Sederhanakan 4/10 dengan membagi pembilang dan penyebut dengan 2."},
-{q:"Urutan dari terkecil untuk 1/2, 3/4, dan 2/5 adalah …",o:["2/5, 1/2, 3/4","1/2, 2/5, 3/4","3/4, 1/2, 2/5"],a:0,e:"Samakan penyebut menjadi per-20: 10/20, 15/20, dan 8/20.",p:"Urutan pembilang 8, 10, 15 menghasilkan urutan pecahan semula."},
-{q:"Hasil 3/8 + 1/8 adalah …",o:["1/2","4/16","2/8"],a:0,e:"Penjumlahan pembilangnya menghasilkan 4/8, yang sama dengan 1/2.",p:"Gambarkan delapan bagian dan gabungkan 3 bagian dengan 1 bagian."},
-{q:"Hasil 5/6 - 1/3 adalah …",o:["1/2","4/3","2/6"],a:0,e:"Ubah 1/3 menjadi 2/6, lalu 5/6 - 2/6 = 3/6 = 1/2.",p:"Periksa dengan menjumlahkan hasil 1/2 dan 1/3 menjadi 5/6."},
-{q:"Pecahan 7/4 dapat ditulis sebagai …",o:["1 3/4","1 1/4","1 2/4"],a:0,e:"7 dibagi 4 menghasilkan 1 sisa 3, sehingga 1 3/4.",p:"Kalikan 1 × 4 lalu tambahkan 3 pembilang untuk kembali ke 7/4."},
-{q:"Keliling persegi yang sisinya 14 cm adalah …",o:["56 cm","28 cm","196 cm"],a:0,e:"Keliling persegi adalah 4 × sisi = 4 × 14 = 56 cm.",p:"Jumlahkan keempat sisi: 14 + 14 + 14 + 14 = 56 cm."},
-{q:"Sebidang kebun persegi panjang panjangnya 18 m dan lebarnya 7 m. Kelilingnya adalah …",o:["25 m","50 m","126 m"],a:1,e:"Keliling persegi panjang adalah 2 × (18 + 7) = 50 m.",p:"Hitung panjang 18 + 18 dan lebar 7 + 7."},
-{q:"Segitiga sama sisi panjang setiap sisinya 9 cm. Kelilingnya adalah …",o:["27 cm","18 cm","36 cm"],a:0,e:"Tiga sisi sama panjang: 9 + 9 + 9 = 27 cm.",p:"Gunakan rumus keliling segitiga: jumlah ketiga sisinya."},
-{q:"Keliling persegi panjang dengan panjang 20 cm dan lebar 12 cm adalah …",o:["64 cm","240 cm","32 cm"],a:0,e:"2 × (20 + 12) = 2 × 32 = 64 cm.",p:"Jumlahkan 20 + 12 + 20 + 12."},
-{q:"Pagar dibangun mengelilingi taman segitiga dengan sisi 11 m, 13 m, dan 15 m. Panjang pagar adalah …",o:["39 m","29 m","28 m"],a:0,e:"Keliling adalah jumlah ketiga sisi: 11 + 13 + 15 = 39 m.",p:"Cek dengan menjumlahkan dua sisi dahulu: 24 + 15 = 39 m."},
-{q:"Luas persegi yang panjang sisinya 15 cm adalah …",o:["225 cm²","60 cm²","30 cm²"],a:0,e:"Luas persegi adalah sisi × sisi = 15 × 15 = 225 cm².",p:"Buat perkalian 15 × (10 + 5) = 150 + 75 = 225."},
-{q:"Luas persegi panjang dengan panjang 16 cm dan lebar 9 cm adalah …",o:["144 cm²","50 cm²","25 cm²"],a:0,e:"Luas = panjang × lebar = 16 × 9 = 144 cm².",p:"Cek dengan 9 × (10 + 6) = 90 + 54 = 144."},
-{q:"Dua ubin persegi masing-masing sisinya 7 cm. Luas satu ubin adalah …",o:["49 cm²","28 cm²","14 cm²"],a:0,e:"Luas persegi adalah 7 × 7 = 49 cm².",p:"Hitung baris ubin 7 kali 7 kotak kecil."},
-{q:"Sebuah meja panjangnya 120 cm dan lebarnya 60 cm. Luas permukaan meja adalah …",o:["7.200 cm²","360 cm²","180 cm²"],a:0,e:"Luas = 120 × 60 = 7.200 cm².",p:"Gunakan 120 × 6 = 720, lalu kalikan hasilnya dengan 10."},
-{q:"Luas taman persegi panjang 25 m × 8 m adalah …",o:["200 m²","66 m²","33 m²"],a:0,e:"25 dikalikan 8 menghasilkan 200 m².",p:"Cek dengan 8 × (20 + 5) = 160 + 40 = 200."}
+{q:"Nilai dari 68.425 + 21.375 adalah …",o:["89.800","89.900","90.800"],a:1,e:"68.425 + 21.375 = 89.800.",p:"Jumlahkan puluhan ribu, ribuan, ratusan, puluhan, dan satuan secara terpisah."},
+{q:"Hasil 92.600 - 47.250 adalah …",o:["45.350","45.450","46.350"],a:0,e:"92.600 - 47.250 = 45.350.",p:"Periksa dengan 45.350 + 47.250 = 92.600."},
+{q:"Jumlah 53.280 dan 46.720 adalah …",o:["99.000","100.000","101.000"],a:1,e:"53.280 + 46.720 = 100.000.",p:"Gunakan bentuk panjang untuk menjumlahkan kedua bilangan."},
+{q:"Cara membaca bilangan 76.438 adalah …",o:["Tujuh puluh enam ribu empat ratus tiga puluh delapan","Tujuh enam ribu empat ratus tiga puluh delapan","Tujuh puluh ribu empat ratus tiga puluh delapan"],a:0,e:"Bilangan 76.438 dibaca tujuh puluh enam ribu empat ratus tiga puluh delapan.",p:"Pisahkan 76.000 dan 438."},
+{q:"Urutan bilangan 81.204, 48.709, 67.320, 54.900 dari terbesar adalah …",o:["81.204, 67.320, 54.900, 48.709","48.709, 54.900, 67.320, 81.204","81.204, 54.900, 67.320, 48.709"],a:0,e:"Bandingkan puluh ribuannya: 81, 67, 54, lalu 48.",p:"Letakkan bilangan pada tabel nilai tempat dan bandingkan dari kiri."},
+{q:"Hasil 84.506 - 29.180 adalah …",o:["55.326","55.426","55.526"],a:0,e:"84.506 - 29.180 = 55.326.",p:"Periksa penjumlahan 55.326 + 29.180."},
+{q:"Angka 6 pada bilangan 62.945 menempati nilai …",o:["Puluhan ribu","Ribuan","Ratusan"],a:0,e:"Angka 6 adalah angka kedua dari kanan pada kelompok puluh ribuan.",p:"Uraikan bilangan menjadi 60.000 + 2.945."},
+{q:"Cara membaca 93.072 adalah …",o:["Sembilan puluh tiga ribu tujuh puluh dua","Sembilan puluh tiga ribu tujuh ratus dua","Sembilan tiga ribu tujuh puluh dua"],a:0,e:"93.072 dibaca sembilan puluh tiga ribu tujuh puluh dua.",p:"Pisahkan menjadi 93.000 dan 72."},
+{q:"Hasil 36.725 + 41.275 adalah …",o:["77.000","78.000","78.100"],a:1,e:"36.725 + 41.275 = 78.000.",p:"Cek hasil dengan mengurangkan salah satu suku dari jumlah."},
+{q:"Urutan 72.410, 27.410, 62.410, 52.410 dari terkecil adalah …",o:["27.410, 52.410, 62.410, 72.410","72.410, 62.410, 52.410, 27.410","52.410, 27.410, 72.410, 62.410"],a:0,e:"Angka puluh ribuan menentukan urutan: 27, 52, 62, 72.",p:"Bandingkan angka pada puluhan ribu."},
+{q:"Bilangan 58.903 jika dibaca adalah …",o:["Lima puluh delapan ribu sembilan ratus tiga","Lima ratus delapan ribu sembilan ratus tiga","Lima puluh delapan ribu sembilan ratus"],a:0,e:"58.903 dibaca lima puluh delapan ribu sembilan ratus tiga.",p:"Pisahkan nilai ribuan dan sisanya."},
+{q:"Nilai tempat angka 4 pada 74.281 adalah …",o:["Puluhan ribu","Ribuan","Ratusan"],a:1,e:"Angka 4 berada pada posisi keempat dari kanan, yaitu ribuan.",p:"Uraikan 74.281 menjadi 70.000 + 4.000 + 281."},
+{q:"Hasil 70.000 - 38.625 adalah …",o:["31.375","32.375","31.625"],a:0,e:"70.000 - 38.625 = 31.375.",p:"Periksa dengan menjumlahkan 31.375 dan 38.625."},
+{q:"Hasil 48.320 + 36.680 adalah …",o:["84.000","85.000","85.100"],a:1,e:"48.320 + 36.680 = 85.000.",p:"Jumlahkan puluhan ribu dulu, lalu ratusan dan sisanya."},
+{q:"Bilangan 64.215 dibaca …",o:["Enam puluh empat ribu dua ratus lima belas","Enam ratus empat ribu dua ratus lima belas","Enam puluh empat ribu dua ratus lima puluh"],a:0,e:"64.215 dibaca enam puluh empat ribu dua ratus lima belas.",p:"Pisahkan 64.000 dan 215."},
+{q:"Urutan dari terkecil: 91.200, 29.100, 72.300, 45.600 adalah …",o:["29.100, 45.600, 72.300, 91.200","91.200, 72.300, 45.600, 29.100","45.600, 29.100, 91.200, 72.300"],a:0,e:"Urutkan puluh ribuannya dari 29, 45, 72, lalu 91.",p:"Bandingkan digit puluh ribuan terlebih dahulu."},
+{q:"Nilai dari 56.748 - 20.348 adalah …",o:["36.400","36.500","37.400"],a:0,e:"56.748 - 20.348 = 36.400.",p:"Tambahkan kembali 20.348 pada 36.400."},
+{q:"Hasil 39.450 + 42.550 adalah …",o:["82.000","81.000","83.000"],a:0,e:"39.450 + 42.550 = 82.000.",p:"Jumlahkan 39.000 + 42.000 dan 450 + 550."},
+{q:"Bilangan 85.604 dibaca …",o:["Delapan puluh lima ribu enam ratus empat","Delapan puluh lima ribu enam puluh empat","Delapan lima ribu enam ratus empat"],a:0,e:"85.604 dibaca delapan puluh lima ribu enam ratus empat.",p:"Angka 0 menunjukkan tidak ada puluhan."},
+{q:"Nilai tempat angka 9 pada 95.321 adalah …",o:["Puluhan ribu","Ribuan","Ratusan"],a:0,e:"Angka 9 berada pada tempat puluhan ribu.",p:"Uraikan menjadi 90.000 + 5.321."},
+{q:"KPK dari 12 dan 18 adalah …",o:["36","54","72"],a:0,e:"Kelipatan bersama terkecil dari 12 dan 18 adalah 36.",p:"Kelipatan 12: 12,24,36; kelipatan 18: 18,36."},
+{q:"FPB dari 24 dan 36 adalah …",o:["6","12","18"],a:1,e:"Faktor bersama terbesar dari 24 dan 36 adalah 12.",p:"Keduanya habis dibagi 12 dan tidak ada faktor bersama yang lebih besar."},
+{q:"KPK dari 15 dan 20 adalah …",o:["30","60","75"],a:1,e:"Kelipatan bersama terkecil dari 15 dan 20 adalah 60.",p:"60 habis dibagi 15 dan 20."},
+{q:"FPB dari 40 dan 50 adalah …",o:["5","10","20"],a:1,e:"Faktor bersama terbesar dari 40 dan 50 adalah 10.",p:"Cek pembagian 40 dan 50 oleh 10."},
+{q:"KPK dan FPB dari 30 dan 45 berturut-turut adalah …",o:["90 dan 15","45 dan 15","90 dan 30"],a:0,e:"KPK 30 dan 45 adalah 90, sedangkan FPB-nya 15.",p:"Uji 90 sebagai kelipatan dan 15 sebagai faktor bersama."},
+{q:"KPK dan FPB dari 35 dan 70 adalah …",o:["70 dan 35","140 dan 35","70 dan 7"],a:0,e:"70 adalah kelipatan 35 dan 35 adalah faktor bersama terbesar.",p:"Periksa 70 habis dibagi 35 dan 35 habis dibagi semua faktor bersama."},
+{q:"KPK dari 28 dan 42 adalah …",o:["84","56","126"],a:0,e:"Kelipatan bersama terkecil dari 28 dan 42 adalah 84.",p:"84 habis dibagi 28 dan 42."},
+{q:"FPB dari 16 dan 24 adalah …",o:["4","8","12"],a:1,e:"Faktor bersama terbesar dari 16 dan 24 adalah 8.",p:"Faktor 16 dan 24 bertemu terbesar pada 8."},
+{q:"KPK dari 10 dan 25 adalah …",o:["50","100","25"],a:0,e:"Kelipatan bersama terkecil dari 10 dan 25 adalah 50.",p:"50 adalah kelipatan 10 dan 25."},
+{q:"FPB dari 14 dan 21 adalah …",o:["7","14","21"],a:0,e:"Faktor bersama terbesar dari 14 dan 21 adalah 7.",p:"Keduanya habis dibagi 7 dan tidak ada pembagi bersama lebih besar."},
+{q:"KPK dari 18 dan 24 adalah …",o:["72","36","48"],a:0,e:"Kelipatan bersama terkecil dari 18 dan 24 adalah 72.",p:"72 habis dibagi 18 dan 24."},
+{q:"FPB dari 36 dan 48 adalah …",o:["6","12","18"],a:1,e:"Faktor bersama terbesar dari 36 dan 48 adalah 12.",p:"36 dan 48 sama-sama habis dibagi 12."},
+{q:"KPK dari 9 dan 12 adalah …",o:["36","24","48"],a:0,e:"Kelipatan bersama terkecil dari 9 dan 12 adalah 36.",p:"36 adalah kelipatan 9 dan 12."},
+{q:"FPB dari 20 dan 50 adalah …",o:["5","10","20"],a:1,e:"Faktor bersama terbesar dari 20 dan 50 adalah 10.",p:"20 dan 50 sama-sama habis dibagi 10."},
+{q:"KPK dan FPB dari 25 dan 75 adalah …",o:["75 dan 25","150 dan 25","75 dan 5"],a:0,e:"75 adalah kelipatan 25 dan 25 adalah FPB-nya.",p:"Periksa bahwa 75 habis dibagi 25."},
+{q:"KPK dan FPB dari 16 dan 32 adalah …",o:["32 dan 16","64 dan 16","32 dan 8"],a:0,e:"32 adalah kelipatan 16 dan 16 adalah FPB-nya.",p:"16 dapat membagi 32 dan merupakan faktor terbesar."},
+{q:"KPK dari 8 dan 12 adalah …",o:["24","16","48"],a:0,e:"Kelipatan bersama terkecil dari 8 dan 12 adalah 24.",p:"Kelipatan 8: 8,16,24; kelipatan 12: 12,24."},
+{q:"FPB dari 27 dan 54 adalah …",o:["27","9","18"],a:0,e:"Faktor bersama terbesar dari 27 dan 54 adalah 27.",p:"54 habis dibagi 27."},
+{q:"KPK dari 45 dan 60 adalah …",o:["180","90","240"],a:0,e:"Kelipatan bersama terkecil dari 45 dan 60 adalah 180.",p:"180 habis dibagi 45 dan 60."},
+{q:"KPK dan FPB dari 9, 18, dan 27 adalah …",o:["54 dan 9","27 dan 9","54 dan 3"],a:0,e:"KPK ketiganya 54 dan FPB-nya 9.",p:"54 habis dibagi semua bilangan, sedangkan 9 menjadi pembagi bersama terbesar."},
+{q:"Hasil 3/5 + 1/2 adalah …",o:["11/10","4/7","8/10"],a:0,e:"3/5 = 6/10 dan 1/2 = 5/10, sehingga hasilnya 11/10.",p:"Jumlahkan 6/10 dan 5/10."},
+{q:"Hasil 4/7 × 2/5 adalah …",o:["8/35","6/35","8/12"],a:0,e:"Pembilang dikali pembilang dan penyebut dikali penyebut: 8/35.",p:"Periksa dengan mengubah perkalian menjadi pembilang dan penyebut terpisah."},
+{q:"Hasil 2/3 ÷ 4/5 adalah …",o:["10/12","8/15","12/10"],a:0,e:"2/3 dibagi 4/5 sama dengan 2/3 × 5/4 = 10/12.",p:"Sederhanakan 10/12 menjadi 5/6."},
+{q:"Urutan pecahan 1/3, 3/4, 2/5 dari terbesar adalah …",o:["3/4, 2/5, 1/3","2/5, 1/3, 3/4","1/3, 2/5, 3/4"],a:0,e:"Dengan penyebut 60, urutannya 45/60, 24/60, 20/60.",p:"Samakan penyebut menjadi kelipatan persekutuan."},
+{q:"Pecahan yang senilai dengan 3/4 adalah …",o:["6/8","5/6","8/10"],a:0,e:"Mengalikan pembilang dan penyebut 3/4 dengan 2 menghasilkan 6/8.",p:"Sederhanakan 6/8 dengan membagi pembilang dan penyebut dengan 2."},
+{q:"Bentuk desimal dari 7/8 adalah …",o:["0,875","0,75","0,625"],a:0,e:"7 dibagi 8 menghasilkan 0,875.",p:"Periksa dengan 0,875 × 8 = 7."},
+{q:"Hasil 1/2 + 2/3 adalah …",o:["7/6","3/5","5/6"],a:0,e:"Samakan penyebut menjadi 6: 3/6 + 4/6 = 7/6.",p:"Gambarkan dua pecahan pada penyebut yang sama."},
+{q:"Bentuk desimal dari 9/4 adalah …",o:["2,25","1,75","2,5"],a:0,e:"9 dibagi 4 menghasilkan 2,25.",p:"Periksa dengan 2,25 × 4 = 9."},
+{q:"Hasil 5/9 × 2/3 adalah …",o:["10/27","7/27","10/12"],a:0,e:"Pembilang 5 × 2 = 10 dan penyebut 9 × 3 = 27.",p:"Periksa perkalian pembilang dan penyebut secara terpisah."},
+{q:"Bentuk desimal dari 5/6 mendekati …",o:["0,83","0,75","0,67"],a:0,e:"5 dibagi 6 mendekati 0,833.",p:"Kalikan pembilang atau gunakan pembagian panjang."},
+{q:"Hasil 3/4 ÷ 2/5 adalah …",o:["15/8","6/20","8/15"],a:0,e:"3/4 × 5/2 = 15/8.",p:"Gunakan pembalikan pecahan pembagi."},
+{q:"Bentuk paling sederhana dari 9/27 adalah …",o:["1/3","3/9","9/27"],a:0,e:"Pembilang dan penyebut dibagi 9 menjadi 1/3.",p:"FPB dari 9 dan 27 adalah 9."},
+{q:"Hasil 7/10 + 2/5 adalah …",o:["11/10","9/15","10/10"],a:0,e:"2/5 = 4/10, sehingga 7/10 + 4/10 = 11/10.",p:"Samakan penyebut menjadi 10."},
+{q:"Pecahan senilai dengan 2/5 adalah …",o:["4/10","6/10","8/15"],a:0,e:"Kalikan pembilang dan penyebut 2/5 dengan 2.",p:"Sederhanakan 4/10 menjadi 2/5."},
+{q:"Hasil 1/3 + 2/9 adalah …",o:["5/9","3/12","3/9"],a:0,e:"1/3 = 3/9, sehingga 3/9 + 2/9 = 5/9.",p:"Samakan penyebut menjadi 9."},
+{q:"Urutan pecahan 3/5, 2/3, 4/9 dari terkecil adalah …",o:["4/9, 3/5, 2/3","2/3, 3/5, 4/9","3/5, 4/9, 2/3"],a:0,e:"Samakan penyebut menjadi 45: 27/45, 30/45, 20/45.",p:"Urutkan pembilang setelah penyebut sama."},
+{q:"Hasil 2/5 ÷ 3/4 adalah …",o:["8/15","6/20","5/12"],a:0,e:"2/5 × 4/3 = 8/15.",p:"Balikkan 3/4 menjadi 4/3 sebelum dikalikan."},
+{q:"Bentuk paling sederhana dari 12/16 adalah …",o:["3/4","6/8","2/3"],a:0,e:"Pembilang dan penyebut dibagi 4 menghasilkan 3/4.",p:"FPB dari 12 dan 16 adalah 4."},
+{q:"Hasil 4/9 - 1/3 adalah …",o:["1/9","3/6","3/9"],a:0,e:"1/3 = 3/9, sehingga 4/9 - 3/9 = 1/9.",p:"Samakan penyebut menjadi 9."},
+{q:"Pecahan yang senilai dengan 5/6 adalah …",o:["10/12","11/13","15/20"],a:0,e:"Mengalikan 5/6 dengan 2 menghasilkan 10/12.",p:"Sederhanakan 10/12 kembali menjadi 5/6."},
+{q:"Keliling persegi panjang dengan panjang 12 cm dan lebar 6 cm adalah …",o:["36 cm","48 cm","18 cm"],a:0,e:"Keliling = 2 × (12 + 6) = 36 cm.",p:"Jumlahkan 12 + 6 + 12 + 6."},
+{q:"Keliling persegi dengan sisi 9 cm adalah …",o:["36 cm","27 cm","18 cm"],a:0,e:"Keliling persegi = 4 × 9 = 36 cm.",p:"Tambahkan sisi 9 sebanyak empat kali."},
+{q:"Keliling persegi dengan sisi 7 cm adalah …",o:["28 cm","21 cm","14 cm"],a:0,e:"Keliling persegi = 4 × 7 = 28 cm.",p:"Uji dengan 7 + 7 + 7 + 7."},
+{q:"Keliling segitiga sama sisi dengan sisi 8 cm adalah …",o:["24 cm","16 cm","32 cm"],a:0,e:"3 × 8 = 24 cm.",p:"Jumlahkan ketiga sisinya."},
+{q:"Keliling persegi panjang 10 cm × 6 cm adalah …",o:["32 cm","16 cm","60 cm"],a:0,e:"Keliling = 2 × (10 + 6) = 32 cm.",p:"Tambahkan 10 + 6 + 10 + 6."},
+{q:"Keliling persegi adalah 36 cm. Panjang satu sisinya adalah …",o:["9 cm","6 cm","12 cm"],a:0,e:"36 dibagi 4 sama dengan 9 cm.",p:"Kalikan 9 × 4 untuk memeriksa."},
+{q:"Keliling segitiga dengan sisi 5 cm, 6 cm, dan 7 cm adalah …",o:["18 cm","16 cm","15 cm"],a:0,e:"5 + 6 + 7 = 18 cm.",p:"Jumlahkan sisi-sisi secara berurutan."},
+{q:"Keliling lingkaran berdiameter 14 cm dengan π = 22/7 adalah …",o:["44 cm","42 cm","28 cm"],a:0,e:"Keliling = π × d = 22/7 × 14 = 44 cm.",p:"Gunakan 14 dibagi 7 menjadi 2, lalu dikali 22."},
+{q:"Keliling lingkaran berjari-jari 10 cm dengan π = 3,14 adalah …",o:["62,8 cm","31,4 cm","628 cm"],a:0,e:"Keliling = 2 × 3,14 × 10 = 62,8 cm.",p:"Hitung diameter 20 cm lalu dikali 3,14."},
+{q:"Keliling persegi panjang 14 cm × 6 cm adalah …",o:["40 cm","20 cm","84 cm"],a:0,e:"2 × (14 + 6) = 40 cm.",p:"Jumlahkan keempat sisi."},
+{q:"Keliling persegi dengan sisi 12 cm adalah …",o:["48 cm","36 cm","24 cm"],a:0,e:"4 × 12 = 48 cm.",p:"Periksa dengan penjumlahan 12 sebanyak empat kali."},
+{q:"Keliling lingkaran berjari-jari 21 cm dengan π = 22/7 adalah …",o:["132 cm","44 cm","66 cm"],a:0,e:"Keliling = 2 × 22/7 × 21 = 132 cm.",p:"21 dibagi 7 menghasilkan 3, lalu dikali 44."},
+{q:"Keliling segitiga bersisi 8 cm, 6 cm, dan 5 cm adalah …",o:["19 cm","18 cm","20 cm"],a:0,e:"8 + 6 + 5 = 19 cm.",p:"Jumlahkan semua sisi."},
+{q:"Keliling lingkaran berdiameter 20 cm dengan π = 3,14 adalah …",o:["62,8 cm","31,4 cm","628 cm"],a:0,e:"Keliling = 3,14 × 20 = 62,8 cm.",p:"Kalikan 3,14 dengan dua kali 10."},
+{q:"Keliling segitiga sama sisi bersisi 10 cm adalah …",o:["30 cm","20 cm","40 cm"],a:0,e:"3 × 10 = 30 cm.",p:"Jumlahkan 10 + 10 + 10."},
+{q:"Keliling persegi panjang 15 cm × 8 cm adalah …",o:["46 cm","23 cm","42 cm"],a:0,e:"2 × (15 + 8) = 46 cm.",p:"Cek dengan menjumlahkan semua sisi."},
+{q:"Keliling persegi panjang adalah 60 cm dan panjangnya 20 cm. Lebarnya adalah …",o:["10 cm","15 cm","20 cm"],a:0,e:"Setengah keliling adalah 30 cm, sehingga lebar = 30 - 20 = 10 cm.",p:"Gunakan 2 × (20 + lebar) = 60."},
+{q:"Keliling lingkaran berjari-jari 14 cm dengan π = 22/7 adalah …",o:["88 cm","44 cm","66 cm"],a:0,e:"Keliling = 2 × 22/7 × 14 = 88 cm.",p:"14 dibagi 7 menghasilkan 2, lalu dikali 44."},
+{q:"Keliling segitiga sama sisi bersisi 11 cm adalah …",o:["33 cm","22 cm","44 cm"],a:0,e:"3 × 11 = 33 cm.",p:"Jumlahkan 11 tiga kali."},
+{q:"Keliling lingkaran berdiameter 12 cm dengan π = 3,14 adalah …",o:["37,68 cm","36,64 cm","24 cm"],a:0,e:"Keliling = 3,14 × 12 = 37,68 cm.",p:"Kalikan 3,14 dengan 10 dan 2, lalu jumlahkan."},
+{q:"Luas persegi dengan sisi 12 cm adalah …",o:["144 cm²","120 cm²","150 cm²"],a:0,e:"Luas persegi = 12 × 12 = 144 cm².",p:"Susun 12 baris dengan 12 satuan pada setiap baris."},
+{q:"Luas persegi panjang 8 cm × 6 cm adalah …",o:["48 cm²","50 cm²","54 cm²"],a:0,e:"8 × 6 = 48 cm².",p:"Cek perkalian 6 × 8."},
+{q:"Luas segitiga dengan alas 10 cm dan tinggi 6 cm adalah …",o:["30 cm²","20 cm²","60 cm²"],a:0,e:"1/2 × 10 × 6 = 30 cm².",p:"Kalikan alas dan tinggi, lalu bagi dua."},
+{q:"Luas lingkaran berjari-jari 7 cm dengan π = 22/7 adalah …",o:["154 cm²","144 cm²","132 cm²"],a:0,e:"22/7 × 7 × 7 = 154 cm².",p:"Gunakan jari-jari dikuadratkan menjadi 49."},
+{q:"Luas persegi dengan sisi 9 cm adalah …",o:["81 cm²","72 cm²","90 cm²"],a:0,e:"9 × 9 = 81 cm².",p:"Susun sembilan baris dan sembilan kolom."},
+{q:"Luas segitiga dengan alas 12 cm dan tinggi 8 cm adalah …",o:["48 cm²","36 cm²","72 cm²"],a:0,e:"1/2 × 12 × 8 = 48 cm².",p:"Kalikan 12 × 8, lalu bagi dua."},
+{q:"Luas persegi panjang 10 cm × 5 cm adalah …",o:["50 cm²","40 cm²","60 cm²"],a:0,e:"10 × 5 = 50 cm².",p:"Periksa dengan 5 baris berisi 10 satuan."},
+{q:"Luas lingkaran berdiameter 14 cm dengan π = 22/7 adalah …",o:["154 cm²","132 cm²","88 cm²"],a:0,e:"Jari-jari lingkaran adalah 7 cm, sehingga luas = 154 cm².",p:"Ubah diameter menjadi jari-jari, lalu kuadratkan."},
+{q:"Luas trapesium dengan sisi sejajar 10 cm dan 6 cm serta tinggi 8 cm adalah …",o:["64 cm²","48 cm²","80 cm²"],a:0,e:"1/2 × (10 + 6) × 8 = 64 cm².",p:"Jumlahkan sisi sejajar, lalu dikali setengah tinggi."},
+{q:"Luas jajargenjang dengan alas 15 cm dan tinggi 10 cm adalah …",o:["150 cm²","100 cm²","200 cm²"],a:0,e:"15 × 10 = 150 cm².",p:"Gunakan rumus alas dikali tinggi."},
+{q:"Luas lingkaran berjari-jari 14 cm dengan π = 22/7 adalah …",o:["616 cm²","314 cm²","532 cm²"],a:0,e:"22/7 × 14 × 14 = 616 cm².",p:"14 dibagi 7 menghasilkan 2, lalu 22 × 28."},
+{q:"Luas segitiga dengan alas 8 cm dan tinggi 12 cm adalah …",o:["48 cm²","36 cm²","96 cm²"],a:0,e:"1/2 × 8 × 12 = 48 cm².",p:"Kalikan alas dan tinggi, lalu bagi dua."},
+{q:"Luas belah ketupat dengan diagonal 10 cm dan 8 cm adalah …",o:["40 cm²","80 cm²","60 cm²"],a:0,e:"1/2 × 10 × 8 = 40 cm².",p:"Kalikan kedua diagonal lalu bagi dua."},
+{q:"Luas persegi panjang 14 cm × 9 cm adalah …",o:["126 cm²","114 cm²","130 cm²"],a:0,e:"14 × 9 = 126 cm².",p:"Cek dengan 9 × (10 + 4)."},
+{q:"Luas layang-layang dengan diagonal 12 cm dan 10 cm adalah …",o:["60 cm²","120 cm²","90 cm²"],a:0,e:"1/2 × 12 × 10 = 60 cm².",p:"Kalikan kedua diagonal lalu bagi dua."},
+{q:"Luas jajargenjang dengan alas 18 cm dan tinggi 9 cm adalah …",o:["162 cm²","144 cm²","180 cm²"],a:0,e:"18 × 9 = 162 cm².",p:"Gunakan rumus alas dikali tinggi."},
+{q:"Luas segitiga dengan alas 10 cm dan tinggi 7 cm adalah …",o:["35 cm²","40 cm²","45 cm²"],a:0,e:"1/2 × 10 × 7 = 35 cm².",p:"Kalikan 10 × 7, lalu bagi dua."},
+{q:"Luas trapesium dengan sisi sejajar 12 cm dan 8 cm serta tinggi 6 cm adalah …",o:["60 cm²","48 cm²","72 cm²"],a:0,e:"1/2 × (12 + 8) × 6 = 60 cm².",p:"Jumlahkan sisi sejajar, dikali tinggi, lalu dibagi dua."},
+{q:"Luas persegi dengan sisi 20 cm adalah …",o:["400 cm²","300 cm²","500 cm²"],a:0,e:"20 × 20 = 400 cm².",p:"Susun 20 baris dan 20 kolom."},
+{q:"Luas persegi panjang 12 cm × 8 cm adalah …",o:["96 cm²","80 cm²","100 cm²"],a:0,e:"12 × 8 = 96 cm².",p:"Cek perkalian dengan 8 × (10 + 2)."}
 ];
-const quizTimer=document.getElementById("quiz-timer");
-const resultTime=document.getElementById("result-time");
-let quizStartTime=Date.now(),quizTimerInterval,finalElapsedSeconds=null;
-function formatDuration(seconds){return String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
-function updateQuizTimer(){quizTimer.textContent=formatDuration(Math.floor((Date.now()-quizStartTime)/1000))}
-function stopQuizTimer(){if(finalElapsedSeconds===null){window.clearInterval(quizTimerInterval);finalElapsedSeconds=Math.floor((Date.now()-quizStartTime)/1000);quizTimer.textContent=formatDuration(finalElapsedSeconds)}return finalElapsedSeconds}
-function startQuizTimer(){quizStartTime=Date.now();finalElapsedSeconds=null;quizTimer.textContent="00:00";quizTimerInterval=window.setInterval(updateQuizTimer,250)}
-startQuizTimer();
-const container=document.getElementById("questions");
-questions.forEach((item,i)=>{
-  const field=document.createElement("fieldset");field.className="question card";
-  const legend=document.createElement("legend");legend.innerHTML=`<span class="question-number">${i+1}</span><span class="question-text">${item.q}</span>`;field.appendChild(legend);
-  item.o.forEach((text,j)=>{
-    const label=document.createElement("label");label.className="option";
-    label.innerHTML=`<input type="radio" name="q${i}" value="${j}" required aria-label="Pilihan ${String.fromCharCode(65+j)}"> <span><strong>${String.fromCharCode(65+j)}.</strong> ${text}</span>`;
-    field.appendChild(label);
-  });
-  container.appendChild(field);
-});
-document.getElementById("quiz").addEventListener("submit",e=>{
-  e.preventDefault();
-  const missing=[];
-  questions.forEach((_,i)=>{if(!document.querySelector(`input[name="q${i}"]:checked`))missing.push(i+1)});
-  if(missing.length){document.getElementById("notice").textContent=`Belum dijawab: soal ${missing.join(", ")}.`;document.querySelector(`input[name="q${missing[0]-1}"]`)?.focus();return}
-  document.getElementById("notice").textContent="";
-  resultTime.textContent=formatDuration(stopQuizTimer());
-  let correct=0,html="";
-  questions.forEach((item,i)=>{
-    const selected=document.querySelector(`input[name="q${i}"]:checked`);
-    const user=Number(selected.value),ok=user===item.a;if(ok)correct++;
-    html+=`<details class="review ${ok?"correct":"incorrect"}" ${ok?"":"open"}><summary>${i+1}. ${ok?"Benar":"Salah"}</summary><div class="review-body"><p><strong>Jawabanmu:</strong> ${String.fromCharCode(65+user)}. ${item.o[user]}</p><p><strong>Jawaban yang tepat:</strong> ${String.fromCharCode(65+item.a)}. ${item.o[item.a]}</p><p>${item.e}</p><p><strong>Cara memeriksa:</strong> ${item.p}</p></div></details>`;
-  });
-  document.getElementById("score").textContent=`${correct} / ${questions.length} benar (${Math.round(correct/questions.length*100)}%)`;
-  document.getElementById("reviews").innerHTML=html;
-  document.getElementById("results").hidden=false;
-  document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});
-});
-document.getElementById("reset-quiz-btn").addEventListener("click",()=>{
-  document.getElementById("quiz").reset();
-  document.getElementById("notice").textContent="";
-  document.getElementById("results").hidden=true;
-  document.getElementById("reviews").innerHTML="";
-  resultTime.textContent="00:00";
-  startQuizTimer();
-  window.scrollTo({top:0,behavior:"smooth"});
-});
+SOAL_QUIZ.init({questions:questions});
 </script>
 </body>
 </html>

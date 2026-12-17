@@ -5,99 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Latihan orisinal untuk persiapan tes masuk SMA: penalaran, Matematika, IPA, IPS, dan Bahasa Inggris.">
   <title>Latihan Tes Masuk SMA — Paket 01</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #172033;
-      --muted: #596579;
-      --paper: #f3f6fb;
-      --card: #fff;
-      --line: #dce3ee;
-      --blue: #2458c6;
-      --blue-dark: #193f91;
-      --blue-soft: #eaf0ff;
-      --green: #176b43;
-      --green-soft: #e9f7ef;
-      --red: #a12e31;
-      --red-soft: #fff0ef;
-      --focus: #e7a900;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(ellipse at 12% 0%, #dce8ff 0, transparent 34rem),
-        var(--paper);
-      line-height: 1.6;
-    }
-
-    .page { width: min(940px, calc(100% - 32px)); margin: 0 auto; padding: 38px 0 56px; }
-    .hero, .question, .results, .source { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 8px 26px #1c31500a; }
-    .hero { padding: clamp(24px, 5vw, 42px); margin-bottom: 20px; }
-    .hero-topline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .hero-topline .eyebrow { margin: 0; }
-    .quiz-timer { padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--blue-soft); color: var(--blue-dark); font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
-    .eyebrow { color: var(--blue); font-size: .79rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-    h1 { margin: 8px 0 10px; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; }
-    h2 { margin: 0; font-size: 1.2rem; }
-    p { margin: 8px 0; }
-    .intro { max-width: 720px; color: var(--muted); font-size: 1.04rem; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-    .chip { padding: 5px 11px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-dark); font-size: .85rem; font-weight: 700; }
-    .instructions { margin: 20px 0 0; padding: 14px 18px; border-left: 4px solid var(--blue); border-radius: 8px; background: #f6f8ff; color: #34415a; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 28px 4px 14px; }
-    .section-heading p { color: var(--muted); margin: 0; }
-    .question { padding: 22px clamp(18px, 4vw, 28px); margin: 14px 0; }
-    .question-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-    .number { display: grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; border-radius: 10px; background: var(--blue-soft); color: var(--blue-dark); font-weight: 800; }
-    .subject { color: var(--muted); font-size: .82rem; font-weight: 750; text-transform: uppercase; letter-spacing: .045em; }
-    .question-text { margin: 0 0 16px; font-size: 1.06rem; font-weight: 680; }
-    fieldset { display: grid; gap: 9px; margin: 0; padding: 0; border: 0; }
-    legend { margin-bottom: 9px; color: var(--muted); font-size: .91rem; }
-    .option { display: flex; align-items: flex-start; gap: 11px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; cursor: pointer; transition: background .15s, border-color .15s; }
-    .option:hover { background: #f6f8ff; border-color: #9eb4e6; }
-    .option:has(input:checked) { background: var(--blue-soft); border-color: var(--blue); }
-    .option input { width: 18px; height: 18px; flex: 0 0 18px; margin: 3px 0 0; accent-color: var(--blue); }
-    input:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 24px 0; }
-    button { min-height: 46px; padding: 10px 20px; border: 0; border-radius: 11px; font: inherit; font-weight: 750; cursor: pointer; }
-    .primary { color: #fff; background: var(--blue); }
-    .primary:hover { background: var(--blue-dark); }
-    .secondary { color: var(--blue-dark); background: var(--blue-soft); }
-    .notice { min-height: 1.6em; color: var(--red); font-weight: 650; }
-    .results { padding: clamp(20px, 4vw, 30px); margin: 28px 0 18px; border-top: 5px solid var(--blue); }
-    .results[hidden] { display: none; }
-    .score-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-    .score { color: var(--blue-dark); font-size: clamp(1.7rem, 5vw, 2.3rem); font-weight: 850; }
-    .score-note { color: var(--muted); }
-    .result-time { font-weight: 700; }
-    .review-title { margin: 24px 0 10px; }
-    .review { margin: 10px 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
-    .review.correct { border-left: 5px solid var(--green); }
-    .review.incorrect { border-left: 5px solid var(--red); }
-    .review summary { padding: 13px 15px; cursor: pointer; font-weight: 750; }
-    .review.correct summary { color: var(--green); background: var(--green-soft); }
-    .review.incorrect summary { color: var(--red); background: var(--red-soft); }
-    .review-body { padding: 4px 16px 16px; }
-    .review-body p { margin: 10px 0; }
-    .review-body strong { color: var(--ink); }
-    .source { padding: 18px 22px; color: var(--muted); font-size: .93rem; }
-    a { color: var(--blue-dark); }
-    footer { padding: 18px 4px 0; color: var(--muted); font-size: .86rem; text-align: center; }
-
-    @media (max-width: 600px) {
-      .page { width: min(100% - 20px, 940px); padding-top: 16px; }
-      .hero, .question, .results { border-radius: 14px; }
-      .section-heading { display: block; }
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/quiz.css">
 </head>
-<body>
-  <main class="page">
+<body class="sma-quiz">
+  <main class="page page--sma">
     <nav aria-label="Navigasi halaman">
       <a href="../index.html">← Kembali ke halaman utama</a>
     </nav>
