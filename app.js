@@ -138,12 +138,29 @@
     return subjectId;
   }
 
+  function getSelectedGrade(level) {
+    var match = /^(sd|smp)-(\d)$/.exec(level);
+    return match ? { level: match[1].toUpperCase(), grade: match[2] } : null;
+  }
+
+  function questionMatchesLevel(question, level) {
+    var selectedGrade = getSelectedGrade(level);
+    if (level === 'ALL') {
+      return true;
+    }
+    if (selectedGrade) {
+      return question.level === selectedGrade.level &&
+        new RegExp('\\b' + selectedGrade.grade + '\\b').test(question.grade);
+    }
+    return question.level === level;
+  }
+
   function getFilteredQuestions(level, subject) {
     var result = [];
     var i, q;
     for (i = 0; i < bank.questions.length; i++) {
       q = bank.questions[i];
-      if (level !== 'ALL' && q.level !== level) {
+      if (!questionMatchesLevel(q, level)) {
         continue;
       }
       if (subject !== 'ALL' && q.subject !== subject) {
@@ -213,6 +230,9 @@
       if (isLink && state.selectedLevel !== subj.level) {
         continue;
       }
+      if (!isLink && state.selectedLevel === 'masuk-sma') {
+        continue;
+      }
       count = isLink ? subj.questionCount : getFilteredQuestions(state.selectedLevel, subj.id).length;
 
       card = doc.createElement(isLink ? 'a' : 'button');
@@ -263,18 +283,30 @@
 
   function updateHomeSummary() {
     var available = getFilteredQuestions(state.selectedLevel, state.selectedSubject).length;
-    var levelText = state.selectedLevel === 'ALL' ? 'Semua Jenjang (SD & SMP)' : 'Jenjang ' + state.selectedLevel;
-    var subjectText = getSubjectName(state.selectedSubject);
+    var selectedGrade = getSelectedGrade(state.selectedLevel);
+    var isExternalLevel = state.selectedLevel === 'masuk-sma';
+    var levelText = isExternalLevel
+      ? 'Masuk SMA'
+      : state.selectedLevel === 'ALL'
+      ? 'Semua Jenjang (SD & SMP)'
+      : selectedGrade
+        ? selectedGrade.level + ' Kelas ' + selectedGrade.grade
+        : 'Jenjang ' + state.selectedLevel;
+    var subjectText = isExternalLevel ? 'Mamikos' : getSubjectName(state.selectedSubject);
 
-    els.totalAvailableBadge.textContent = available + ' soal tersedia';
+    els.totalAvailableBadge.textContent = isExternalLevel
+      ? 'Latihan eksternal tersedia'
+      : available + ' soal tersedia';
     els.selectedSummary.innerHTML = '';
     els.selectedSummary.appendChild(doc.createTextNode('Dipilih: '));
 
     var strongEl = doc.createElement('strong');
-    strongEl.textContent = levelText + ' • ' + subjectText + ' (' + available + ' soal)';
+    strongEl.textContent = isExternalLevel
+      ? levelText + ' • ' + subjectText
+      : levelText + ' • ' + subjectText + ' (' + available + ' soal)';
     els.selectedSummary.appendChild(strongEl);
 
-    els.startQuizBtn.disabled = available === 0;
+    els.startQuizBtn.disabled = available === 0 || isExternalLevel;
   }
 
   // History Management
