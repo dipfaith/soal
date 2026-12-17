@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Latihan orisinal untuk persiapan tes masuk SMA: penalaran, Matematika, IPA, IPS, dan Bahasa Inggris.">
+  <title>Latihan Tes Masuk SMA — Paket 01</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #596579;
+      --paper: #f3f6fb;
+      --card: #fff;
+      --line: #dce3ee;
+      --blue: #2458c6;
+      --blue-dark: #193f91;
+      --blue-soft: #eaf0ff;
+      --green: #176b43;
+      --green-soft: #e9f7ef;
+      --red: #a12e31;
+      --red-soft: #fff0ef;
+      --focus: #e7a900;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 0%, #dce8ff 0, transparent 34rem),
+        var(--paper);
+      line-height: 1.6;
+    }
+
+    .page { width: min(940px, calc(100% - 32px)); margin: 0 auto; padding: 38px 0 56px; }
+    .hero, .question, .results, .source { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 8px 26px #1c31500a; }
+    .hero { padding: clamp(24px, 5vw, 42px); margin-bottom: 20px; }
+    .eyebrow { color: var(--blue); font-size: .79rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    h1 { margin: 8px 0 10px; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; }
+    h2 { margin: 0; font-size: 1.2rem; }
+    p { margin: 8px 0; }
+    .intro { max-width: 720px; color: var(--muted); font-size: 1.04rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .chip { padding: 5px 11px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-dark); font-size: .85rem; font-weight: 700; }
+    .instructions { margin: 20px 0 0; padding: 14px 18px; border-left: 4px solid var(--blue); border-radius: 8px; background: #f6f8ff; color: #34415a; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 28px 4px 14px; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .question { padding: 22px clamp(18px, 4vw, 28px); margin: 14px 0; }
+    .question-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .number { display: grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; border-radius: 10px; background: var(--blue-soft); color: var(--blue-dark); font-weight: 800; }
+    .subject { color: var(--muted); font-size: .82rem; font-weight: 750; text-transform: uppercase; letter-spacing: .045em; }
+    .question-text { margin: 0 0 16px; font-size: 1.06rem; font-weight: 680; }
+    fieldset { display: grid; gap: 9px; margin: 0; padding: 0; border: 0; }
+    legend { margin-bottom: 9px; color: var(--muted); font-size: .91rem; }
+    .option { display: flex; align-items: flex-start; gap: 11px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; cursor: pointer; transition: background .15s, border-color .15s; }
+    .option:hover { background: #f6f8ff; border-color: #9eb4e6; }
+    .option:has(input:checked) { background: var(--blue-soft); border-color: var(--blue); }
+    .option input { width: 18px; height: 18px; flex: 0 0 18px; margin: 3px 0 0; accent-color: var(--blue); }
+    input:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 24px 0; }
+    button { min-height: 46px; padding: 10px 20px; border: 0; border-radius: 11px; font: inherit; font-weight: 750; cursor: pointer; }
+    .primary { color: #fff; background: var(--blue); }
+    .primary:hover { background: var(--blue-dark); }
+    .secondary { color: var(--blue-dark); background: var(--blue-soft); }
+    .notice { min-height: 1.6em; color: var(--red); font-weight: 650; }
+    .results { padding: clamp(20px, 4vw, 30px); margin: 28px 0 18px; border-top: 5px solid var(--blue); }
+    .results[hidden] { display: none; }
+    .score-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .score { color: var(--blue-dark); font-size: clamp(1.7rem, 5vw, 2.3rem); font-weight: 850; }
+    .score-note { color: var(--muted); }
+    .review-title { margin: 24px 0 10px; }
+    .review { margin: 10px 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
+    .review.correct { border-left: 5px solid var(--green); }
+    .review.incorrect { border-left: 5px solid var(--red); }
+    .review summary { padding: 13px 15px; cursor: pointer; font-weight: 750; }
+    .review.correct summary { color: var(--green); background: var(--green-soft); }
+    .review.incorrect summary { color: var(--red); background: var(--red-soft); }
+    .review-body { padding: 4px 16px 16px; }
+    .review-body p { margin: 10px 0; }
+    .review-body strong { color: var(--ink); }
+    .source { padding: 18px 22px; color: var(--muted); font-size: .93rem; }
+    a { color: var(--blue-dark); }
+    footer { padding: 18px 4px 0; color: var(--muted); font-size: .86rem; text-align: center; }
+
+    @media (max-width: 600px) {
+      .page { width: min(100% - 20px, 940px); padding-top: 16px; }
+      .hero, .question, .results { border-radius: 14px; }
+      .section-heading { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">Simulasi persiapan seleksi</div>
+      <h1>Latihan Tes Masuk SMA</h1>
+      <p class="intro">Enam puluh soal pilihan ganda untuk melatih penalaran, Matematika, IPA, IPS, Bahasa Inggris, dan Pendidikan Agama Islam. Soal-soal dibuat baru berdasarkan konsep dalam bahan referensi, bukan salinan soal dari situs tersebut.</p>
+      <div class="chips" aria-label="Bidang yang dilatih">
+        <span class="chip">Penalaran</span>
+        <span class="chip">Matematika</span>
+        <span class="chip">IPA</span>
+        <span class="chip">IPS</span>
+        <span class="chip">Bahasa Inggris</span>
+      </div>
+      <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban untuk setiap soal, lalu tekan <strong>Periksa Jawaban</strong>. Setelah dinilai, pembahasan jawaban benar bisa dibuka; pembahasan jawaban yang salah akan langsung terlihat.</p>
+    </header>
+
+    <section id="results" class="results" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+
+    <form id="quiz-form">
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>60 soal · Pilih satu jawaban tiap nomor</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-button" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <aside class="source">
+      <strong>Referensi topik:</strong>
+      <a href="https://mamikos.com/info/soal-tes-masuk-sma-unggulan-beserta-jawabannya-pljr/" target="_blank" rel="noopener noreferrer">Mamikos — halaman 1</a>,
+      <a href="https://mamikos.com/info/soal-tes-masuk-sma-unggulan-beserta-jawabannya-pljr/?halaman=2" target="_blank" rel="noopener noreferrer">halaman 2</a>, dan
+      <a href="https://mamikos.com/info/soal-tes-masuk-sma-unggulan-beserta-jawabannya-pljr/?halaman=3" target="_blank" rel="noopener noreferrer">halaman 3</a>.
+      Referensi dipakai untuk mengenali cakupan topik, bukan untuk menyalin redaksi soal.
+    </aside>
+    <footer>Kerjakan dengan teliti, lalu gunakan pembahasan untuk memeriksa cara berpikirmu.</footer>
+  </main>
+
+  <script>
+    'use strict';
+
+    const questions = [
+      {
+        subject: 'Penalaran numerik',
+        prompt: 'Perhatikan urutan bilangan berikut: 1, 4, 9, 16, 25, ... Bilangan berikutnya adalah ...',
+        options: ['30', '35', '36', '49'],
+        answer: 2,
+        explanation: 'Bilangan-bilangan itu adalah kuadrat berurutan: 1², 2², 3², 4², dan 5². Suku selanjutnya adalah 6², yaitu 36.',
+        check: 'Periksa selisih berturut-turut: 3, 5, 7, dan 9. Selisih berikutnya bertambah 2 menjadi 11; 25 + 11 = 36.'
+      },
+      {
+        subject: 'Penalaran verbal',
+        prompt: 'Pilih hubungan yang paling tepat: peta : lokasi = termometer : ...',
+        options: ['arah', 'suhu', 'waktu', 'berat'],
+        answer: 1,
+        explanation: 'Peta memberikan informasi tentang lokasi. Dengan hubungan yang sama, termometer memberikan informasi tentang suhu.',
+        check: 'Uji fungsi kedua benda: peta membantu menemukan posisi suatu tempat, sedangkan angka pada termometer menunjukkan seberapa panas atau dingin sesuatu. Keduanya bukan alat untuk mengukur waktu atau berat.'
+      },
+      {
+        subject: 'Penalaran numerik',
+        prompt: 'Lengkapi pola berikut: 2, 6, 12, 20, 30, ...',
+        options: ['40', '42', '44', '48'],
+        answer: 1,
+        explanation: 'Selisih antarbilangan berturut-turut adalah 4, 6, 8, dan 10. Selisih berikutnya 12, sehingga bilangan selanjutnya 30 + 12 = 42.',
+        check: 'Pola ini juga dapat ditulis n × (n + 1): 1×2, 2×3, 3×4, 4×5, 5×6. Suku berikutnya 6×7 = 42.'
+      },
+      {
+        subject: 'Penalaran verbal',
+        prompt: 'Huruf berikutnya dalam pola C, H, M, R, ... adalah ...',
+        options: ['U', 'V', 'W', 'X'],
+        answer: 2,
+        explanation: 'Setiap huruf maju lima posisi dalam alfabet: C ke H, H ke M, dan M ke R. Lima posisi setelah R adalah W.',
+        check: 'Ubah huruf ke nomor alfabet: 3, 8, 13, 18. Tambahkan 5 untuk memperoleh 23, yaitu W.'
+      },
+      {
+        subject: 'Penalaran verbal',
+        prompt: 'Lawan kata yang paling tepat untuk “optimistis” adalah ...',
+        options: ['yakin', 'pesimistis', 'bersemangat', 'tekun'],
+        answer: 1,
+        explanation: 'Optimistis berarti cenderung berharap atau melihat kemungkinan baik. Pesimistis berarti cenderung mengharapkan hasil buruk, sehingga maknanya berlawanan.',
+        check: 'Uji kedua kata dalam situasi yang sama: orang optimistis memperkirakan hasil baik, sedangkan orang pesimistis memperkirakan hasil buruk.'
+      },
+      {
+        subject: 'Penalaran verbal',
+        prompt: 'Pilih pasangan dengan hubungan sejenis: arsitek : bangunan = penulis : ...',
+        options: ['pembaca', 'naskah', 'penerbit', 'perpustakaan'],
+        answer: 1,
+        explanation: 'Arsitek merancang bangunan. Dengan pola pembuat dan hasil karyanya, penulis menghasilkan naskah.',
+        check: 'Tanyakan hasil pekerjaan utama masing-masing profesi. Bangunan adalah hasil rancangan arsitek; naskah adalah hasil tulisan penulis.'
+      },
+      {
+        subject: 'Penalaran logis',
+        prompt: 'Semua anggota klub debat berlatih berbicara. Tidak ada orang yang berlatih berbicara menghindari latihan. Kesimpulan yang pasti benar adalah ...',
+        options: [
+          'Semua orang yang menghindari latihan adalah anggota klub debat.',
+          'Tidak ada anggota klub debat yang menghindari latihan.',
+          'Semua orang yang berlatih berbicara adalah anggota klub debat.',
+          'Sebagian anggota klub debat tidak berlatih berbicara.'
+        ],
+        answer: 1,
+        explanation: 'Setiap anggota klub debat termasuk kelompok yang berlatih berbicara. Kelompok itu tidak menghindari latihan, maka anggota klub debat juga tidak menghindarinya.',
+        check: 'Rantai kelompoknya: anggota klub debat → berlatih berbicara → tidak menghindari latihan. Arah kesimpulan tidak boleh dibalik.'
+      },
+      {
+        subject: 'Penalaran numerik',
+        prompt: 'Lima medali berbeda akan disusun berjajar. Berapa banyak susunan yang dapat dibuat jika hanya tiga medali yang dipakai?',
+        options: ['30', '60', '90', '120'],
+        answer: 1,
+        explanation: 'Posisi pertama dapat diisi 5 medali, posisi kedua 4 pilihan tersisa, dan posisi ketiga 3 pilihan. Jadi ada 5 × 4 × 3 = 60 susunan.',
+        check: 'Daftarkan banyak pilihan untuk tiap posisi secara berurutan: 5, lalu 4, lalu 3. Karena urutan medali berbeda dihitung sebagai susunan berbeda, kalikan ketiganya.'
+      },
+      {
+        subject: 'Penalaran logis',
+        prompt: 'Jika alarm aktif, lampu indikator akan menyala. Lampu indikator ternyata tidak menyala. Kesimpulan logisnya adalah ...',
+        options: ['alarm pasti aktif', 'alarm tidak aktif', 'lampu pasti rusak', 'alarm mungkin aktif atau tidak'],
+        answer: 1,
+        explanation: 'Pernyataan awal menyatakan alarm aktif selalu membuat lampu menyala. Karena lampu tidak menyala, alarm tidak aktif.',
+        check: 'Periksa dengan kontraposisi: jika P menyebabkan Q, maka tidak-Q berarti tidak-P. Di sini P adalah alarm aktif dan Q adalah lampu menyala.'
+      },
+      {
+        subject: 'Penalaran visual',
+        prompt: 'Sebuah panah mula-mula menunjuk ke timur. Panah diputar 180° searah jarum jam. Ke arah mana panah sekarang menunjuk?',
+        options: ['utara', 'timur', 'selatan', 'barat'],
+        answer: 3,
+        explanation: 'Putaran 180° memindahkan arah ke arah yang berlawanan. Arah yang berlawanan dengan timur adalah barat.',
+        check: 'Bayangkan dua putaran seperempat lingkaran: timur → selatan → barat. Hasilnya tetap barat.'
+      },
+      {
+        subject: 'Matematika · Persamaan',
+        prompt: 'Sebuah bilangan dikalikan 5, lalu dikurangi 6, hasilnya 34. Berapakah bilangan tersebut?',
+        options: ['6', '7', '8', '9'],
+        answer: 2,
+        explanation: 'Misalkan bilangannya x. Persamaannya 5x − 6 = 34, sehingga 5x = 40 dan x = 8.',
+        check: 'Kerjakan operasi kebalikannya pada hasil: 34 + 6 = 40, lalu 40 ÷ 5 = 8. Substitusi kembali juga memberi 5 × 8 − 6 = 34.'
+      },
+      {
+        subject: 'Matematika · Persentase',
+        prompt: 'Sebuah tas seharga Rp180.000 mendapat potongan 15%. Berapa harga yang harus dibayar setelah potongan?',
+        options: ['Rp27.000', 'Rp135.000', 'Rp153.000', 'Rp165.000'],
+        answer: 2,
+        explanation: 'Potongannya adalah 15% × Rp180.000 = Rp27.000. Harga setelah potongan: Rp180.000 − Rp27.000 = Rp153.000.',
+        check: 'Harga setelah potongan berarti 85% dari harga awal. Hitung 0,85 × Rp180.000 = Rp153.000; hasil ini sama dengan mengurangi nilai potongan.'
+      },
+      {
+        subject: 'Matematika · Operasi bilangan',
+        prompt: 'Berapakah nilai 3² + 2³?',
+        options: ['15', '16', '17', '18'],
+        answer: 2,
+        explanation: 'Hitung pangkat terlebih dahulu: 3² = 9 dan 2³ = 8. Jumlahnya 9 + 8 = 17.',
+        check: 'Uraikan pangkat sebagai perkalian berulang: 3×3 + 2×2×2 = 9 + 8 = 17.'
+      },
+      {
+        subject: 'Matematika · Pecahan',
+        prompt: 'Sebanyak 3/8 dari 160 peserta mengikuti kegiatan sains. Berapa peserta yang ikut?',
+        options: ['40', '50', '60', '80'],
+        answer: 2,
+        explanation: 'Satu per delapan dari 160 adalah 20. Tiga per delapan berarti 3 × 20 = 60 peserta.',
+        check: 'Hitung 160 ÷ 8 = 20, kemudian kalikan pembilangnya: 20 × 3 = 60.'
+      },
+      {
+        subject: 'Matematika · Barisan',
+        prompt: 'Barisan 6, 11, 16, 21, ... bertambah dengan selisih tetap. Berapakah suku ke-12?',
+        options: ['56', '61', '66', '71'],
+        answer: 1,
+        explanation: 'Suku pertama 6 dan beda barisan 5. Suku ke-12 adalah 6 + (12 − 1) × 5 = 61.',
+        check: 'Dari suku pertama ke suku ke-12 ada 11 lompatan. Tambahkan 11 kali 5 ke 6: 6 + 55 = 61.'
+      },
+      {
+        subject: 'Matematika · Faktor bilangan',
+        prompt: 'Faktor persekutuan terbesar dari 84 dan 126 adalah ...',
+        options: ['14', '21', '42', '63'],
+        answer: 2,
+        explanation: '84 = 2 × 42 dan 126 = 3 × 42. Bilangan 42 membagi keduanya, dan tidak ada faktor persekutuan yang lebih besar.',
+        check: 'Dengan algoritma Euclid: 126 − 84 = 42, lalu 84 habis dibagi 42. Jadi FPB-nya 42.'
+      },
+      {
+        subject: 'Matematika · Geometri',
+        prompt: 'Sebuah trapesium memiliki sisi-sisi sejajar 10 cm dan 16 cm serta tinggi 7 cm. Luasnya adalah ...',
+        options: ['84 cm²', '88 cm²', '91 cm²', '98 cm²'],
+        answer: 2,
+        explanation: 'Luas trapesium = ½ × jumlah sisi sejajar × tinggi = ½ × (10 + 16) × 7 = 91 cm².',
+        check: 'Rata-rata panjang dua sisi sejajar adalah (10 + 16) ÷ 2 = 13 cm. Kalikan dengan tinggi: 13 × 7 = 91 cm².'
+      },
+      {
+        subject: 'Matematika · Bangun ruang',
+        prompt: 'Kotak penyimpanan berbentuk balok berukuran 8 cm × 5 cm × 3 cm. Berapa volumenya?',
+        options: ['100 cm³', '110 cm³', '120 cm³', '130 cm³'],
+        answer: 2,
+        explanation: 'Volume balok adalah panjang × lebar × tinggi, yaitu 8 × 5 × 3 = 120 cm³.',
+        check: 'Hitung luas alasnya dahulu: 8 × 5 = 40 cm². Ada tiga lapisan setinggi 1 cm, jadi 40 × 3 = 120 cm³.'
+      },
+      {
+        subject: 'Matematika · Kecepatan',
+        prompt: 'Seorang pesepeda melaju dengan kecepatan rata-rata 18 km/jam selama 2,5 jam. Jarak yang ditempuh adalah ...',
+        options: ['36 km', '40 km', '45 km', '50 km'],
+        answer: 2,
+        explanation: 'Jarak = kecepatan × waktu = 18 × 2,5 = 45 km.',
+        check: 'Pisahkan waktunya: dalam 2 jam ia menempuh 36 km, dan dalam setengah jam lagi 9 km. Totalnya 36 + 9 = 45 km.'
+      },
+      {
+        subject: 'Matematika · Persentase',
+        prompt: 'Harga sebuah jaket Rp250.000. Jika mendapat diskon 12%, berapa harga setelah diskon?',
+        options: ['Rp200.000', 'Rp210.000', 'Rp220.000', 'Rp230.000'],
+        answer: 2,
+        explanation: 'Diskon 12% adalah 0,12 × Rp250.000 = Rp30.000. Harga akhirnya Rp250.000 − Rp30.000 = Rp220.000.',
+        check: 'Pembeli membayar 88% dari harga awal. Hitung 0,88 × Rp250.000 = Rp220.000.'
+      },
+      {
+        subject: 'Matematika · Peluang',
+        prompt: 'Sebuah dadu bersisi enam dilempar sekali. Peluang muncul bilangan prima adalah ...',
+        options: ['1/6', '1/3', '1/2', '2/3'],
+        answer: 2,
+        explanation: 'Bilangan prima pada dadu adalah 2, 3, dan 5. Ada 3 hasil yang sesuai dari 6 kemungkinan, jadi peluangnya 3/6 = 1/2.',
+        check: 'Pasangkan hasil: dari 1 sampai 6, tepat setengahnya (2, 3, 5) merupakan bilangan prima. Maka peluangnya setengah.'
+      },
+      {
+        subject: 'Matematika · Lingkaran',
+        prompt: 'Sebuah roda berjari-jari 14 cm. Berapa kelilingnya jika π = 22/7?',
+        options: ['44 cm', '66 cm', '88 cm', '176 cm'],
+        answer: 2,
+        explanation: 'Keliling lingkaran = 2πr = 2 × 22/7 × 14 = 88 cm.',
+        check: 'Diameter roda adalah 28 cm. Keliling = π × diameter = 22/7 × 28 = 88 cm.'
+      },
+      {
+        subject: 'IPA · Kalor',
+        prompt: 'Ujung sendok logam berada di dalam minuman panas. Beberapa saat kemudian, ujung yang dipegang terasa hangat. Perpindahan kalor utama sepanjang sendok terjadi secara ...',
+        options: ['konduksi', 'konveksi', 'radiasi', 'evaporasi'],
+        answer: 0,
+        explanation: 'Kalor berpindah melalui bahan logam dari bagian yang panas ke bagian yang lebih dingin. Perpindahan melalui benda tanpa aliran bahan secara keseluruhan disebut konduksi.',
+        check: 'Bandingkan dengan konveksi, yang memindahkan kalor bersama aliran cairan atau gas. Sendok tetap padat dan tidak mengalir; karena itu mekanisme utamanya adalah konduksi.'
+      },
+      {
+        subject: 'IPA · Biologi',
+        prompt: 'Tanaman yang mendapat cahaya menggunakan air dan karbon dioksida untuk membuat makanan. Pasangan hasil fotosintesis yang tepat adalah ...',
+        options: ['glukosa dan oksigen', 'protein dan nitrogen', 'air dan karbon dioksida', 'mineral dan hidrogen'],
+        answer: 0,
+        explanation: 'Dalam fotosintesis, tumbuhan menggunakan energi cahaya untuk membentuk glukosa dari air dan karbon dioksida. Oksigen juga dihasilkan.',
+        check: 'Periksa keseimbangan persamaan sederhananya: 6CO₂ + 6H₂O menghasilkan C₆H₁₂O₆ + 6O₂ dengan bantuan cahaya. Produk di sisi kanan adalah glukosa dan oksigen.'
+      },
+      {
+        subject: 'IPA · Atmosfer',
+        prompt: 'Gas apakah yang menyusun bagian terbesar udara kering di atmosfer bumi?',
+        options: ['oksigen', 'argon', 'nitrogen', 'karbon dioksida'],
+        answer: 2,
+        explanation: 'Nitrogen menyusun sekitar 78% udara kering, sehingga jumlahnya paling besar dibandingkan gas-gas utama lain di atmosfer.',
+        check: 'Bandingkan perkiraan komposisinya: nitrogen sekitar 78%, oksigen sekitar 21%, dan gas lain hanya sebagian kecil. Angka terbesar menunjukkan nitrogen.'
+      },
+      {
+        subject: 'IPA · Sistem tubuh',
+        prompt: 'Organ yang menyaring zat sisa dari darah dan membantu membentuk urine adalah ...',
+        options: ['lambung', 'ginjal', 'jantung', 'pankreas'],
+        answer: 1,
+        explanation: 'Ginjal menyaring darah dan membuang sebagian zat sisa serta kelebihan air melalui urine.',
+        check: 'Ikuti jalur urine: urine dibentuk di ginjal, mengalir melalui ureter, lalu ditampung di kandung kemih. Ini membedakan fungsi ginjal dari jantung atau lambung.'
+      },
+      {
+        subject: 'IPA · Zat dan partikel',
+        prompt: 'Satu molekul air tersusun atas ...',
+        options: ['dua atom hidrogen dan satu atom oksigen', 'satu atom hidrogen dan dua atom oksigen', 'dua atom oksigen dan satu atom karbon', 'satu atom nitrogen dan dua atom hidrogen'],
+        answer: 0,
+        explanation: 'Rumus H₂O menyatakan bahwa setiap molekul air terdiri dari dua atom hidrogen (H) dan satu atom oksigen (O).',
+        check: 'Baca angka kecil pada rumus: angka 2 hanya mengikuti H, artinya ada dua H. O tanpa angka berarti jumlahnya satu.'
+      },
+      {
+        subject: 'IPA · Bunyi',
+        prompt: 'Di tempat manakah bunyi tidak dapat merambat?',
+        options: ['di dalam air', 'melalui batang baja', 'di udara', 'di ruang hampa'],
+        answer: 3,
+        explanation: 'Bunyi adalah gelombang mekanik yang memerlukan partikel sebagai perantara. Ruang hampa tidak memiliki medium untuk meneruskan getaran bunyi.',
+        check: 'Bandingkan tiga pilihan pertama: air, baja, dan udara semuanya tersusun atas partikel. Ruang hampa tidak, sehingga bunyi tidak dapat merambat di sana.'
+      },
+      {
+        subject: 'IPA · Gaya',
+        prompt: 'Gaya yang membuat satelit alami bumi tetap bergerak mengitari bumi adalah ...',
+        options: ['gaya gesek', 'gaya gravitasi', 'gaya pegas', 'gaya magnet'],
+        answer: 1,
+        explanation: 'Tarikan gravitasi bumi membelokkan gerak satelit alami sehingga tetap berada pada orbitnya.',
+        check: 'Jika gaya gravitasi diabaikan, benda yang bergerak akan meneruskan gerak lurusnya. Adanya lintasan melengkung menunjukkan gaya tarik gravitasi bekerja.'
+      },
+      {
+        subject: 'IPA · Kemagnetan',
+        prompt: 'Sebuah inti besi dililit kawat dan menjadi magnet saat arus listrik mengalir. Jenis magnet ini disebut ...',
+        options: ['magnet alam', 'elektromagnet', 'magnet permanen', 'magnet batang'],
+        answer: 1,
+        explanation: 'Elektromagnet memperoleh sifat magnet dari arus listrik pada lilitan kawat. Pada rancangan sederhana, sifat itu melemah atau hilang ketika arus diputus.',
+        check: 'Uji ketergantungannya pada sumber listrik: jika arus dapat dinyalakan dan dimatikan untuk mengendalikan kemagnetan, magnet tersebut adalah elektromagnet.'
+      },
+      {
+        subject: 'IPA · Perkembangbiakan',
+        prompt: 'Hewan yang embrionya berkembang di dalam telur yang dikeluarkan induknya disebut ...',
+        options: ['vivipar', 'ovipar', 'ovovivipar', 'mimikri'],
+        answer: 1,
+        explanation: 'Ovipar adalah cara berkembang biak dengan bertelur; embrio berkembang di dalam telur yang berada di luar tubuh induk.',
+        check: 'Bedakan letak perkembangan embrio: pada vivipar embrio berkembang di dalam tubuh induk, sedangkan pada ovipar berkembang di dalam telur yang dikeluarkan.'
+      },
+      {
+        subject: 'IPA · Jaringan tumbuhan',
+        prompt: 'Jaringan pembuluh yang terutama mengangkut air dan mineral dari akar menuju daun adalah ...',
+        options: ['floem', 'xilem', 'epidermis', 'kambium'],
+        answer: 1,
+        explanation: 'Xilem membawa air dan mineral dari akar ke bagian tumbuhan yang lebih tinggi. Floem terutama mengangkut hasil fotosintesis.',
+        check: 'Ingat arah dan isi angkutnya: air-mineral bergerak dari akar melalui xilem; gula hasil fotosintesis terutama diedarkan melalui floem.'
+      },
+      {
+        subject: 'IPA · Perubahan zat',
+        prompt: 'Paku besi yang dibiarkan lembap lama-kelamaan berkarat. Peristiwa ini termasuk perubahan ...',
+        options: ['fisika, karena hanya berubah bentuk', 'kimia, karena terbentuk zat baru', 'fisika, karena air menguap', 'wujud, karena besi mencair'],
+        answer: 1,
+        explanation: 'Karat memiliki sifat dan komposisi berbeda dari besi semula. Terbentuknya zat baru menandakan perubahan kimia.',
+        check: 'Tanyakan apakah bahan awal dapat dipulihkan hanya dengan perubahan bentuk atau pemisahan sederhana. Karat bukan sekadar bentuk besi yang berubah; komposisinya telah berubah.'
+      },
+      {
+        subject: 'IPA · Larutan dan listrik',
+        prompt: 'Larutan garam dapat menghantarkan arus karena mengandung ion-ion yang bergerak. Larutan seperti ini tergolong ...',
+        options: ['isolator', 'elektrolit', 'unsur murni', 'pelarut'],
+        answer: 1,
+        explanation: 'Larutan elektrolit menghasilkan ion yang dapat bergerak dan membawa muatan listrik melalui larutan.',
+        check: 'Hubungkan hasil uji dengan partikel: bila lampu pada rangkaian uji menyala karena ion bergerak di dalam larutan, larutan itu bersifat elektrolit.'
+      },
+      {
+        subject: 'IPS · Kegiatan ekonomi',
+        prompt: 'Sebuah kelompok petani memanen biji kakao dari kebun untuk dijual sebagai bahan mentah. Kegiatan tersebut termasuk sektor ekonomi ...',
+        options: ['primer', 'sekunder', 'tersier', 'kuarter'],
+        answer: 0,
+        explanation: 'Sektor primer mencakup kegiatan yang mengambil atau menghasilkan bahan langsung dari alam, seperti pertanian, perikanan, dan pertambangan.',
+        check: 'Tanyakan apakah bahan itu masih berupa hasil alam atau sudah diolah menjadi produk pabrik atau layanan. Biji kakao yang baru dipanen masih hasil alam, jadi masuk sektor primer.'
+      },
+      {
+        subject: 'IPS · Interaksi sosial',
+        prompt: 'Dua kelompok warga berselisih. Seorang tokoh netral membantu mereka berdialog dan mencari kesepakatan, tetapi tidak memaksakan keputusan. Cara penyelesaian ini disebut ...',
+        options: ['kompetisi', 'mediasi', 'akulturasi', 'arbitrase'],
+        answer: 1,
+        explanation: 'Dalam mediasi, pihak ketiga yang netral membantu pihak-pihak yang berselisih berkomunikasi dan menemukan solusi. Keputusan tetap disepakati oleh pihak yang berkonflik.',
+        check: 'Bedakan dengan arbitrase: dalam arbitrase, pihak ketiga dapat memberikan keputusan yang harus diterima. Pada situasi ini, tokoh netral hanya membantu dialog tanpa memaksakan hasil, sehingga itu mediasi.'
+      },
+      {
+        subject: 'IPS · Sejarah Indonesia',
+        prompt: 'Tanggal yang diperingati sebagai hari Proklamasi Kemerdekaan Indonesia adalah ...',
+        options: ['17 Agustus 1945', '18 Agustus 1945', '10 November 1945', '27 Desember 1949'],
+        answer: 0,
+        explanation: 'Proklamasi Kemerdekaan Indonesia dibacakan pada 17 Agustus 1945.',
+        check: 'Pisahkan peristiwa yang berdekatan: proklamasi terjadi pada 17 Agustus 1945, sedangkan 18 Agustus adalah tanggal pengesahan UUD 1945 oleh PPKI.'
+      },
+      {
+        subject: 'IPS · Pemerintahan daerah',
+        prompt: 'Salah satu peran utama DPRD dalam pemerintahan daerah adalah ...',
+        options: [
+          'mengadili semua perkara pidana di daerah',
+          'mengawasi penyelenggaraan pemerintahan daerah',
+          'menerbitkan mata uang daerah',
+          'memimpin seluruh kementerian'
+        ],
+        answer: 1,
+        explanation: 'DPRD merupakan lembaga perwakilan rakyat daerah yang antara lain menjalankan fungsi pembentukan peraturan daerah, anggaran, dan pengawasan.',
+        check: 'Cocokkan lembaganya dengan lingkup tugas: DPRD bekerja di tingkat daerah dan mengawasi pemerintah daerah, bukan mengadili perkara seperti pengadilan.'
+      },
+      {
+        subject: 'IPS · Pergerakan nasional',
+        prompt: 'Tokoh yang dikenal sebagai pendiri organisasi Budi Utomo bersama para pelajar STOVIA adalah ...',
+        options: ['Dr. Sutomo', 'Ki Hajar Dewantara', 'H.O.S. Tjokroaminoto', 'Mohammad Hatta'],
+        answer: 0,
+        explanation: 'Dr. Sutomo dan para pelajar STOVIA mendirikan Budi Utomo pada 1908. Organisasi ini menjadi salah satu tonggak pergerakan nasional.',
+        check: 'Hubungkan tokoh dengan organisasi dan masa berdirinya: Dr. Sutomo — Budi Utomo — 1908. Pilihan lain dikenal melalui kiprah yang berbeda.'
+      },
+      {
+        subject: 'IPS · Geografi Indonesia',
+        prompt: 'Letak Indonesia yang berada di sekitar garis khatulistiwa terutama menyebabkan Indonesia beriklim ...',
+        options: ['kutub', 'tropis', 'sedang', 'gurun'],
+        answer: 1,
+        explanation: 'Wilayah yang berada di sekitar khatulistiwa menerima penyinaran matahari sepanjang tahun dan termasuk kawasan beriklim tropis.',
+        check: 'Periksa posisi lintangnya: Indonesia berada dekat 0° lintang, bukan dekat kutub. Wilayah sekitar khatulistiwa termasuk zona tropis.'
+      },
+      {
+        subject: 'IPS · Sistem pemerintahan',
+        prompt: 'Dalam sistem presidensial, presiden terutama berperan sebagai ...',
+        options: [
+          'kepala negara sekaligus kepala pemerintahan',
+          'ketua lembaga peradilan tertinggi',
+          'pemimpin parlemen yang dipilih oleh kabinet',
+          'kepala pemerintahan daerah'
+        ],
+        answer: 0,
+        explanation: 'Dalam sistem presidensial Indonesia, presiden berkedudukan sebagai kepala negara sekaligus kepala pemerintahan.',
+        check: 'Bedakan cabang kekuasaan: presiden memimpin cabang eksekutif, sedangkan pengadilan dan parlemen memiliki fungsi kelembagaan masing-masing.'
+      },
+      {
+        subject: 'IPS · Geografi Indonesia',
+        prompt: 'Sungai yang mengalir di Kalimantan Barat dan dikenal sebagai sungai terpanjang di Indonesia adalah ...',
+        options: ['Sungai Musi', 'Sungai Kapuas', 'Sungai Mahakam', 'Sungai Barito'],
+        answer: 1,
+        explanation: 'Sungai Kapuas terletak di Kalimantan Barat dan dikenal sebagai sungai terpanjang di Indonesia.',
+        check: 'Cocokkan nama dengan wilayahnya: Kapuas berada di Kalimantan Barat. Musi berada di Sumatra Selatan, sedangkan Mahakam dan Barito juga berada di Kalimantan tetapi bukan yang terpanjang.'
+      },
+      {
+        subject: 'IPS · Kegiatan ekspor',
+        prompt: 'Pasangan yang keduanya merupakan komoditas penting dari perkebunan Indonesia adalah ...',
+        options: ['kelapa sawit dan karet', 'beras dan garam', 'ikan laut dan batu bara', 'jagung dan kendaraan'],
+        answer: 0,
+        explanation: 'Kelapa sawit dan karet merupakan hasil perkebunan yang penting bagi produksi dan perdagangan Indonesia.',
+        check: 'Kelompokkan menurut asalnya: kelapa sawit dan karet ditanam di perkebunan; ikan berasal dari perikanan dan batu bara dari pertambangan.'
+      },
+      {
+        subject: 'IPS · Bentang alam',
+        prompt: 'Bentang alam yang terbentuk ketika magma keluar ke permukaan bumi dan membangun tubuh kerucut disebut ...',
+        options: ['delta', 'gunung api', 'meander', 'dataran banjir'],
+        answer: 1,
+        explanation: 'Gunung api terbentuk dari aktivitas vulkanik, termasuk keluarnya lava, abu, dan material lain yang dapat menumpuk di sekitar pusat erupsi.',
+        check: 'Cari petunjuk prosesnya: magma berasal dari dalam bumi dan aktivitasnya disebut vulkanisme. Bentuk lahan yang terbentuk adalah gunung api, bukan bentukan sungai seperti delta atau meander.'
+      },
+      {
+        subject: 'Bahasa Inggris · Simple past',
+        prompt: 'Choose the correct word to complete the sentence: “Last Saturday, Dina ___ to a science museum.”',
+        options: ['go', 'goes', 'went', 'gone'],
+        answer: 2,
+        explanation: '“Last Saturday” menunjukkan waktu lampau yang sudah selesai. Bentuk simple past dari “go” adalah “went”.',
+        check: 'Periksa bentuk kata kerja: go (bentuk dasar), went (simple past), gone (past participle). Kalimat tidak memakai have/has/had, jadi bentuk yang diperlukan adalah simple past: went.'
+      },
+      {
+        subject: 'Bahasa Inggris · For dan since',
+        prompt: 'Choose the correct word: “Our class has been preparing for the competition ___ two months.”',
+        options: ['since', 'for', 'ago', 'during'],
+        answer: 1,
+        explanation: '“Two months” menyatakan durasi. Dalam present perfect, “for” digunakan sebelum durasi waktu.',
+        check: 'Coba ganti dengan titik awal yang jelas: “since May” berarti sejak bulan Mei. Karena kalimat ini menyebut lamanya kegiatan (dua bulan), gunakan “for”.'
+      },
+      {
+        subject: 'Bahasa Inggris · Simple present',
+        prompt: 'Choose the correct word: “Every weekday, Amir ___ the school bus at 7 a.m.”',
+        options: ['catch', 'catches', 'caught', 'catching'],
+        answer: 1,
+        explanation: 'Kalimat menyatakan kebiasaan. Untuk subjek orang ketiga tunggal (Amir), kata kerja simple present mendapat akhiran -s atau -es: catches.',
+        check: 'Ganti subjek dengan “they”: “They catch the bus.” Saat kembali ke “Amir” (he), bentuknya menjadi “catches”.'
+      },
+      {
+        subject: 'Bahasa Inggris · Comparative',
+        prompt: 'Choose the correct word: “This route is ___ than the old one.”',
+        options: ['short', 'shorter', 'shortest', 'more short'],
+        answer: 1,
+        explanation: 'Kata “than” membandingkan dua hal. Untuk kata sifat satu suku kata seperti “short”, bentuk comparative dibuat dengan menambahkan -er: shorter.',
+        check: 'Uji dengan pola pembanding: “A is shorter than B.” Bentuk superlative “shortest” dipakai untuk membandingkan dengan seluruh kelompok, bukan diikuti “than” dalam pola ini.'
+      },
+      {
+        subject: 'Bahasa Inggris · Passive voice',
+        prompt: 'Choose the correct passive form of: “Workers painted the school hall yesterday.”',
+        options: [
+          'The school hall was painted by workers yesterday.',
+          'The school hall is painting by workers yesterday.',
+          'Workers were painted the school hall yesterday.',
+          'The school hall has paint by workers yesterday.'
+        ],
+        answer: 0,
+        explanation: 'Kalimat aktif menggunakan simple past (“painted”). Dalam bentuk pasif, objek menjadi subjek dan polanya adalah was/were + past participle: “was painted”.',
+        check: 'Periksa dua hal: “the school hall” menjadi subjek baru, dan “yesterday” mempertahankan bentuk lampau. Karena hall tunggal, gunakan “was painted”.'
+      },
+      {
+        subject: 'Bahasa Inggris · Vocabulary',
+        prompt: 'In the sentence “Our generous neighbor shared food with everyone,” what does “generous” mean?',
+        options: ['unwilling to help', 'willing to give and share', 'easily confused', 'often in a hurry'],
+        answer: 1,
+        explanation: '“Generous” berarti murah hati atau bersedia memberi dan berbagi. Petunjuknya adalah tindakan tetangga yang membagikan makanan.',
+        check: 'Ganti kata itu dengan makna yang sesuai konteks: “Our kind and giving neighbor shared food.” Makna kalimat tetap masuk akal.'
+      },
+      {
+        subject: 'Bahasa Inggris · Idiom',
+        prompt: 'What does the idiom “break the ice” usually mean?',
+        options: [
+          'to damage something frozen',
+          'to make people feel more comfortable at the start of a meeting',
+          'to cancel a meeting',
+          'to disagree with everyone'
+        ],
+        answer: 1,
+        explanation: '“Break the ice” adalah idiom untuk memulai interaksi dengan cara yang membuat suasana awal terasa lebih santai dan tidak canggung.',
+        check: 'Gunakan konteks sosial: jika seseorang membuat lelucon ringan agar peserta baru mulai berbicara, ia sedang “breaking the ice”, bukan memecahkan es sungguhan.'
+      },
+      {
+        subject: 'Bahasa Inggris · Vocabulary',
+        prompt: 'The adjective “terrestrial” is most closely related to ...',
+        options: ['the land', 'the ocean', 'the atmosphere', 'outer space'],
+        answer: 0,
+        explanation: '“Terrestrial” berarti berhubungan dengan bumi atau daratan. Dalam biologi, organisme terrestrial hidup terutama di darat.',
+        check: 'Bandingkan dengan “aquatic”, yang berhubungan dengan air. Jika organisme hidup di darat, istilah yang cocok adalah “terrestrial”.'
+      },
+      {
+        subject: 'Bahasa Inggris · Antonyms',
+        prompt: 'Choose the antonym of “scarce”.',
+        options: ['rare', 'limited', 'abundant', 'insufficient'],
+        answer: 2,
+        explanation: '“Scarce” berarti langka atau jumlahnya sedikit. Lawan katanya “abundant”, yang berarti tersedia dalam jumlah banyak.',
+        check: 'Letakkan keduanya pada skala jumlah: scarce = sedikit/langka; abundant = banyak/berlimpah. Keduanya berada pada sisi yang berlawanan.'
+      },
+      {
+        subject: 'Bahasa Inggris · For dan since',
+        prompt: 'Choose the correct word: “Nadia has lived in Bandung ___ 2022.”',
+        options: ['since', 'for', 'during', 'ago'],
+        answer: 0,
+        explanation: '“2022” adalah titik awal waktu tertentu. Dalam present perfect, “since” digunakan untuk titik awal, sedangkan “for” digunakan untuk durasi.',
+        check: 'Ubah waktunya menjadi durasi: “for four years”. Karena kalimat menyebut tahun mulai yang spesifik, yaitu 2022, pilih “since”.'
+      },
+      {
+        subject: 'Pendidikan Agama Islam · Al-Qur’an',
+        prompt: 'Surah Al-Fatihah terdiri atas ... ayat.',
+        options: ['5', '6', '7', '8'],
+        answer: 2,
+        explanation: 'Surah Al-Fatihah terdiri dari tujuh ayat dan menjadi surah pembuka dalam Al-Qur’an.',
+        check: 'Periksa penomoran ayat pada mushaf yang digunakan dalam pembelajaran: jumlah ayat Surah Al-Fatihah tercantum tujuh.'
+      },
+      {
+        subject: 'Pendidikan Agama Islam · Rukun Islam',
+        prompt: 'Setelah syahadat, rukun Islam yang kedua adalah ...',
+        options: ['menunaikan zakat', 'melaksanakan salat', 'berpuasa Ramadan', 'menunaikan haji'],
+        answer: 1,
+        explanation: 'Urutan rukun Islam dimulai dengan syahadat, kemudian salat, zakat, puasa Ramadan, dan haji bagi yang mampu.',
+        check: 'Cocokkan urutannya: 1 syahadat, 2 salat, 3 zakat, 4 puasa, 5 haji. Jadi nomor kedua adalah salat.'
+      },
+      {
+        subject: 'Pendidikan Agama Islam · Doa',
+        prompt: 'Dalam ajaran Islam, ungkapan “Inna lillahi wa inna ilaihi raji’un” lazim diucapkan ketika ...',
+        options: [
+          'mendengar kabar musibah atau kehilangan',
+          'memulai perjalanan belajar',
+          'menyambut tamu yang datang',
+          'mengakhiri waktu makan'
+        ],
+        answer: 0,
+        explanation: 'Kalimat istirja mengingatkan bahwa manusia milik Allah dan akan kembali kepada-Nya. Kalimat ini lazim diucapkan saat menghadapi atau mendengar musibah.',
+        check: 'Perhatikan maknanya: ungkapan tersebut menyatakan kepasrahan kepada Allah ketika terjadi kehilangan atau musibah, bukan salam untuk kegiatan sehari-hari.'
+      },
+      {
+        subject: 'Pendidikan Agama Islam · Huruf hijaiyah',
+        prompt: 'Ada berapa huruf hijaiyah yang tidak menyambung ke huruf berikutnya dalam tulisan Arab?',
+        options: ['4', '5', '6', '7'],
+        answer: 2,
+        explanation: 'Jumlahnya enam: alif, dal, dzal, ra, zai, dan wau. Huruf-huruf tersebut dapat tersambung dari sisi sebelumnya, tetapi tidak menyambung ke huruf sesudahnya.',
+        check: 'Cek daftar enam huruf: ا، د، ذ، ر، ز، و. Menghitung satu per satu menghasilkan enam huruf.'
+      },
+      {
+        subject: 'Pendidikan Agama Islam · Tajwid',
+        prompt: 'Jika nun sukun atau tanwin bertemu huruf ba (ب), hukum bacaannya adalah ...',
+        options: ['izhar', 'iqlab', 'ikhfa', 'idgham'],
+        answer: 1,
+        explanation: 'Iqlab terjadi ketika nun sukun atau tanwin bertemu huruf ba. Bunyi nun berubah menjadi mim samar disertai dengung.',
+        check: 'Ingat huruf pemicunya: ba (ب) menandai iqlab. Hukum lain memiliki kelompok huruf dan cara baca yang berbeda.'
+      },
+      {
+        subject: 'Pendidikan Agama Islam · Zakat',
+        prompt: 'Dalam pelajaran dasar fikih, siapa yang memenuhi syarat umum untuk menunaikan zakat fitrah?',
+        options: [
+          'setiap orang yang memiliki penghasilan tetap',
+          'seorang muslim yang memiliki kelebihan makanan pokok untuk dirinya dan tanggungannya menjelang Idulfitri',
+          'hanya orang yang memiliki harta mencapai nisab emas',
+          'hanya orang yang sudah lanjut usia'
+        ],
+        answer: 1,
+        explanation: 'Secara umum, zakat fitrah diwajibkan bagi muslim yang memiliki kecukupan dan kelebihan bahan makanan pokok pada waktu kewajibannya. Rincian waktu dan ketentuan dapat dijelaskan lebih lanjut menurut fikih yang dipelajari.',
+        check: 'Periksa syarat yang relevan: status muslim dan adanya kecukupan/kelebihan makanan pokok. Zakat fitrah tidak mensyaratkan penghasilan tetap atau nisab emas seperti zakat harta.'
+      }
+    ];
+
+    const form = document.getElementById('quiz-form');
+    const questionContainer = document.getElementById('questions');
+    const results = document.getElementById('results');
+    const scoreElement = document.getElementById('score');
+    const scoreNote = document.getElementById('score-note');
+    const reviews = document.getElementById('reviews');
+    const notice = document.getElementById('notice');
+    const submitButton = document.getElementById('submit-button');
+    const resetButton = document.getElementById('reset-button');
+    let graded = false;
+
+    function renderQuestions() {
+      questions.forEach(function (question, index) {
+        const article = document.createElement('article');
+        article.className = 'question';
+
+        const top = document.createElement('div');
+        top.className = 'question-top';
+        const number = document.createElement('span');
+        number.className = 'number';
+        number.textContent = String(index + 1);
+        const subject = document.createElement('span');
+        subject.className = 'subject';
+        subject.textContent = question.subject;
+        top.append(number, subject);
+
+        const prompt = document.createElement('p');
+        prompt.className = 'question-text';
+        prompt.id = 'question-text-' + index;
+        prompt.textContent = question.prompt;
+
+        const fieldset = document.createElement('fieldset');
+        fieldset.setAttribute('aria-describedby', prompt.id);
+        const legend = document.createElement('legend');
+        legend.textContent = 'Pilih satu jawaban';
+        fieldset.appendChild(legend);
+
+        question.options.forEach(function (option, optionIndex) {
+          const label = document.createElement('label');
+          label.className = 'option';
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = 'question-' + index;
+          input.value = String(optionIndex);
+          const text = document.createElement('span');
+          text.textContent = String.fromCharCode(65 + optionIndex) + '. ' + option;
+          label.append(input, text);
+          fieldset.appendChild(label);
+        });
+
+        article.append(top, prompt, fieldset);
+        questionContainer.appendChild(article);
+      });
+    }
+
+    function appendText(parent, tagName, label, value) {
+      const paragraph = document.createElement(tagName);
+      const strong = document.createElement('strong');
+      strong.textContent = label + ' ';
+      paragraph.append(strong, document.createTextNode(value));
+      parent.appendChild(paragraph);
+    }
+
+    function renderReview(question, index, selectedIndex, isCorrect) {
+      const article = document.createElement('article');
+      article.className = 'review ' + (isCorrect ? 'correct' : 'incorrect');
+
+      const details = document.createElement('details');
+      if (!isCorrect) details.open = true;
+      const summary = document.createElement('summary');
+      summary.textContent = 'Soal ' + (index + 1) + ' — ' + (isCorrect ? 'Benar' : 'Belum tepat') + ' · ' + question.subject;
+
+      const body = document.createElement('div');
+      body.className = 'review-body';
+      appendText(body, 'p', 'Soal:', question.prompt);
+      appendText(body, 'p', 'Jawabanmu:', question.options[selectedIndex]);
+      appendText(body, 'p', 'Jawaban yang tepat:', question.options[question.answer]);
+      appendText(body, 'p', 'Ulasan:', question.explanation);
+      appendText(body, 'p', 'Cara memeriksa ulang:', question.check);
+      details.append(summary, body);
+      article.appendChild(details);
+      return article;
+    }
+
+    renderQuestions();
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (graded) return;
+
+      const selectedAnswers = questions.map(function (_, index) {
+        return form.querySelector('input[name="question-' + index + '"]:checked');
+      });
+      const unanswered = selectedAnswers.findIndex(function (answer) { return answer === null; });
+
+      if (unanswered !== -1) {
+        notice.textContent = 'Jawab semua soal terlebih dahulu. Soal nomor ' + (unanswered + 1) + ' belum dijawab.';
+        const firstChoice = form.querySelector('input[name="question-' + unanswered + '"]');
+        firstChoice.focus();
+        firstChoice.closest('.question').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      notice.textContent = '';
+      graded = true;
+      let correctCount = 0;
+      reviews.replaceChildren();
+
+      questions.forEach(function (question, index) {
+        const selectedIndex = Number(selectedAnswers[index].value);
+        const isCorrect = selectedIndex === question.answer;
+        if (isCorrect) correctCount += 1;
+        reviews.appendChild(renderReview(question, index, selectedIndex, isCorrect));
+      });
+
+      const percentage = Math.round((correctCount / questions.length) * 100);
+      scoreElement.textContent = correctCount + ' / ' + questions.length + ' benar';
+      scoreNote.textContent = 'Nilai: ' + percentage + '%. Buka pembahasan untuk melihat cara memeriksa jawaban.';
+      results.hidden = false;
+      submitButton.disabled = true;
+      submitButton.textContent = 'Jawaban Sudah Diperiksa';
+      resetButton.hidden = false;
+      results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    resetButton.addEventListener('click', function () {
+      form.reset();
+      graded = false;
+      results.hidden = true;
+      reviews.replaceChildren();
+      scoreElement.textContent = '';
+      scoreNote.textContent = '';
+      notice.textContent = '';
+      submitButton.disabled = false;
+      submitButton.textContent = 'Periksa Jawaban';
+      resetButton.hidden = true;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

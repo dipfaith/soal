@@ -8,7 +8,16 @@
     { id: 'indonesia', name: 'Bahasa Indonesia', icon: '📖', description: 'Ejaan, kalimat, paragraf & sastra' },
     { id: 'ipa', name: 'IPA (Sains)', icon: '🔬', description: 'Makhluk hidup, energi, fisika & biologi' },
     { id: 'ips', name: 'IPS', icon: '🌍', description: 'Sejarah, geografi, ekonomi & masyarakat' },
-    { id: 'inggris', name: 'Bahasa Inggris', icon: '🗣️', description: 'Vocabulary, grammar & reading' }
+    { id: 'inggris', name: 'Bahasa Inggris', icon: '🗣️', description: 'Vocabulary, grammar & reading' },
+    {
+      id: 'masuk-sma',
+      name: 'Masuk SMA',
+      icon: '🎓',
+      description: 'Latihan persiapan seleksi masuk SMA',
+      href: 'sma-masuk/latihan_01.html',
+      level: 'SMP',
+      questionCount: 60
+    }
   ];
 
   var QUESTIONS = [

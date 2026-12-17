@@ -205,18 +205,26 @@
   // Render Subjects & Selection Summary
   function renderSubjects() {
     els.subjectGrid.innerHTML = '';
-    var i, subj, count, card, iconEl, infoEl, nameEl, metaEl;
+    var i, subj, count, card, iconEl, infoEl, nameEl, metaEl, isLink;
 
     for (i = 0; i < bank.subjects.length; i++) {
       subj = bank.subjects[i];
-      count = getFilteredQuestions(state.selectedLevel, subj.id).length;
+      isLink = Boolean(subj.href);
+      if (isLink && state.selectedLevel !== subj.level) {
+        continue;
+      }
+      count = isLink ? subj.questionCount : getFilteredQuestions(state.selectedLevel, subj.id).length;
 
-      card = doc.createElement('button');
-      card.type = 'button';
-      card.className = 'subject-card' + (state.selectedSubject === subj.id ? ' is-selected' : '');
-      card.setAttribute('data-subject', subj.id);
-      card.setAttribute('role', 'radio');
-      card.setAttribute('aria-checked', state.selectedSubject === subj.id ? 'true' : 'false');
+      card = doc.createElement(isLink ? 'a' : 'button');
+      if (isLink) {
+        card.href = subj.href;
+        card.className = 'subject-card subject-card-link';
+      } else {
+        card.type = 'button';
+        card.className = 'subject-card' + (state.selectedSubject === subj.id ? ' is-selected' : '');
+        card.setAttribute('data-subject', subj.id);
+        card.setAttribute('aria-pressed', state.selectedSubject === subj.id ? 'true' : 'false');
+      }
 
       iconEl = doc.createElement('span');
       iconEl.className = 'subject-icon';
@@ -239,13 +247,15 @@
       card.appendChild(iconEl);
       card.appendChild(infoEl);
 
-      (function (subjectId) {
-        card.addEventListener('click', function () {
-          state.selectedSubject = subjectId;
-          renderSubjects();
-          updateHomeSummary();
-        });
-      })(subj.id);
+      if (!isLink) {
+        (function (subjectId) {
+          card.addEventListener('click', function () {
+            state.selectedSubject = subjectId;
+            renderSubjects();
+            updateHomeSummary();
+          });
+        })(subj.id);
+      }
 
       els.subjectGrid.appendChild(card);
     }
