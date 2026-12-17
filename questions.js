@@ -10,12 +10,12 @@
     { id: 'ips', name: 'IPS', icon: '🌍', description: 'Sejarah, geografi, ekonomi & masyarakat' },
     { id: 'inggris', name: 'Bahasa Inggris', icon: '🗣️', description: 'Vocabulary, grammar & reading' },
     {
-      id: 'masuk-sma',
-      name: 'Masuk SMA',
+      id: 'mamikos',
+      name: 'Mamikos',
       icon: '🎓',
       description: 'Latihan persiapan seleksi masuk SMA',
       href: 'sma-masuk/latihan_01.html',
-      level: 'SMP',
+      level: 'masuk-sma',
       questionCount: 60
     }
   ];
