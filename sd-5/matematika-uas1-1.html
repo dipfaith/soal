@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matematika UAS 1 — SD Kelas 5</title>
+  <style>
+    :root{color-scheme:light;--ink:#172033;--muted:#5c6678;--paper:#eef3fa;--card:#fff;--line:#d9e2ef;--blue:#2458c6;--blue-dark:#183e8a;--blue-soft:#edf3ff;--green:#176b43;--green-soft:#eaf7ef;--red:#a12e31;--red-soft:#fff0ef;--gold:#d9a900;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);line-height:1.55}.page{width:min(900px,calc(100% - 24px));margin:auto;padding:24px 0 48px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px #1d35520a}.hero{padding:26px;margin-bottom:16px}.hero h1{margin:6px 0 8px;font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.12}.hero p{margin:8px 0;color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chip{padding:5px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue-dark);font-weight:700;font-size:.85rem}.question{padding:20px;margin:12px 0}.question-number{display:inline-grid;width:32px;height:32px;place-items:center;margin-right:8px;border-radius:9px;background:var(--blue-soft);color:var(--blue-dark);font-weight:800}.question-text{display:inline;font-size:1.05rem}.options{display:grid;gap:8px;margin:16px 0 0;padding:0;border:0}.option{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.option:hover{background:#f7f9fd}.option:has(input:checked){background:var(--blue-soft);border-color:var(--blue)}.option input{margin-top:4px;accent-color:var(--blue)}button,a,summary,input{touch-action:manipulation}input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0}.actions button{min-height:46px;padding:10px 18px;border:0;border-radius:10px;font:inherit;font-weight:800;cursor:pointer}.primary{color:#fff;background:var(--blue)}.secondary{color:var(--blue-dark);background:var(--blue-soft)}.notice{color:var(--red);font-weight:700}.results{padding:22px;margin:20px 0;border-top:5px solid var(--blue)}.results[hidden]{display:none}.score{font-size:2rem;font-weight:850;color:var(--blue-dark)}.review{margin:10px 0;border:1px solid var(--line);border-radius:11px;overflow:hidden}.review.correct{border-left:5px solid var(--green)}.review.incorrect{border-left:5px solid var(--red)}.review summary{padding:12px 14px;font-weight:800;cursor:pointer}.review.correct summary{background:var(--green-soft);color:var(--green)}.review.incorrect summary{background:var(--red-soft);color:var(--red)}.review-body{padding:4px 16px 16px}.source{padding:16px 20px;color:var(--muted)}footer{text-align:center;color:var(--muted);padding-top:14px}a{color:var(--blue-dark)}@media(max-width:600px){.page{width:min(100% - 16px,900px);padding-top:12px}.hero,.question,.results{border-radius:12px}.hero{padding:20px}.question{padding:16px}}
+  </style>
+</head>
+<body>
+<main class="page">
+  <nav><a href="../index.html">← Kembali ke halaman utama</a></nav>
+  <header class="hero card">
+    <p><strong>Matematika • UAS Semester 1</strong></p>
+    <h1>Latihan Matematika Kelas 5 SD</h1>
+    <p>Paket 25 soal pilihan ganda. Kerjakan semua soal, lalu pilih <strong>Periksa Jawaban</strong>.</p>
+    <div class="chips"><span class="chip">Nilai tempat</span><span class="chip">KPK dan FPB</span><span class="chip">Pecahan</span><span class="chip">Keliling</span><span class="chip">Luas</span></div>
+  </header>
+  <form id="quiz">
+    <div id="questions"></div>
+    <div class="actions">
+      <button class="primary" type="submit">Periksa Jawaban</button>
+      <button class="secondary" id="reset" type="button">Ulangi Latihan</button>
+      <span id="notice" class="notice" role="alert"></span>
+    </div>
+  </form>
+  <section id="results" class="results card" hidden aria-live="polite">
+    <h2>Hasil Evaluasi</h2>
+    <div id="score" class="score"></div>
+    <div id="reviews"></div>
+  </section>
+  <section class="source card">
+    <strong>Referensi konsep:</strong>
+    <a href="https://www.twinkl.co.id/blog/soal-matematika-kelas-5-semester-1" target="_blank" rel="noopener noreferrer">Twinkl — Soal Matematika Kelas 5 Semester 1</a>.
+    Semua soal pada halaman ini menggunakan redaksi dan angka baru berdasarkan konsep materi sumber.
+  </section>
+  <footer><a href="../index.html">Kembali ke halaman utama</a></footer>
+</main>
+<script>
+const questions=[
+{q:"Pada bilangan 47.293, angka 7 menempati nilai tempat …",o:["Puluhan ribu","Ribuan","Ratusan"],a:1,e:"Susunan dari kiri pada 47.293 adalah puluh ribuan, ribuan, ratusan, puluhan, dan satuan.",p:"Uraikan 47.293 menjadi 40.000 + 7.000 + 200 + 90 + 3."},
+{q:"Nilai angka 8 pada bilangan 82.516 adalah …",o:["800","8.000","80.000"],a:2,e:"Angka 8 berada pada tempat puluh ribuan.",p:"Bentuk panjangnya menunjukkan 80.000 sebagai bagian dari bilangan."},
+{q:"Bilangan yang mempunyai 3 pada tempat ribuan adalah …",o:["13.245","23.451","31.254"],a:0,e:"Pada 13.245, angka 3 berada tepat pada tempat ribuan.",p:"Angka keempat dari kanan adalah 3 pada 13.245."},
+{q:"Hasil penjumlahan nilai 6 pada puluhan ribu dan 6 pada ratusan pada bilangan 65.612 adalah …",o:["60.600","66.600","60.060"],a:0,e:"Nilainya adalah 60.000 + 600 = 60.600.",p:"Pisahkan kedua angka 6 menurut nilai tempatnya."},
+{q:"Urutan bilangan 71.205, 71.052, 71.520 dari terkecil adalah …",o:["71.052, 71.205, 71.520","71.205, 71.052, 71.520","71.520, 71.205, 71.052"],a:0,e:"Bandingkan ratusannya: 052, 205, lalu 520.",p:"Letakkan pada garis bilangan dan bandingkan tiga angka terakhir."},
+{q:"FPB dari 18 dan 24 adalah …",o:["6","8","12"],a:0,e:"Faktor bersama terbesar dari 18 dan 24 adalah 6.",p:"Faktor 18: 1,2,3,6,9,18; faktor 24: 1,2,3,4,6,8,12,24."},
+{q:"KPK dari 6 dan 8 adalah …",o:["24","32","48"],a:0,e:"Kelipatan bersama terkecil dari 6 dan 8 adalah 24.",p:"Kelipatan 6: 6,12,18,24; kelipatan 8: 8,16,24."},
+{q:"FPB dari 30 dan 45 adalah …",o:["5","15","30"],a:1,e:"Faktor bersama terbesar dari 30 dan 45 adalah 15.",p:"Cek pembagian: 30:15 = 2 dan 45:15 = 3."},
+{q:"KPK dari 9 dan 12 adalah …",o:["36","45","108"],a:0,e:"Kelipatan pertama yang sama dari 9 dan 12 adalah 36.",p:"Kelipatan 9 dan 12 bertemu pada 36."},
+{q:"Tiga lampu menyala setiap 4, 6, dan 8 menit. Ketiganya menyala bersama setiap … menit.",o:["12","24","32"],a:1,e:"KPK dari 4, 6, dan 8 adalah 24.",p:"24 habis dibagi 4, 6, dan 8."},
+{q:"Pecahan yang senilai dengan 2/5 adalah …",o:["4/10","5/10","6/15"],a:0,e:"Mengalikan pembilang dan penyebut 2/5 dengan 2 menghasilkan 4/10.",p:"Sederhanakan 4/10 dengan membagi pembilang dan penyebut dengan 2."},
+{q:"Urutan dari terkecil untuk 1/2, 3/4, dan 2/5 adalah …",o:["2/5, 1/2, 3/4","1/2, 2/5, 3/4","3/4, 1/2, 2/5"],a:0,e:"Samakan penyebut menjadi per-20: 10/20, 15/20, dan 8/20.",p:"Urutan pembilang 8, 10, 15 menghasilkan urutan pecahan semula."},
+{q:"Hasil 3/8 + 1/8 adalah …",o:["1/2","4/16","2/8"],a:0,e:"Penjumlahan pembilangnya menghasilkan 4/8, yang sama dengan 1/2.",p:"Gambarkan delapan bagian dan gabungkan 3 bagian dengan 1 bagian."},
+{q:"Hasil 5/6 - 1/3 adalah …",o:["1/2","4/3","2/6"],a:0,e:"Ubah 1/3 menjadi 2/6, lalu 5/6 - 2/6 = 3/6 = 1/2.",p:"Periksa dengan menjumlahkan hasil 1/2 dan 1/3 menjadi 5/6."},
+{q:"Pecahan 7/4 dapat ditulis sebagai …",o:["1 3/4","1 1/4","1 2/4"],a:0,e:"7 dibagi 4 menghasilkan 1 sisa 3, sehingga 1 3/4.",p:"Kalikan 1 × 4 lalu tambahkan 3 pembilang untuk kembali ke 7/4."},
+{q:"Keliling persegi yang sisinya 14 cm adalah …",o:["56 cm","28 cm","196 cm"],a:0,e:"Keliling persegi adalah 4 × sisi = 4 × 14 = 56 cm.",p:"Jumlahkan keempat sisi: 14 + 14 + 14 + 14 = 56 cm."},
+{q:"Sebidang kebun persegi panjang panjangnya 18 m dan lebarnya 7 m. Kelilingnya adalah …",o:["25 m","50 m","126 m"],a:1,e:"Keliling persegi panjang adalah 2 × (18 + 7) = 50 m.",p:"Hitung panjang 18 + 18 dan lebar 7 + 7."},
+{q:"Segitiga sama sisi panjang setiap sisinya 9 cm. Kelilingnya adalah …",o:["27 cm","18 cm","36 cm"],a:0,e:"Tiga sisi sama panjang: 9 + 9 + 9 = 27 cm.",p:"Gunakan rumus keliling segitiga: jumlah ketiga sisinya."},
+{q:"Keliling persegi panjang dengan panjang 20 cm dan lebar 12 cm adalah …",o:["64 cm","240 cm","32 cm"],a:0,e:"2 × (20 + 12) = 2 × 32 = 64 cm.",p:"Jumlahkan 20 + 12 + 20 + 12."},
+{q:"Pagar dibangun mengelilingi taman segitiga dengan sisi 11 m, 13 m, dan 15 m. Panjang pagar adalah …",o:["39 m","29 m","28 m"],a:0,e:"Keliling adalah jumlah ketiga sisi: 11 + 13 + 15 = 39 m.",p:"Cek dengan menjumlahkan dua sisi dahulu: 24 + 15 = 39 m."},
+{q:"Luas persegi yang panjang sisinya 15 cm adalah …",o:["225 cm²","60 cm²","30 cm²"],a:0,e:"Luas persegi adalah sisi × sisi = 15 × 15 = 225 cm².",p:"Buat perkalian 15 × (10 + 5) = 150 + 75 = 225."},
+{q:"Luas persegi panjang dengan panjang 16 cm dan lebar 9 cm adalah …",o:["144 cm²","50 cm²","25 cm²"],a:0,e:"Luas = panjang × lebar = 16 × 9 = 144 cm².",p:"Cek dengan 9 × (10 + 6) = 90 + 54 = 144."},
+{q:"Dua ubin persegi masing-masing sisinya 7 cm. Luas satu ubin adalah …",o:["49 cm²","28 cm²","14 cm²"],a:0,e:"Luas persegi adalah 7 × 7 = 49 cm².",p:"Hitung baris ubin 7 kali 7 kotak kecil."},
+{q:"Sebuah meja panjangnya 120 cm dan lebarnya 60 cm. Luas permukaan meja adalah …",o:["7.200 cm²","360 cm²","180 cm²"],a:0,e:"Luas = 120 × 60 = 7.200 cm².",p:"Gunakan 120 × 6 = 720, lalu kalikan hasilnya dengan 10."},
+{q:"Luas taman persegi panjang 25 m × 8 m adalah …",o:["200 m²","66 m²","33 m²"],a:0,e:"25 dikalikan 8 menghasilkan 200 m².",p:"Cek dengan 8 × (20 + 5) = 160 + 40 = 200."}
+];
+const container=document.getElementById("questions");
+questions.forEach((item,i)=>{
+  const field=document.createElement("fieldset");field.className="question card";
+  const legend=document.createElement("legend");legend.innerHTML=`<span class="question-number">${i+1}</span><span class="question-text">${item.q}</span>`;field.appendChild(legend);
+  item.o.forEach((text,j)=>{
+    const label=document.createElement("label");label.className="option";
+    label.innerHTML=`<input type="radio" name="q${i}" value="${j}" required aria-label="Pilihan ${String.fromCharCode(65+j)}"> <span><strong>${String.fromCharCode(65+j)}.</strong> ${text}</span>`;
+    field.appendChild(label);
+  });
+  container.appendChild(field);
+});
+document.getElementById("quiz").addEventListener("submit",e=>{
+  e.preventDefault();
+  const missing=[];
+  questions.forEach((_,i)=>{if(!document.querySelector(`input[name="q${i}"]:checked`))missing.push(i+1)});
+  if(missing.length){document.getElementById("notice").textContent=`Belum dijawab: soal ${missing.join(", ")}.`;document.querySelector(`input[name="q${missing[0]-1}"]`)?.focus();return}
+  document.getElementById("notice").textContent="";
+  let correct=0,html="";
+  questions.forEach((item,i)=>{
+    const selected=document.querySelector(`input[name="q${i}"]:checked`);
+    const user=Number(selected.value),ok=user===item.a;if(ok)correct++;
+    html+=`<details class="review ${ok?"correct":"incorrect"}" ${ok?"":"open"}><summary>${i+1}. ${ok?"Benar":"Salah"}</summary><div class="review-body"><p><strong>Jawabanmu:</strong> ${String.fromCharCode(65+user)}. ${item.o[user]}</p><p><strong>Jawaban yang tepat:</strong> ${String.fromCharCode(65+item.a)}. ${item.o[item.a]}</p><p>${item.e}</p><p><strong>Cara memeriksa:</strong> ${item.p}</p></div></details>`;
+  });
+  document.getElementById("score").textContent=`${correct} / ${questions.length} benar (${Math.round(correct/questions.length*100)}%)`;
+  document.getElementById("reviews").innerHTML=html;
+  document.getElementById("results").hidden=false;
+  document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  document.getElementById("quiz").reset();
+  document.getElementById("notice").textContent="";
+  document.getElementById("results").hidden=true;
+  document.getElementById("reviews").innerHTML="";
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>

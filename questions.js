@@ -37,6 +37,16 @@
       href: 'sd-2/matematika-uas2-1.html',
       level: 'sd-2',
       questionCount: 25
+    },
+    {
+      id: 'matematika-sd5-uas1-1',
+      name: 'Matematika — UAS Semester 1',
+      icon: '🧮',
+      description: '25 soal Matematika SD Kelas 5',
+      subject: 'matematika',
+      href: 'sd-5/matematika-uas1-1.html',
+      level: 'sd-5',
+      questionCount: 25
     }
   ];
 
