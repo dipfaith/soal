@@ -27,7 +27,8 @@ Halaman latihan dapat dibuka langsung dari browser, termasuk melalui `file://`. 
 | SD Kelas 2 | Matematika — UAS Semester 2 | 25 |
 | SD Kelas 5 | Matematika — UAS Semester 1 | 100 |
 | SD Kelas 5 | Matematika — UAS Semester 1 Paket 2 | 40 |
-| Persiapan masuk SMA | Latihan Tes Masuk SMA | 60 |
+| Persiapan masuk SMA | Latihan 01 | 60 |
+| Persiapan masuk SMA | Latihan 02 — Numerasi & Logika | 45 |
 
 Katalog juga mencantumkan mata pelajaran Bahasa Indonesia, IPA, IPS, dan Bahasa Inggris sebagai kategori untuk pengembangan paket berikutnya.
 

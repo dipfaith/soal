@@ -8,14 +8,25 @@
     { id: 'ipa', name: 'IPA (Sains)', icon: '🔬', description: 'Makhluk hidup, energi, fisika & biologi' },
     { id: 'ips', name: 'IPS', icon: '🌍', description: 'Sejarah, geografi, ekonomi & masyarakat' },
     { id: 'inggris', name: 'Bahasa Inggris', icon: '🗣️', description: 'Vocabulary, grammar & reading' },
+    { id: 'penalaran', name: 'Penalaran', icon: '🧠', description: 'Numerasi, aljabar, logika, dan pemecahan masalah' },
     {
-      id: 'mamikos',
-      name: 'Mamikos',
+      id: 'latihan_01',
+      name: 'Latihan 01',
       icon: '🎓',
       description: 'Latihan persiapan seleksi masuk SMA',
       href: 'sma-masuk/latihan_01.html',
       level: 'masuk-sma',
       questionCount: 60
+    },
+    {
+      id: 'latihan_02',
+      name: 'Latihan 02 — Numerasi & Logika',
+      icon: '🧠',
+      description: '45 soal orisinal Matematika dan penalaran untuk persiapan masuk SMA',
+      subject: 'penalaran',
+      href: 'sma-masuk/latihan_02.html',
+      level: 'masuk-sma',
+      questionCount: 45
     },
     {
       id: 'matematika-uas1-1',

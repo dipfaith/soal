@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="45 soal orisinal numerasi, matematika, dan logika untuk persiapan masuk SMA.">
+  <title>Latihan Tes Masuk SMA — Paket 02</title>
+  <link rel="stylesheet" href="../assets/quiz.css">
+</head>
+<body class="sma-quiz">
+  <main class="page page--sma">
+    <nav aria-label="Navigasi halaman">
+      <a href="../index.html">← Kembali ke halaman utama</a>
+    </nav>
+    <header class="hero">
+      <div class="hero-topline">
+        <div class="eyebrow">Simulasi persiapan seleksi</div>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan Tes Masuk SMA — Paket 02</h1>
+      <p class="intro">Empat puluh lima soal pilihan ganda orisinal untuk melatih numerasi, aljabar, logika, geometri, dan pemecahan masalah. Soal dibuat baru berdasarkan konsep dalam referensi, bukan salinan redaksi soal dari dokumen.</p>
+      <div class="chips" aria-label="Bidang yang dilatih">
+        <span class="chip">Numerasi</span>
+        <span class="chip">Aljabar</span>
+        <span class="chip">Logika</span>
+        <span class="chip">Geometri</span>
+        <span class="chip">Peluang</span>
+      </div>
+      <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban untuk setiap soal, lalu tekan <strong>Periksa Jawaban</strong>. Setelah dinilai, pembahasan jawaban benar bisa dibuka; pembahasan jawaban yang salah akan langsung terlihat.</p>
+    </header>
+
+    <section id="results" class="results" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+        <div id="result-time" class="score-note result-time">00:00</div>
+      </div>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>45 soal · Pilih satu jawaban tiap nomor</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <aside class="source">
+      <strong>Referensi topik:</strong>
+      <a href="https://www.scribd.com/document/901090767/50-Contoh-Soal-Tes-Masuk-SMA-Unggulan-2025-Print" target="_blank" rel="noopener noreferrer">Soal Ujian Masuk SMA 2025 — Scribd</a>.
+      Paket mengikuti 45 soal yang terlihat pada dokumen dan menyajikan soal baru berdasarkan konsepnya.
+    </aside>
+    <footer>
+      <p>Kerjakan dengan teliti, lalu gunakan pembahasan untuk memeriksa cara berpikirmu.</p>
+      <a href="../index.html">← Kembali ke halaman utama</a>
+    </footer>
+  </main>
+
+  <script src="../assets/quiz.js"></script>
+  <script>
+    SOAL_QUIZ.init({
+      questions: [
+        {
+          q: 'Delapan teknisi dapat menyelesaikan perakitan dalam 12 hari. Jika hanya enam teknisi bekerja dengan laju yang sama, berapa hari diperlukan?',
+          o: ['14 hari', '15 hari', '16 hari', '18 hari'],
+          a: 2,
+          e: 'Jumlah pekerjaan adalah 8 × 12 = 96 hari-teknisi. Dengan enam teknisi, waktunya 96 ÷ 6 = 16 hari.',
+          p: 'Cek hasil kali pekerja dan hari: 6 × 16 = 96 hari-teknisi, sama seperti 8 × 12.'
+        },
+        {
+          q: 'Perhatikan pola 150, 138, 127, 117, ... Angka berikutnya adalah ...',
+          o: ['106', '107', '108', '109'],
+          a: 2,
+          e: 'Pengurangannya berturut-turut 12, 11, dan 10. Berikutnya dikurangi 9, sehingga 117 − 9 = 108.',
+          p: 'Selisih antarangka membentuk urutan 12, 11, 10, 9. Mengurangkan 9 dari 117 menghasilkan 108.'
+        },
+        {
+          q: 'Sekarang pukul 08.35. Pukul berapa 195 menit lagi?',
+          o: ['11.35', '11.45', '11.50', '12.05'],
+          a: 2,
+          e: '195 menit sama dengan 3 jam 15 menit. Menambahkan durasi itu ke 08.35 menghasilkan 11.50.',
+          p: 'Dari 08.35 ke 11.35 ada 180 menit; tambah 15 menit lagi menjadi 11.50.'
+        },
+        {
+          q: 'Sebuah tas seharga Rp240.000 mendapat potongan 15%. Berapa harga yang harus dibayar?',
+          o: ['Rp196.000', 'Rp204.000', 'Rp210.000', 'Rp216.000'],
+          a: 1,
+          e: 'Potongan 15% adalah Rp36.000. Harga setelah potongan menjadi Rp240.000 − Rp36.000 = Rp204.000.',
+          p: 'Harga setelah diskon adalah 85% dari harga awal: 0,85 × Rp240.000 = Rp204.000.'
+        },
+        {
+          q: 'Jika 3P = 18 dan P + Q = 13, berapakah Q?',
+          o: ['5', '6', '7', '8'],
+          a: 2,
+          e: 'Dari 3P = 18 diperoleh P = 6. Maka Q = 13 − 6 = 7.',
+          p: 'Substitusikan kembali: 6 + 7 = 13 dan 3 × 6 = 18.'
+        },
+        {
+          q: 'Tiga pompa identik masing-masing memindahkan 4 liter air per menit. Berapa liter air yang dipindahkan bersama-sama selama 5 menit?',
+          o: ['45 liter', '50 liter', '60 liter', '75 liter'],
+          a: 2,
+          e: 'Laju gabungan adalah 3 × 4 = 12 liter per menit. Dalam 5 menit, volumenya 12 × 5 = 60 liter.',
+          p: 'Setiap pompa memindahkan 4 × 5 = 20 liter; tiga pompa memindahkan 3 × 20 = 60 liter.'
+        },
+        {
+          q: 'Semua reptil berdarah dingin. Seekor iguana adalah reptil. Kesimpulan yang pasti benar adalah ...',
+          o: ['Iguana berdarah dingin', 'Semua hewan berdarah dingin adalah iguana', 'Iguana bukan reptil', 'Tidak ada reptil yang berdarah dingin'],
+          a: 0,
+          e: 'Jika semua anggota kelompok reptil berdarah dingin dan iguana termasuk reptil, iguana juga berdarah dingin.',
+          p: 'Tempatkan iguana dalam kelompok reptil terlebih dahulu; sifat yang berlaku untuk seluruh kelompok berlaku pula pada iguana.'
+        },
+        {
+          q: 'Lengkapi urutan: 3, 6, 12, 24, ...',
+          o: ['36', '42', '48', '54'],
+          a: 2,
+          e: 'Setiap bilangan dikalikan 2. Karena itu, 24 × 2 = 48.',
+          p: 'Bagi bilangan berturut-turut: 6 ÷ 3, 12 ÷ 6, dan 24 ÷ 12 semuanya 2; langkah yang sama memberi 48.'
+        },
+        {
+          q: 'Jika 9y = 72, nilai y adalah ...',
+          o: ['6', '7', '8', '9'],
+          a: 2,
+          e: 'Bagi kedua ruas dengan 9: y = 72 ÷ 9 = 8.',
+          p: 'Uji dengan substitusi: 9 × 8 = 72.'
+        },
+        {
+          q: 'Berapakah 35% dari 360?',
+          o: ['116', '120', '126', '132'],
+          a: 2,
+          e: '35% × 360 = 0,35 × 360 = 126.',
+          p: 'Hitung 30% dari 360 yaitu 108 dan 5% yaitu 18; jumlahnya 108 + 18 = 126.'
+        },
+        {
+          q: 'Setiap relawan perpustakaan memakai kartu identitas. Sinta adalah relawan perpustakaan. Kesimpulan yang tepat adalah ...',
+          o: ['Sinta memakai kartu identitas', 'Sinta mengelola semua perpustakaan', 'Semua pemakai kartu adalah relawan', 'Sinta bukan relawan'],
+          a: 0,
+          e: 'Sinta termasuk kelompok relawan perpustakaan, sehingga aturan tentang kartu identitas berlaku kepadanya.',
+          p: 'Cocokkan premis kedua dengan aturan umum: siapa pun yang termasuk relawan harus memakai kartu identitas.'
+        },
+        {
+          q: 'Dua spidol dan tiga buku catatan berharga Rp33.000. Jika satu buku catatan berharga Rp7.000, berapa harga satu spidol?',
+          o: ['Rp4.000', 'Rp5.000', 'Rp6.000', 'Rp7.000'],
+          a: 2,
+          e: 'Tiga buku catatan berharga Rp21.000. Sisa Rp12.000 adalah harga dua spidol, jadi satu spidol Rp6.000.',
+          p: 'Periksa totalnya: 2 × Rp6.000 + 3 × Rp7.000 = Rp12.000 + Rp21.000 = Rp33.000.'
+        },
+        {
+          q: 'Sebuah acara dimulai pukul 09.20 dan berlangsung selama 175 menit. Pukul berapa acara berakhir?',
+          o: ['11.55', '12.05', '12.15', '12.25'],
+          a: 2,
+          e: '175 menit sama dengan 2 jam 55 menit. Pukul 09.20 ditambah durasi tersebut menjadi 12.15.',
+          p: 'Tambahkan 120 menit untuk sampai ke 11.20, lalu 55 menit lagi menjadi 12.15.'
+        },
+        {
+          q: 'Bilangan 9, 16, 25, 36, ... mengikuti pola kuadrat berurutan. Bilangan selanjutnya adalah ...',
+          o: ['42', '45', '49', '56'],
+          a: 2,
+          e: 'Bilangan-bilangan tersebut adalah 3², 4², 5², dan 6². Berikutnya 7² = 49.',
+          p: 'Selisihnya 7, 9, dan 11. Selisih berikutnya 13, sehingga 36 + 13 = 49.'
+        },
+        {
+          q: 'Tentukan x jika 4x − 7 = 21.',
+          o: ['5', '6', '7', '8'],
+          a: 2,
+          e: 'Tambahkan 7 pada kedua ruas sehingga 4x = 28. Jadi x = 7.',
+          p: 'Substitusi x = 7 memberi 4 × 7 − 7 = 28 − 7 = 21.'
+        },
+        {
+          q: 'Semua mamalia bernapas dengan paru-paru. Paus termasuk mamalia. Kesimpulan yang benar adalah ...',
+          o: ['Paus bernapas dengan paru-paru', 'Semua hewan berparu-paru adalah paus', 'Paus bukan mamalia', 'Tidak ada mamalia yang bernapas'],
+          a: 0,
+          e: 'Sifat yang berlaku bagi semua mamalia juga berlaku untuk paus karena paus termasuk mamalia.',
+          p: 'Periksa hubungan kelompok: paus berada di dalam kelompok mamalia, jadi sifat umum mamalia berlaku pada paus.'
+        },
+        {
+          q: 'Harga sebuah jaket Rp250.000. Setelah mendapat potongan 12%, berapa harga akhirnya?',
+          o: ['Rp215.000', 'Rp220.000', 'Rp225.000', 'Rp230.000'],
+          a: 1,
+          e: '12% dari Rp250.000 adalah Rp30.000. Harga akhirnya Rp250.000 − Rp30.000 = Rp220.000.',
+          p: 'Pembeli membayar 88% dari harga awal: 0,88 × Rp250.000 = Rp220.000.'
+        },
+        {
+          q: 'Jarak dua desa adalah 275 km. Jika kendaraan melaju dengan kecepatan rata-rata 55 km/jam, waktu tempuhnya adalah ...',
+          o: ['4 jam', '4,5 jam', '5 jam', '5,5 jam'],
+          a: 2,
+          e: 'Waktu = jarak ÷ kecepatan = 275 ÷ 55 = 5 jam.',
+          p: 'Periksa dengan mengalikan: 55 km/jam × 5 jam = 275 km.'
+        },
+        {
+          q: 'Berapakah hasil 2/3 − 1/6?',
+          o: ['1/3', '1/2', '2/3', '5/6'],
+          a: 1,
+          e: 'Samakan penyebut: 2/3 = 4/6, lalu 4/6 − 1/6 = 3/6 = 1/2.',
+          p: 'Periksa dengan penjumlahan balik: 1/2 + 1/6 = 3/6 + 1/6 = 4/6 = 2/3.'
+        },
+        {
+          q: 'Berapakah hasil 84 ÷ 7?',
+          o: ['10', '11', '12', '13'],
+          a: 2,
+          e: '84 dibagi 7 sama dengan 12.',
+          p: 'Kalikan hasil dengan pembagi: 12 × 7 = 84.'
+        },
+        {
+          q: 'Jika 4C + 3D = 27 dan C = 3, berapa nilai D?',
+          o: ['3', '4', '5', '6'],
+          a: 2,
+          e: 'Masukkan C = 3: 12 + 3D = 27, sehingga 3D = 15 dan D = 5.',
+          p: 'Substitusi C=3 dan D=5 menghasilkan 4×3 + 3×5 = 12 + 15 = 27.'
+        },
+        {
+          q: 'Sebuah segitiga memiliki alas 14 cm dan tinggi 9 cm. Luasnya adalah ...',
+          o: ['56 cm²', '60 cm²', '63 cm²', '70 cm²'],
+          a: 2,
+          e: 'Luas segitiga = 1/2 × alas × tinggi = 1/2 × 14 × 9 = 63 cm².',
+          p: 'Dua segitiga berukuran sama dapat membentuk persegi panjang 14 × 9 = 126 cm²; satu segitiga luasnya setengah, yaitu 63 cm².'
+        },
+        {
+          q: 'Delapan pekerja menyelesaikan proyek dalam 15 hari. Jika jumlah pekerja menjadi 12 dengan produktivitas sama, berapa hari yang diperlukan?',
+          o: ['8 hari', '9 hari', '10 hari', '12 hari'],
+          a: 2,
+          e: 'Total pekerjaan 8 × 15 = 120 hari-pekerja. Dengan 12 pekerja, waktu yang diperlukan 120 ÷ 12 = 10 hari.',
+          p: 'Cek jumlah hari-pekerja: 12 × 10 = 120, sama dengan kebutuhan awal 8 × 15.'
+        },
+        {
+          q: 'Perhatikan urutan 5, 11, 19, 29, 41, ... Angka selanjutnya adalah ...',
+          o: ['51', '53', '55', '57'],
+          a: 2,
+          e: 'Selisih berturut-turut adalah 6, 8, 10, dan 12. Selisih selanjutnya 14, sehingga 41 + 14 = 55.',
+          p: 'Periksa selisihnya sebagai pasangan bilangan genap berurutan: setelah 12, tambahkan 14; hasil akhirnya 55.'
+        },
+        {
+          q: 'Sinonim kata “tekun” adalah ...',
+          o: ['ceroboh', 'gigih', 'ragu', 'malas'],
+          a: 1,
+          e: '“Tekun” berarti rajin dan bersungguh-sungguh; “gigih” memiliki makna yang dekat.',
+          p: 'Dalam konteks belajar, orang yang tekun terus berusaha; kata “gigih” juga menggambarkan keteguhan dalam berusaha.'
+        },
+        {
+          q: 'Lawan kata “hemat” adalah ...',
+          o: ['irit', 'cermat', 'boros', 'sederhana'],
+          a: 2,
+          e: '“Hemat” berarti menggunakan sesuatu dengan hati-hati. “Boros” berarti menggunakannya berlebihan.',
+          p: 'Bandingkan kebiasaan belanja: orang hemat membatasi pengeluaran, sedangkan orang boros mengeluarkan uang tanpa pengendalian.'
+        },
+        {
+          q: 'Jika 9 + 7 = 16, maka 16 − 9 = ...',
+          o: ['5', '6', '7', '8'],
+          a: 2,
+          e: 'Pengurangan membalik penjumlahan: 16 − 9 = 7.',
+          p: 'Periksa dengan operasi kebalikan: 7 + 9 kembali menghasilkan 16.'
+        },
+        {
+          q: 'Tentukan x jika 5x − 8 = 27.',
+          o: ['5', '6', '7', '8'],
+          a: 2,
+          e: 'Tambahkan 8 pada kedua ruas: 5x = 35. Maka x = 7.',
+          p: 'Masukkan 7 ke persamaan awal: 5 × 7 − 8 = 35 − 8 = 27.'
+        },
+        {
+          q: 'Semua kartu anggota Klub Sains berwarna biru. Semua kartu biru disimpan di lemari arsip. Kartu Raka adalah kartu anggota Klub Sains. Kesimpulan yang tepat adalah ...',
+          o: ['Kartu Raka disimpan di lemari arsip', 'Semua kartu arsip milik Raka', 'Kartu Raka bukan kartu biru', 'Hanya kartu Klub Sains yang disimpan di lemari'],
+          a: 0,
+          e: 'Kartu Raka termasuk kartu Klub Sains, jadi berwarna biru. Setiap kartu biru disimpan di lemari arsip.',
+          p: 'Ikuti rantai sifatnya: kartu Raka adalah kartu anggota, kartu anggota berwarna biru, dan kartu biru masuk lemari arsip.'
+        },
+        {
+          q: 'Enam kaleng minuman berharga Rp54.000. Dengan harga satuan yang sama, berapa harga sembilan kaleng?',
+          o: ['Rp72.000', 'Rp78.000', 'Rp81.000', 'Rp84.000'],
+          a: 2,
+          e: 'Harga satu kaleng Rp54.000 ÷ 6 = Rp9.000. Sembilan kaleng berharga 9 × Rp9.000 = Rp81.000.',
+          p: 'Sembilan kaleng adalah 1,5 kali enam kaleng; 1,5 × Rp54.000 = Rp81.000.'
+        },
+        {
+          q: 'Hari ini Jumat. Hari apa 45 hari dari sekarang?',
+          o: ['Minggu', 'Senin', 'Selasa', 'Rabu'],
+          a: 1,
+          e: '45 hari terdiri dari 6 minggu (42 hari) dan sisa 3 hari. Tiga hari setelah Jumat adalah Senin.',
+          p: 'Lompati enam minggu penuh karena hari kembali ke Jumat, lalu maju tiga hari: Sabtu, Minggu, Senin.'
+        },
+        {
+          q: 'Tiga perempat dari suatu bilangan adalah 42. Bilangan tersebut adalah ...',
+          o: ['54', '56', '60', '64'],
+          a: 1,
+          e: 'Jika 3/4 bilangan = 42, maka bilangan = 42 × 4/3 = 56.',
+          p: 'Periksa: 1/4 dari 56 adalah 14, sehingga 3/4-nya 3 × 14 = 42.'
+        },
+        {
+          q: 'Sebuah bus menempuh 210 km dalam 3,5 jam. Berapa kecepatan rata-ratanya?',
+          o: ['50 km/jam', '55 km/jam', '60 km/jam', '65 km/jam'],
+          a: 2,
+          e: 'Kecepatan rata-rata = jarak ÷ waktu = 210 ÷ 3,5 = 60 km/jam.',
+          p: 'Cek hasilnya: 60 km/jam selama 3,5 jam menempuh 210 km.'
+        },
+        {
+          q: 'Jika 5x + 2y = 22 dan x = 2, berapa nilai y?',
+          o: ['3', '5', '6', '7'],
+          a: 2,
+          e: 'Substitusi x=2 memberi 10 + 2y = 22, sehingga 2y = 12 dan y = 6.',
+          p: 'Uji x=2 dan y=6: 5×2 + 2×6 = 10 + 12 = 22.'
+        },
+        {
+          q: 'Hitung 18 − 2 × 5 dengan mengikuti urutan operasi yang benar.',
+          o: ['8', '10', '16', '80'],
+          a: 0,
+          e: 'Perkalian dikerjakan sebelum pengurangan: 2 × 5 = 10, lalu 18 − 10 = 8.',
+          p: 'Tulis ulang sebagai 18 − (2 × 5); hasil perkaliannya 10, sehingga tersisa 8.'
+        },
+        {
+          q: 'Sebuah lingkaran berjari-jari 14 cm. Jika π = 22/7, keliling lingkaran adalah ...',
+          o: ['84 cm', '86 cm', '88 cm', '92 cm'],
+          a: 2,
+          e: 'Keliling = 2πr = 2 × 22/7 × 14 = 88 cm.',
+          p: 'Diameter lingkaran 28 cm. Kalikan π × diameter: 22/7 × 28 = 88 cm.'
+        },
+        {
+          q: 'Dengan operasi perkalian biasa, hasil 9 × 6 adalah ...',
+          o: ['45', '54', '56', '63'],
+          a: 1,
+          e: 'Sembilan kelompok yang masing-masing berisi enam berjumlah 54.',
+          p: 'Penjumlahan berulang 6+6+6+6+6+6+6+6+6 menghasilkan 54.'
+        },
+        {
+          q: 'Jika 6x = 42, berapakah x?',
+          o: ['5', '6', '7', '8'],
+          a: 2,
+          e: 'Bagi kedua ruas dengan 6: x = 42 ÷ 6 = 7.',
+          p: 'Substitusi x=7 menghasilkan 6 × 7 = 42.'
+        },
+        {
+          q: 'Berapakah hasil 125 − 68?',
+          o: ['47', '57', '67', '77'],
+          a: 1,
+          e: '125 − 60 = 65, lalu 65 − 8 = 57.',
+          p: 'Tambahkan selisih ke pengurang: 57 + 68 = 125.'
+        },
+        {
+          q: 'Berapakah 2/5 dari 85?',
+          o: ['30', '32', '34', '36'],
+          a: 2,
+          e: '85 ÷ 5 = 17, lalu 17 × 2 = 34.',
+          p: 'Jika 2/5 bagian bernilai 34, satu per lima bernilai 17 dan lima per lima bernilai 85.'
+        },
+        {
+          q: 'Lengkapi pola bilangan: 5, 10, 15, 20, ...',
+          o: ['22', '24', '25', '30'],
+          a: 2,
+          e: 'Setiap bilangan bertambah 5. Setelah 20 adalah 25.',
+          p: 'Selisih setiap pasangan berurutan adalah 5; 20 + 5 = 25.'
+        },
+        {
+          q: 'Segitiga sama sisi memiliki panjang sisi 8 cm. Berapa kelilingnya?',
+          o: ['16 cm', '20 cm', '24 cm', '32 cm'],
+          a: 2,
+          e: 'Ketiga sisinya sama panjang, jadi keliling = 3 × 8 = 24 cm.',
+          p: 'Jumlahkan panjang ketiga sisi: 8 + 8 + 8 = 24 cm.'
+        },
+        {
+          q: 'Tentukan x jika 4x + 9 = 33.',
+          o: ['4', '5', '6', '7'],
+          a: 2,
+          e: 'Kurangi kedua ruas dengan 9: 4x = 24. Maka x = 6.',
+          p: 'Masukkan 6: 4 × 6 + 9 = 24 + 9 = 33.'
+        },
+        {
+          q: 'Semua peserta lokakarya desain mendapat lencana biru. Beberapa pemegang lencana biru adalah tamu undangan. Apakah hubungan peserta lokakarya dengan tamu undangan dapat dipastikan?',
+          o: ['Semua peserta pasti tamu undangan', 'Tidak ada peserta yang menjadi tamu', 'Semua tamu pasti peserta', 'Tidak dapat dipastikan apakah keduanya beririsan'],
+          a: 3,
+          e: 'Keterangan tentang beberapa pemegang lencana biru sebagai tamu tidak menjelaskan apakah orang-orang itu peserta lokakarya.',
+          p: 'Bayangkan dua kemungkinan: tamu undangan bisa seluruhnya bukan peserta, atau sebagian tamu juga peserta. Keduanya tetap cocok dengan informasi soal.'
+        },
+        {
+          q: 'Sebuah kantong berisi 6 kelereng hijau dan 9 kelereng kuning. Peluang mengambil kelereng hijau secara acak adalah ...',
+          o: ['1/3', '2/5', '3/5', '2/3'],
+          a: 1,
+          e: 'Jumlah kelereng 15 dan yang hijau 6. Peluangnya 6/15 = 2/5.',
+          p: 'Sederhanakan pecahan 6/15 dengan membagi pembilang dan penyebut oleh 3; hasilnya 2/5.'
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
