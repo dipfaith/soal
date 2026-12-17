@@ -29,16 +29,7 @@
       <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban untuk setiap soal, lalu tekan <strong>Periksa Jawaban</strong>. Setelah dinilai, pembahasan jawaban benar bisa dibuka; pembahasan jawaban yang salah akan langsung terlihat.</p>
     </header>
 
-    <section id="results" class="results" aria-live="polite" aria-labelledby="results-heading" hidden>
-      <h2 id="results-heading">Hasil latihan</h2>
-      <div class="score-row">
-        <div id="score" class="score"></div>
-        <div id="score-note" class="score-note"></div>
-        <div id="result-time" class="score-note result-time">00:00</div>
-      </div>
-      <h3 class="review-title">Evaluasi setiap soal</h3>
-      <div id="reviews"></div>
-    </section>
+
 
     <form id="quiz" novalidate>
       <div class="section-heading">
@@ -52,8 +43,18 @@
         <span id="notice" class="notice" role="status" aria-live="polite"></span>
       </div>
     </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
 
-    <aside class="source">
+    <aside class="source card">
       <strong>Referensi topik:</strong>
       <a href="https://www.scribd.com/document/901090767/50-Contoh-Soal-Tes-Masuk-SMA-Unggulan-2025-Print" target="_blank" rel="noopener noreferrer">Soal Ujian Masuk SMA 2025 — Scribd</a>.
       Paket mengikuti 45 soal yang terlihat pada dokumen dan menyajikan soal baru berdasarkan konsepnya.

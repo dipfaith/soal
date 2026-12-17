@@ -29,18 +29,9 @@
       <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban untuk setiap soal, lalu tekan <strong>Periksa Jawaban</strong>. Setelah dinilai, pembahasan jawaban benar bisa dibuka; pembahasan jawaban yang salah akan langsung terlihat.</p>
     </header>
 
-    <section id="results" class="results" aria-live="polite" aria-labelledby="results-heading" hidden>
-      <h2 id="results-heading">Hasil latihan</h2>
-      <div class="score-row">
-        <div id="score" class="score"></div>
-        <div id="score-note" class="score-note"></div>
-        <div id="result-time" class="score-note result-time">Waktu pengerjaan: 00:00</div>
-      </div>
-      <h3 class="review-title">Evaluasi setiap soal</h3>
-      <div id="reviews"></div>
-    </section>
 
-    <form id="quiz-form">
+
+    <form id="quiz" novalidate>
       <div class="section-heading">
         <h2>Soal latihan</h2>
         <p>60 soal · Pilih satu jawaban tiap nomor</p>
@@ -48,12 +39,22 @@
       <div id="questions"></div>
       <div class="actions">
         <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
-        <button id="reset-button" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
         <span id="notice" class="notice" role="status" aria-live="polite"></span>
       </div>
     </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
 
-    <aside class="source">
+    <aside class="source card">
       <strong>Referensi topik:</strong>
       <a href="https://mamikos.com/info/soal-tes-masuk-sma-unggulan-beserta-jawabannya-pljr/" target="_blank" rel="noopener noreferrer">Mamikos — halaman 1</a>,
       <a href="https://mamikos.com/info/soal-tes-masuk-sma-unggulan-beserta-jawabannya-pljr/?halaman=2" target="_blank" rel="noopener noreferrer">halaman 2</a>, dan
@@ -66,6 +67,7 @@
     </footer>
   </main>
 
+  <script src="../assets/quiz.js"></script>
   <script>
     'use strict';
 
@@ -587,180 +589,7 @@
       }
     ];
 
-    const form = document.getElementById('quiz-form');
-    const questionContainer = document.getElementById('questions');
-    const results = document.getElementById('results');
-    const scoreElement = document.getElementById('score');
-    const scoreNote = document.getElementById('score-note');
-    const reviews = document.getElementById('reviews');
-    const notice = document.getElementById('notice');
-    const submitButton = document.getElementById('submit-button');
-    const resetButton = document.getElementById('reset-button');
-    const quizTimer = document.getElementById('quiz-timer');
-    const resultTime = document.getElementById('result-time');
-    let graded = false;
-    let quizStartTime = Date.now();
-    let quizTimerInterval;
-    let finalElapsedSeconds = null;
-
-    function formatDuration(totalSeconds) {
-      const minutes = Math.floor(totalSeconds / 60);
-      const seconds = totalSeconds % 60;
-      return String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
-    }
-
-    function updateQuizTimer() {
-      quizTimer.textContent = formatDuration(Math.floor((Date.now() - quizStartTime) / 1000));
-    }
-
-    function stopQuizTimer() {
-      if (finalElapsedSeconds === null) {
-        window.clearInterval(quizTimerInterval);
-        finalElapsedSeconds = Math.floor((Date.now() - quizStartTime) / 1000);
-      }
-      quizTimer.textContent = formatDuration(finalElapsedSeconds);
-      return finalElapsedSeconds;
-    }
-
-    function startQuizTimer() {
-      window.clearInterval(quizTimerInterval);
-      quizStartTime = Date.now();
-      finalElapsedSeconds = null;
-      quizTimer.textContent = '00:00';
-      quizTimerInterval = window.setInterval(updateQuizTimer, 250);
-    }
-
-    function renderQuestions() {
-      questions.forEach(function (question, index) {
-        const article = document.createElement('article');
-        article.className = 'question';
-
-        const top = document.createElement('div');
-        top.className = 'question-top';
-        const number = document.createElement('span');
-        number.className = 'number';
-        number.textContent = String(index + 1);
-        const subject = document.createElement('span');
-        subject.className = 'subject';
-        subject.textContent = question.subject;
-        top.append(number, subject);
-
-        const prompt = document.createElement('p');
-        prompt.className = 'question-text';
-        prompt.id = 'question-text-' + index;
-        prompt.textContent = question.prompt;
-
-        const fieldset = document.createElement('fieldset');
-        fieldset.setAttribute('aria-describedby', prompt.id);
-        const legend = document.createElement('legend');
-        legend.textContent = 'Pilih satu jawaban';
-        fieldset.appendChild(legend);
-
-        question.options.forEach(function (option, optionIndex) {
-          const label = document.createElement('label');
-          label.className = 'option';
-          const input = document.createElement('input');
-          input.type = 'radio';
-          input.name = 'question-' + index;
-          input.value = String(optionIndex);
-          const text = document.createElement('span');
-          text.textContent = String.fromCharCode(65 + optionIndex) + '. ' + option;
-          label.append(input, text);
-          fieldset.appendChild(label);
-        });
-
-        article.append(top, prompt, fieldset);
-        questionContainer.appendChild(article);
-      });
-    }
-
-    function appendText(parent, tagName, label, value) {
-      const paragraph = document.createElement(tagName);
-      const strong = document.createElement('strong');
-      strong.textContent = label + ' ';
-      paragraph.append(strong, document.createTextNode(value));
-      parent.appendChild(paragraph);
-    }
-
-    function renderReview(question, index, selectedIndex, isCorrect) {
-      const article = document.createElement('article');
-      article.className = 'review ' + (isCorrect ? 'correct' : 'incorrect');
-
-      const details = document.createElement('details');
-      if (!isCorrect) details.open = true;
-      const summary = document.createElement('summary');
-      summary.textContent = 'Soal ' + (index + 1) + ' — ' + (isCorrect ? 'Benar' : 'Belum tepat') + ' · ' + question.subject;
-
-      const body = document.createElement('div');
-      body.className = 'review-body';
-      appendText(body, 'p', 'Soal:', question.prompt);
-      appendText(body, 'p', 'Jawabanmu:', question.options[selectedIndex]);
-      appendText(body, 'p', 'Jawaban yang tepat:', question.options[question.answer]);
-      appendText(body, 'p', 'Ulasan:', question.explanation);
-      appendText(body, 'p', 'Cara memeriksa ulang:', question.check);
-      details.append(summary, body);
-      article.appendChild(details);
-      return article;
-    }
-
-    startQuizTimer();
-    renderQuestions();
-
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      if (graded) return;
-
-      const selectedAnswers = questions.map(function (_, index) {
-        return form.querySelector('input[name="question-' + index + '"]:checked');
-      });
-      const unanswered = selectedAnswers.findIndex(function (answer) { return answer === null; });
-
-      if (unanswered !== -1) {
-        notice.textContent = 'Jawab semua soal terlebih dahulu. Soal nomor ' + (unanswered + 1) + ' belum dijawab.';
-        const firstChoice = form.querySelector('input[name="question-' + unanswered + '"]');
-        firstChoice.focus();
-        firstChoice.closest('.question').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
-
-      notice.textContent = '';
-      resultTime.textContent = 'Waktu pengerjaan: ' + formatDuration(stopQuizTimer());
-      graded = true;
-      let correctCount = 0;
-      reviews.replaceChildren();
-
-      questions.forEach(function (question, index) {
-        const selectedIndex = Number(selectedAnswers[index].value);
-        const isCorrect = selectedIndex === question.answer;
-        if (isCorrect) correctCount += 1;
-        reviews.appendChild(renderReview(question, index, selectedIndex, isCorrect));
-      });
-
-      const percentage = Math.round((correctCount / questions.length) * 100);
-      scoreElement.textContent = correctCount + ' / ' + questions.length + ' benar';
-      scoreNote.textContent = 'Nilai: ' + percentage + '%. Buka pembahasan untuk melihat cara memeriksa jawaban.';
-      results.hidden = false;
-      submitButton.disabled = true;
-      submitButton.textContent = 'Jawaban Sudah Diperiksa';
-      resetButton.hidden = false;
-      results.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-
-    resetButton.addEventListener('click', function () {
-      form.reset();
-      graded = false;
-      results.hidden = true;
-      reviews.replaceChildren();
-      scoreElement.textContent = '';
-      scoreNote.textContent = '';
-      resultTime.textContent = 'Waktu pengerjaan: 00:00';
-      notice.textContent = '';
-      submitButton.disabled = false;
-      submitButton.textContent = 'Periksa Jawaban';
-      resetButton.hidden = true;
-      startQuizTimer();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    SOAL_QUIZ.init({ questions: questions });
   </script>
 </body>
 </html>

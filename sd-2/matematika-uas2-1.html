@@ -3,32 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan interaktif berisi 25 soal Matematika untuk siswa kelas 2 SD.">
   <title>Matematika UAS 2 — SD Kelas 2</title>
   <link rel="stylesheet" href="../assets/quiz.css">
 </head>
 <body>
 <main class="page">
-  <nav><a href="../index.html">← Kembali ke halaman utama</a></nav>
+  <nav aria-label="Navigasi halaman"><a href="../index.html">← Kembali ke halaman utama</a></nav>
   <header class="hero card">
     <div class="hero-topline"><p><strong>Matematika • UAS Semester 2</strong></p><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div>
     <h1>Latihan Matematika Kelas 2 SD</h1>
     <p>Paket 25 soal pilihan ganda. Kerjakan semua soal, lalu pilih <strong>Periksa Jawaban</strong>.</p>
     <div class="chips"><span class="chip">Perkalian</span><span class="chip">Pembagian</span><span class="chip">Waktu</span><span class="chip">Berat</span><span class="chip">Bangun datar</span></div>
   </header>
-  <form id="quiz">
+  <form id="quiz" novalidate>
+    <div class="section-heading">
+      <h2>Soal latihan</h2>
+      <p>25 soal &middot; Pilih satu jawaban tiap nomor</p>
+    </div>
     <div id="questions"></div>
     <div class="actions">
       <button class="primary" type="submit">Periksa Jawaban</button>
-      <button class="secondary" id="reset-quiz-btn" type="button">Ulangi Latihan</button>
-      <span id="notice" class="notice" role="alert"></span>
+      <button class="secondary" id="reset-quiz-btn" type="button" hidden>Ulangi Latihan</button>
+      <span id="notice" class="notice" role="status" aria-live="polite"></span>
     </div>
   </form>
-  <section id="results" class="results card" hidden aria-live="polite">
-    <h2>Hasil Evaluasi</h2>
-    <div id="score" class="score"></div>
+  <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+    <h2 id="results-heading">Hasil latihan</h2>
+    <div class="score-row">
+      <div id="score" class="score"></div>
+      <div id="score-note" class="score-note"></div>
+    </div>
     <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+    <h3 class="review-title">Evaluasi setiap soal</h3>
     <div id="reviews"></div>
   </section>
+
   <section class="source card">
     <strong>Referensi konsep:</strong>
     <a href="https://www.haibunda.com/parenting/20261127165505-61-401033/50-soal-kelas-2-sd-matematika-semester-1-dan-2-beserta-kunci-jawabannya/amp" target="_blank" rel="noopener noreferrer">HaiBunda — 50 Soal Matematika Kelas 2 SD</a>.

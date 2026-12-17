@@ -179,6 +179,12 @@ body {
   font-size: 1.0625rem;
 }
 
+.history-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .muted-text {
   color: var(--text-muted);
   font-size: 0.875rem;
@@ -474,6 +480,58 @@ input {
 .history-score {
   font-weight: 800;
   white-space: nowrap;
+}
+
+.visit-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.visit-history-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.visit-history-details,
+.visit-history-time {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.visit-history-details strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.visit-history-score {
+  color: var(--primary);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.storage-notice {
+  color: var(--danger);
+}
+
+@media (max-width: 600px) {
+  .visit-history-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .visit-history-time {
+    grid-column: 1 / -1;
+  }
 }
 
 .empty-history {

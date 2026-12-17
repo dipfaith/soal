@@ -6,6 +6,66 @@
   function formatDuration(seconds){
     return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
   }
+  var VISIT_HISTORY_KEY='soal_sd_smp_visit_history_v1';
+  function readVisitHistory(){
+    var raw,parsed;
+    try{
+      raw=global.localStorage.getItem(VISIT_HISTORY_KEY);
+    }catch(e){
+      return null;
+    }
+    if(!raw)return [];
+    try{
+      parsed=JSON.parse(raw);
+      return Array.isArray(parsed)?parsed:[];
+    }catch(e){
+      return [];
+    }
+  }
+  function writeVisitHistory(history){
+    try{
+      global.localStorage.setItem(VISIT_HISTORY_KEY,JSON.stringify(history));
+      return true;
+    }catch(e){
+      return false;
+    }
+  }
+  global.SOAL_VISIT_HISTORY={
+    start:function(title,total){
+      var history=readVisitHistory(),id;
+      if(!history)return null;
+      id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+      history.unshift({
+        id:id,
+        title:title,
+        visitedAt:new Date().toISOString(),
+        correct:null,
+        total:total
+      });
+      return writeVisitHistory(history)?id:null;
+    },
+    complete:function(id,correct,total){
+      var history=readVisitHistory(),i;
+      if(!id||!history)return;
+      for(i=0;i<history.length;i++){
+        if(history[i].id===id){
+          history[i].correct=correct;
+          history[i].total=total;
+          writeVisitHistory(history);
+          return;
+        }
+      }
+    },
+    getAll:readVisitHistory,
+    clear:function(){
+      try{
+        global.localStorage.removeItem(VISIT_HISTORY_KEY);
+        return true;
+      }catch(e){
+        return false;
+      }
+    }
+  };
   global.SOAL_QUIZ={
     init:function(config){
       var questions=config.questions;
@@ -21,6 +81,9 @@
       var submit=document.getElementById(config.submitId||'submit-button');
       var scoreNote=document.getElementById(config.scoreNoteId||'score-note');
       var startTime=Date.now(),interval,finalSeconds=null;
+      var visitId=global.SOAL_VISIT_HISTORY
+        ?global.SOAL_VISIT_HISTORY.start(document.title,questions.length)
+        :null;
       function updateTimer(){
         timer.textContent=formatDuration(Math.floor((Date.now()-startTime)/1000));
       }
@@ -46,7 +109,9 @@
         var field=document.createElement('fieldset');
         field.className='question card';
         var legend=document.createElement('legend');
-        legend.innerHTML='<span class="question-number">'+(i+1)+'</span><span class="question-text">'+prompt+'</span>';
+        legend.innerHTML='<span class="question-number">'+(i+1)+'</span>'+
+          (item.subject?'<span class="subject">'+item.subject+'</span>':'')+
+          '<span class="question-text">'+prompt+'</span>';
         field.appendChild(legend);
         if(type==='mc'||type==='multiple-choice'){
           options.forEach(function(text,j){
@@ -107,9 +172,12 @@
           }
           if(ok)correct++;
           var expected=type==='mc'||type==='multiple-choice'?String.fromCharCode(65+answer)+'. '+options[answer]:String(answer);
-          html+='<details class="review '+(ok?'correct':'incorrect')+'" '+(ok?'':'open')+'><summary>'+ (i+1)+'. '+(ok?'Benar':'Salah')+'</summary><div class="review-body"><p><strong>Jawabanmu:</strong> '+userText+'</p><p><strong>Jawaban yang tepat:</strong> '+expected+'</p><p>'+explanation+'</p><p><strong>Cara memeriksa:</strong> '+check+'</p></div></details>';
+          html+='<details class="review '+(ok?'correct':'incorrect')+'" '+(ok?'':'open')+'><summary>'+ (i+1)+'. '+(ok?'Benar':'Salah')+(item.subject?' · '+item.subject:'')+'</summary><div class="review-body"><p><strong>Jawabanmu:</strong> '+userText+'</p><p><strong>Jawaban yang tepat:</strong> '+expected+'</p><p>'+explanation+'</p><p><strong>Cara memeriksa:</strong> '+check+'</p></div></details>';
         });
         score.textContent=correct+' / '+questions.length+' benar ('+Math.round(correct/questions.length*100)+'%)';
+        if(global.SOAL_VISIT_HISTORY){
+          global.SOAL_VISIT_HISTORY.complete(visitId,correct,questions.length);
+        }
         if(scoreNote){
           scoreNote.textContent='Nilai: '+Math.round(correct/questions.length*100)+'%. Buka pembahasan untuk melihat cara memeriksa jawaban.';
         }

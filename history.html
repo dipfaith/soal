@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Riwayat halaman latihan yang dikunjungi dan hasil jawaban yang tersimpan di browser.">
+  <meta name="theme-color" content="#2563eb">
+  <title>Riwayat Kunjungan | Latihan Soal SD–SMP</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">📚</div>
+          <div>
+            <h1 class="brand-title">Riwayat Kunjungan</h1>
+            <p class="brand-subtitle">Aktivitas latihan yang tersimpan di browser ini</p>
+          </div>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="index.html">Kembali ke beranda</a>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section class="card history-card" aria-labelledby="history-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="history-heading">Halaman latihan yang dikunjungi</h2>
+            <p class="muted-text">Riwayat ini disimpan di penyimpanan browser pada perangkat ini.</p>
+          </div>
+          <button type="button" id="clear-visits-btn" class="btn btn-ghost btn-sm" hidden>
+            Hapus Riwayat
+          </button>
+        </div>
+        <ul id="visit-list" class="visit-history-list" aria-live="polite">
+          <li class="empty-history">Belum ada halaman latihan yang dikunjungi.</li>
+        </ul>
+        <p id="storage-notice" class="storage-notice" role="status" hidden>
+          Penyimpanan browser tidak tersedia, jadi riwayat tidak dapat dibaca atau disimpan.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Riwayat hanya tersedia di browser dan perangkat tempat latihan dikerjakan.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/quiz.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>

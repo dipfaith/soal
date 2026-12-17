@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan interaktif berisi 40 soal Matematika untuk siswa kelas 5 SD.">
   <title>Matematika UAS 1 — SD Kelas 5</title>
   <link rel="stylesheet" href="../assets/quiz.css">
 </head>
 <body>
 <main class="page">
-  <nav><a href="../index.html">← Kembali ke halaman utama</a></nav>
+  <nav aria-label="Navigasi halaman"><a href="../index.html">← Kembali ke halaman utama</a></nav>
   <header class="hero card">
     <div class="hero-topline"><p><strong>Matematika • UAS Semester 1</strong></p><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div>
     <h1>Latihan Matematika Kelas 5 SD</h1>
@@ -16,19 +17,28 @@
     <div class="chips"><span class="chip">Bilangan</span><span class="chip">KPK dan FPB</span><span class="chip">Pecahan</span><span class="chip">Keliling</span><span class="chip">Luas</span></div>
   </header>
   <form id="quiz" novalidate>
+    <div class="section-heading">
+      <h2>Soal latihan</h2>
+      <p>40 soal &middot; Pilihan ganda, isian, dan uraian</p>
+    </div>
     <div id="questions"></div>
     <div class="actions">
       <button class="primary" type="submit">Periksa Jawaban</button>
-      <button class="secondary" id="reset-quiz-btn" type="button">Ulangi Latihan</button>
-      <span id="notice" class="notice" role="alert"></span>
+      <button class="secondary" id="reset-quiz-btn" type="button" hidden>Ulangi Latihan</button>
+      <span id="notice" class="notice" role="status" aria-live="polite"></span>
     </div>
   </form>
-  <section id="results" class="results card" hidden aria-live="polite">
-    <h2>Hasil Evaluasi</h2>
-    <div id="score" class="score"></div>
+  <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+    <h2 id="results-heading">Hasil latihan</h2>
+    <div class="score-row">
+      <div id="score" class="score"></div>
+      <div id="score-note" class="score-note"></div>
+    </div>
     <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+    <h3 class="review-title">Evaluasi setiap soal</h3>
     <div id="reviews"></div>
   </section>
+
   <section class="source card">
     <strong>Referensi konsep:</strong>
     <a href="https://www.scribd.com/document/852931252/Soal-Matematika-kelas-5-semester-1" target="_blank" rel="noopener noreferrer">Soal Matematika Kelas 5 Semester 1</a>.
