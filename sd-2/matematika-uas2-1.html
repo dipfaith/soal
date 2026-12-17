@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matematika UAS 2 — SD Kelas 2</title>
+  <style>
+    :root{color-scheme:light;--ink:#172033;--muted:#5c6678;--paper:#eef3fa;--card:#fff;--line:#d9e2ef;--blue:#2458c6;--blue-dark:#183e8a;--blue-soft:#edf3ff;--green:#176b43;--green-soft:#eaf7ef;--red:#a12e31;--red-soft:#fff0ef;--gold:#d9a900;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);line-height:1.55}.page{width:min(900px,calc(100% - 24px));margin:auto;padding:24px 0 48px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px #1d35520a}.hero{padding:26px;margin-bottom:16px}.hero h1{margin:6px 0 8px;font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.12}.hero p{margin:8px 0;color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chip{padding:5px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue-dark);font-weight:700;font-size:.85rem}.question{padding:20px;margin:12px 0}.question-number{display:inline-grid;width:32px;height:32px;place-items:center;margin-right:8px;border-radius:9px;background:var(--blue-soft);color:var(--blue-dark);font-weight:800}.question-text{display:inline;font-size:1.05rem}.options{display:grid;gap:8px;margin:16px 0 0;padding:0;border:0}.option{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.option:hover{background:#f7f9fd}.option:has(input:checked){background:var(--blue-soft);border-color:var(--blue)}.option input{margin-top:4px;accent-color:var(--blue)}button,a,summary,input{touch-action:manipulation}input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0}.actions button{min-height:46px;padding:10px 18px;border:0;border-radius:10px;font:inherit;font-weight:800;cursor:pointer}.primary{color:#fff;background:var(--blue)}.secondary{color:var(--blue-dark);background:var(--blue-soft)}.notice{color:var(--red);font-weight:700}.results{padding:22px;margin:20px 0;border-top:5px solid var(--blue)}.results[hidden]{display:none}.score{font-size:2rem;font-weight:850;color:var(--blue-dark)}.review{margin:10px 0;border:1px solid var(--line);border-radius:11px;overflow:hidden}.review.correct{border-left:5px solid var(--green)}.review.incorrect{border-left:5px solid var(--red)}.review summary{padding:12px 14px;font-weight:800;cursor:pointer}.review.correct summary{background:var(--green-soft);color:var(--green)}.review.incorrect summary{background:var(--red-soft);color:var(--red)}.review-body{padding:4px 16px 16px}.source{padding:16px 20px;color:var(--muted)}footer{text-align:center;color:var(--muted);padding-top:14px}a{color:var(--blue-dark)}@media(max-width:600px){.page{width:min(100% - 16px,900px);padding-top:12px}.hero,.question,.results{border-radius:12px}.hero{padding:20px}.question{padding:16px}}
+  </style>
+</head>
+<body>
+<main class="page">
+  <nav><a href="../index.html">← Kembali ke halaman utama</a></nav>
+  <header class="hero card">
+    <p><strong>Matematika • UAS Semester 2</strong></p>
+    <h1>Latihan Matematika Kelas 2 SD</h1>
+    <p>Paket 25 soal pilihan ganda. Kerjakan semua soal, lalu pilih <strong>Periksa Jawaban</strong>.</p>
+    <div class="chips"><span class="chip">Perkalian</span><span class="chip">Pembagian</span><span class="chip">Waktu</span><span class="chip">Berat</span><span class="chip">Bangun datar</span></div>
+  </header>
+  <form id="quiz">
+    <div id="questions"></div>
+    <div class="actions">
+      <button class="primary" type="submit">Periksa Jawaban</button>
+      <button class="secondary" id="reset" type="button">Ulangi Latihan</button>
+      <span id="notice" class="notice" role="alert"></span>
+    </div>
+  </form>
+  <section id="results" class="results card" hidden aria-live="polite">
+    <h2>Hasil Evaluasi</h2>
+    <div id="score" class="score"></div>
+    <div id="reviews"></div>
+  </section>
+  <section class="source card">
+    <strong>Referensi konsep:</strong>
+    <a href="https://www.haibunda.com/parenting/20261127165505-61-401033/50-soal-kelas-2-sd-matematika-semester-1-dan-2-beserta-kunci-jawabannya/amp" target="_blank" rel="noopener noreferrer">HaiBunda — 50 Soal Matematika Kelas 2 SD</a>.
+    Semua soal pada halaman ini dibuat dengan redaksi dan angka baru berdasarkan konsep sumber.
+  </section>
+  <footer><a href="../index.html">Kembali ke halaman utama</a></footer>
+</main>
+<script>
+const questions=[
+{q:"Penjumlahan berulang 5 + 5 + 5 dapat ditulis sebagai …",o:["3 × 5","5 × 5","5 × 3"],a:0,e:"Ada tiga kelompok yang masing-masing berisi 5.",p:"Jumlahkan 5 + 5 + 5 = 15 dan bandingkan 3 × 5 = 15."},
+{q:"Ada lima kotak, setiap kotak berisi 8 pensil. Bentuk perkalian yang sesuai adalah …",o:["5 × 8","8 × 8","5 × 5"],a:0,e:"Lima kotak dengan isi 8 ditulis 5 × 8.",p:"Selisih pengecekan: 8 dijumlahkan lima kali menjadi 40."},
+{q:"Hasil dari 6 × 9 adalah …",o:["54","45","63"],a:0,e:"Sembilan dijumlahkan enam kali menghasilkan 54.",p:"Gunakan penjumlahan: 9 × 6 = 6 × 9 = 54."},
+{q:"Jarum pendek menunjuk angka 7 dan jarum panjang menunjuk angka 12. Jam tersebut menunjukkan pukul …",o:["07.00","12.07","07.12"],a:0,e:"Jarum pendek di angka 7 menunjukkan jam 7, sedangkan jarum panjang di 12 menunjukkan 0 menit.",p:"Kondisi ini berarti pukul tujuh tepat."},
+{q:"Dua kantong berisi masing-masing 6 kg gula. Berat seluruh gula adalah …",o:["12 kg","10 kg","8 kg"],a:0,e:"6 kg ditambah 6 kg sama dengan 12 kg.",p:"Hitung 2 × 6 = 12 kg."},
+{q:"Perkalian 8 × 6 menghasilkan …",o:["48","42","54"],a:0,e:"Delapan kelompok berisi 6, seluruhnya 48.",p:"Pecah: 8 × 3 = 24 dan 24 + 24 = 48."},
+{q:"Bentuk perkalian dari 12 + 12 + 12 adalah …",o:["3 × 12","12 × 12","2 × 12"],a:0,e:"Ada tiga kelompok bilangan 12.",p:"12 + 12 + 12 = 36 dan 3 × 12 = 36."},
+{q:"Hasil 36 : 9 × 2 adalah …",o:["8","6","4"],a:0,e:"Dikerjakan urut: 36 : 9 = 4, lalu 4 × 2 = 8.",p:"Periksa dengan 8 : 2 × 9 = 36."},
+{q:"Hasil 18 × 2 : 6 adalah …",o:["6","3","9"],a:0,e:"18 × 2 = 36, lalu 36 : 6 = 6.",p:"Kalikan kembali hasilnya: 6 × 6 = 36."},
+{q:"Hasil 300 - 48 adalah …",o:["252","248","262"],a:0,e:"300 dikurangi 50 sama dengan 250, lalu ditambah 2 menjadi 252.",p:"252 + 48 = 300."},
+{q:"Hasil 125 + 34 + 27 adalah …",o:["186","176","196"],a:0,e:"125 + 34 = 159, lalu 159 + 27 = 186.",p:"186 - 27 - 34 = 125."},
+{q:"Seikat jeruk ditimbang dengan dua anak timbangan 4 kg. Berat jeruk itu adalah …",o:["8 kg","4 kg","2 kg"],a:0,e:"Dua anak timbangan masing-masing bernilai 4 kg.",p:"4 kg + 4 kg = 8 kg."},
+{q:"Segi empat mempunyai … sisi.",o:["4","3","5"],a:0,e:"Segi empat dibentuk oleh empat ruas sisi.",p:"Ada empat sisi pada persegi atau persegi panjang."},
+{q:"Pada persegi, semua sisinya …",o:["Sama panjang","Berbeda-beda","Ada dua yang sama"],a:0,e:"Persegi mempunyai empat sisi yang panjangnya sama.",p:"Ukurlah keempat sisinya: semua pengukurannya sama."},
+{q:"Hasil 42 : 7 adalah …",o:["6","5","7"],a:0,e:"Ada 7 kelompok dari 42 yang masing-masing berisi 6.",p:"6 × 7 = 42."},
+{q:"Bentuk penjumlahan berulang dari 4 × 7 adalah …",o:["7 + 7 + 7 + 7","4 + 4 + 4 + 4","4 + 7 + 7 + 4"],a:0,e:"4 × 7 artinya empat kelompok berisi 7.",p:"7 + 7 + 7 + 7 = 28 dan 4 × 7 = 28."},
+{q:"Hasil 9 × 4 adalah …",o:["36","32","40"],a:0,e:"Sembilan dijumlahkan empat kali menghasilkan 36.",p:"36 : 4 = 9 atau 36 : 9 = 4."},
+{q:"Hasil 72 : 8 × 3 adalah …",o:["27","24","21"],a:0,e:"72 : 8 = 9, lalu 9 × 3 = 27.",p:"27 : 3 × 8 = 72."},
+{q:"Hasil 63 : 7 adalah …",o:["9","8","7"],a:0,e:"Tujuh dikalikan 9 menghasilkan 63.",p:"9 × 7 = 63."},
+{q:"Hasil 3 × 10 : 5 adalah …",o:["6","5","3"],a:0,e:"3 × 10 = 30, lalu 30 : 5 = 6.",p:"6 × 5 = 30 dan 30 : 10 = 3."},
+{q:"Di antara 345, 319, 391, dan 354, bilangan terkecil adalah …",o:["319","345","354"],a:0,e:"Pada puluhan, 319 mempunyai angka puluhan 1 sehingga paling kecil.",p:"Urutkan: 319, 345, 354, 391."},
+{q:"Pola bilangan 178, 181, 184, …, … adalah …",o:["187, 190","185, 188","188, 191"],a:0,e:"Pola bertambah 3.",p:"184 + 3 = 187 dan 187 + 3 = 190."},
+{q:"Pilih tanda perbandingan untuk 405 … 450.",o:["<",">","="],a:0,e:"Angka puluhan 405 adalah 0, sedangkan 450 adalah 5.",p:"405 lebih dahulu daripada 450 pada garis bilangan."},
+{q:"Nama lambang bilangan untuk seratus dua puluh adalah …",o:["120","102","201"],a:0,e:"Seratus ditulis 100 dan dua puluh ditulis 20.",p:"100 + 20 = 120."},
+{q:"Nama bilangan 356 adalah …",o:["Tiga ratus lima puluh enam","Tiga lima enam","Tiga ratus lima enam"],a:0,e:"Angka 3 ratusan, 5 puluhan, dan 6 satuan membentuk 356.",p:"300 + 50 + 6 = 356."}
+];
+const container=document.getElementById("questions");
+questions.forEach((item,i)=>{
+  const field=document.createElement("fieldset");field.className="question card";
+  const legend=document.createElement("legend");legend.innerHTML=`<span class="question-number">${i+1}</span><span class="question-text">${item.q}</span>`;field.appendChild(legend);
+  item.o.forEach((text,j)=>{
+    const label=document.createElement("label");label.className="option";
+    label.innerHTML=`<input type="radio" name="q${i}" value="${j}" required aria-label="Pilihan ${String.fromCharCode(65+j)}"> <span><strong>${String.fromCharCode(65+j)}.</strong> ${text}</span>`;
+    field.appendChild(label);
+  });
+  container.appendChild(field);
+});
+document.getElementById("quiz").addEventListener("submit",e=>{
+  e.preventDefault();
+  const missing=[];
+  questions.forEach((_,i)=>{if(!document.querySelector(`input[name="q${i}"]:checked`))missing.push(i+1)});
+  if(missing.length){document.getElementById("notice").textContent=`Belum dijawab: soal ${missing.join(", ")}.`;document.querySelector(`input[name="q${missing[0]-1}"]`)?.focus();return}
+  document.getElementById("notice").textContent="";
+  let correct=0,html="";
+  questions.forEach((item,i)=>{
+    const selected=document.querySelector(`input[name="q${i}"]:checked`);
+    const user=Number(selected.value),ok=user===item.a;if(ok)correct++;
+    html+=`<details class="review ${ok?"correct":"incorrect"}" ${ok?"":"open"}><summary>${i+1}. ${ok?"Benar":"Salah"}</summary><div class="review-body"><p><strong>Jawabanmu:</strong> ${String.fromCharCode(65+user)}. ${item.o[user]}</p><p><strong>Jawaban yang tepat:</strong> ${String.fromCharCode(65+item.a)}. ${item.o[item.a]}</p><p>${item.e}</p><p><strong>Cara memeriksa:</strong> ${item.p}</p></div></details>`;
+  });
+  document.getElementById("score").textContent=`${correct} / ${questions.length} benar (${Math.round(correct/questions.length*100)}%)`;
+  document.getElementById("reviews").innerHTML=html;
+  document.getElementById("results").hidden=false;
+  document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  document.getElementById("quiz").reset();
+  document.getElementById("notice").textContent="";
+  document.getElementById("results").hidden=true;
+  document.getElementById("reviews").innerHTML="";
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>

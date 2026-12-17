@@ -17,6 +17,26 @@
       href: 'sma-masuk/latihan_01.html',
       level: 'masuk-sma',
       questionCount: 60
+    },
+    {
+      id: 'matematika-uas1-1',
+      name: 'Matematika — UAS Semester 1',
+      icon: '🧮',
+      description: '25 soal Matematika SD Kelas 2',
+      subject: 'matematika',
+      href: 'sd-2/matematika-uas1-1.html',
+      level: 'sd-2',
+      questionCount: 25
+    },
+    {
+      id: 'matematika-uas2-1',
+      name: 'Matematika — UAS Semester 2',
+      icon: '🧮',
+      description: '25 soal Matematika SD Kelas 2',
+      subject: 'matematika',
+      href: 'sd-2/matematika-uas2-1.html',
+      level: 'sd-2',
+      questionCount: 25
     }
   ];
 

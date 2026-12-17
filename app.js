@@ -223,7 +223,7 @@
   // Render Subjects & Selection Summary
   function renderSubjects() {
     els.subjectGrid.innerHTML = '';
-    var i, subj, count, card, iconEl, infoEl, nameEl, metaEl, isLink;
+    var i, j, linkedSubj, subj, count, card, iconEl, infoEl, nameEl, metaEl, isLink;
 
     for (i = 0; i < bank.subjects.length; i++) {
       subj = bank.subjects[i];
@@ -231,10 +231,27 @@
       if (isLink && state.selectedLevel !== subj.level) {
         continue;
       }
+      if (isLink && subj.subject &&
+          state.selectedSubject !== 'ALL' &&
+          state.selectedSubject !== subj.subject) {
+        continue;
+      }
       if (!isLink && state.selectedLevel === 'masuk-sma') {
         continue;
       }
-      count = isLink ? subj.questionCount : getFilteredQuestions(state.selectedLevel, subj.id).length;
+      if (isLink) {
+        count = subj.questionCount;
+      } else {
+        count = getFilteredQuestions(state.selectedLevel, subj.id).length;
+        for (j = 0; j < bank.subjects.length; j++) {
+          linkedSubj = bank.subjects[j];
+          if (linkedSubj.href &&
+              linkedSubj.level === state.selectedLevel &&
+              linkedSubj.subject === subj.id) {
+            count += linkedSubj.questionCount || 0;
+          }
+        }
+      }
       if (count === 0) {
         continue;
       }
