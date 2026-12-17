@@ -220,8 +220,7 @@ input {
 .btn:focus-visible,
 .filter-btn:focus-visible,
 .subject-card:focus-visible,
-.option-btn:focus-visible,
-.select-input:focus-visible {
+.option-btn:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 2px;
 }
@@ -410,85 +409,6 @@ input {
   font-size: 0.825rem;
   color: var(--text-muted);
 }
-
-/* Config Card */
-.config-card {
-  margin-top: 20px;
-}
-
-.config-title {
-  margin: 0 0 14px;
-  font-size: 1.0625rem;
-}
-
-.config-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
-
-.config-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.config-field label {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.select-input {
-  min-height: 44px;
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface-soft);
-  color: var(--text);
-  font-size: 1rem;
-}
-
-.toggle-field {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface-soft);
-  cursor: pointer;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.toggle-field input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--primary);
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.start-actions {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.selected-summary {
-  color: var(--text-muted);
-  font-size: 0.9375rem;
-}
-
-.selected-summary strong {
-  color: var(--text);
-}
-
 
 /* History & Stats */
 .history-card {
@@ -931,14 +851,6 @@ input {
     gap: 14px;
   }
 
-  .config-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .config-field {
-    grid-column: 1 / -1;
-  }
-
   .start-actions {
     flex-direction: row;
     align-items: center;
@@ -972,15 +884,6 @@ input {
 @media (min-width: 1024px) {
   .subject-grid {
     grid-template-columns: repeat(3, 1fr);
-  }
-
-  .config-grid {
-    grid-template-columns: 1.2fr 1fr 1fr;
-    align-items: end;
-  }
-
-  .config-field {
-    grid-column: auto;
   }
 
   .question-text {

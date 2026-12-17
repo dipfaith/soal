@@ -42,13 +42,12 @@
           <div class="hero-text">
             <span class="pill pill-primary">Belajar Mandiri • Gratis • Offline-Ready</span>
             <h2 id="home-heading">Siap berlatih hari ini?</h2>
-            <p>Pilih jenjang sekolah dan mata pelajaran favoritmu. Setiap soal dilengkapi pembahasan agar mudah dipahami di HP, tablet/iPad, maupun laptop.</p>
+            <p>Pilih jenjang sekolah dan paket latihan. Setiap paket dapat dikerjakan langsung di browser, lengkap dengan pembahasan.</p>
           </div>
 
           <div class="level-filter" role="group" aria-label="Pilih jenjang sekolah">
-            <button type="button" class="filter-btn is-active" data-level="ALL" aria-pressed="true">Semua Jenjang</button>
             <button type="button" class="filter-btn" data-level="sd-1" aria-pressed="false">SD Kelas 1</button>
-            <button type="button" class="filter-btn" data-level="sd-2" aria-pressed="false">SD Kelas 2</button>
+            <button type="button" class="filter-btn is-active" data-level="sd-2" aria-pressed="true">SD Kelas 2</button>
             <button type="button" class="filter-btn" data-level="sd-3" aria-pressed="false">SD Kelas 3</button>
             <button type="button" class="filter-btn" data-level="sd-4" aria-pressed="false">SD Kelas 4</button>
             <button type="button" class="filter-btn" data-level="sd-5" aria-pressed="false">SD Kelas 5</button>
@@ -62,46 +61,12 @@
 
         <section class="section-block" aria-labelledby="subject-heading">
           <div class="section-header">
-            <h3 id="subject-heading">Pilih Mata Pelajaran</h3>
+            <h3 id="subject-heading">Pilih Paket Latihan</h3>
             <span id="total-available-badge" class="muted-text">0 soal tersedia</span>
           </div>
 
-          <div id="subject-grid" class="subject-grid" role="group" aria-label="Daftar mata pelajaran dan latihan">
+          <div id="subject-grid" class="subject-grid" role="group" aria-label="Daftar paket latihan">
             <!-- Diisi secara dinamis oleh app.js -->
-          </div>
-        </section>
-
-        <section class="card config-card" aria-labelledby="config-heading">
-          <h3 id="config-heading" class="config-title">Pengaturan Latihan</h3>
-          <div class="config-grid">
-            <div class="config-field">
-              <label for="question-count">Jumlah Soal</label>
-              <select id="question-count" class="select-input">
-                <option value="5">5 Soal (Cepat)</option>
-                <option value="10" selected>10 Soal (Standar)</option>
-                <option value="15">15 Soal (Lengkap)</option>
-                <option value="ALL">Semua Soal Tersedia</option>
-              </select>
-            </div>
-
-            <label class="toggle-field" for="shuffle-toggle">
-              <input type="checkbox" id="shuffle-toggle" checked>
-              <span>Acak urutan soal</span>
-            </label>
-
-            <label class="toggle-field" for="timer-toggle">
-              <input type="checkbox" id="timer-toggle" checked>
-              <span>Tampilkan penghitung waktu</span>
-            </label>
-          </div>
-
-          <div class="start-actions">
-            <div id="selected-summary" class="selected-summary">
-              Dipilih: <strong>Semua Jenjang • Semua Mapel</strong>
-            </div>
-            <button type="button" id="start-quiz-btn" class="btn btn-primary btn-lg">
-              Mulai Latihan Sekarang
-            </button>
           </div>
         </section>
 
@@ -134,102 +99,6 @@
         </section>
       </section>
 
-      <!-- TAMPILAN KUIS -->
-      <section id="quiz-view" class="view" hidden aria-labelledby="quiz-subject-label">
-        <div class="quiz-topbar card">
-          <button type="button" id="exit-quiz-btn" class="btn btn-ghost btn-sm">
-            ← Keluar
-          </button>
-
-          <div class="quiz-meta">
-            <span id="quiz-subject-label" class="pill pill-primary">Matematika</span>
-            <span id="quiz-grade-label" class="pill pill-neutral">SD</span>
-          </div>
-
-          <div class="quiz-timer" id="quiz-timer-box" aria-live="off">
-            ⏱ <span id="quiz-timer">00:00</span>
-          </div>
-        </div>
-
-        <div class="progress-wrapper">
-          <div class="progress-info">
-            <span id="progress-text">Soal 1 dari 10</span>
-            <span id="score-live-text">Benar: 0</span>
-          </div>
-          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" id="progress-bar-track">
-            <div class="progress-fill" id="progress-fill"></div>
-          </div>
-        </div>
-
-        <article class="card question-card">
-          <div class="question-header">
-            <span id="question-topic-badge" class="topic-badge">Kelas 4–6 SD</span>
-          </div>
-
-          <h2 id="question-text" class="question-text">Memuat soal...</h2>
-
-          <div id="options-container" class="options-list" role="group" aria-label="Pilihan jawaban">
-            <!-- Opsi A-D diisi dinamis -->
-          </div>
-
-          <div id="feedback-box" class="feedback-box" hidden aria-live="polite">
-            <div class="feedback-title" id="feedback-title"></div>
-            <p class="feedback-explanation" id="feedback-explanation"></p>
-          </div>
-
-          <div class="quiz-footer-actions">
-            <span class="keyboard-hint">Tips: Gunakan tombol A–D atau 1–4, lalu Enter untuk lanjut</span>
-            <button type="button" id="next-question-btn" class="btn btn-primary btn-lg" disabled>
-              Soal Berikutnya →
-            </button>
-          </div>
-        </article>
-      </section>
-
-      <!-- TAMPILAN HASIL -->
-      <section id="result-view" class="view" hidden aria-labelledby="result-heading">
-        <div class="card result-hero">
-          <div class="score-ring" id="score-ring">
-            <span class="score-percent" id="result-percent">0%</span>
-            <span class="score-caption">Nilai Akhir</span>
-          </div>
-
-          <div class="result-summary-text">
-            <h2 id="result-heading">Kerja Bagus!</h2>
-            <p id="result-message">Terus berlatih untuk hasil yang lebih maksimal.</p>
-
-            <div class="result-badges">
-              <span class="result-stat stat-correct">✔ Benar: <strong id="result-correct">0</strong></span>
-              <span class="result-stat stat-wrong">✖ Salah: <strong id="result-wrong">0</strong></span>
-              <span class="result-stat stat-time">⏱ Waktu: <strong id="result-time">00:00</strong></span>
-            </div>
-
-            <div class="result-actions">
-              <button type="button" id="retry-quiz-btn" class="btn btn-primary">
-                Ulangi Paket Ini
-              </button>
-              <button type="button" id="back-home-btn" class="btn btn-secondary">
-                Pilih Mapel Lain
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <section class="card review-card" aria-labelledby="review-heading">
-          <div class="section-header">
-            <h3 id="review-heading">Pembahasan Jawaban</h3>
-            <div class="review-filters" role="group" aria-label="Filter pembahasan">
-              <button type="button" class="filter-btn is-active" data-review-filter="ALL">Semua</button>
-              <button type="button" class="filter-btn" data-review-filter="WRONG">Salah Saja</button>
-            </div>
-          </div>
-
-          <div id="review-list" class="review-list">
-            <!-- Diisi dinamis -->
-          </div>
-        </section>
-
-      </section>
     </main>
 
     <footer class="site-footer">
