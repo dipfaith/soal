@@ -69,6 +69,7 @@
     quizView: doc.getElementById('quiz-view'),
     resultView: doc.getElementById('result-view'),
     levelButtons: doc.querySelectorAll('.level-filter .filter-btn'),
+    subjectSection: doc.querySelector('.section-block[aria-labelledby="subject-heading"]'),
     subjectGrid: doc.getElementById('subject-grid'),
     totalAvailableBadge: doc.getElementById('total-available-badge'),
     questionCountSelect: doc.getElementById('question-count'),
@@ -234,6 +235,9 @@
         continue;
       }
       count = isLink ? subj.questionCount : getFilteredQuestions(state.selectedLevel, subj.id).length;
+      if (count === 0) {
+        continue;
+      }
 
       card = doc.createElement(isLink ? 'a' : 'button');
       if (isLink) {
@@ -279,6 +283,8 @@
 
       els.subjectGrid.appendChild(card);
     }
+
+    els.subjectSection.hidden = els.subjectGrid.childElementCount === 0;
   }
 
   function updateHomeSummary() {
@@ -717,6 +723,10 @@
           button.classList.add('is-active');
           button.setAttribute('aria-pressed', 'true');
           state.selectedLevel = button.getAttribute('data-level');
+          if (state.selectedLevel !== 'masuk-sma' &&
+              getFilteredQuestions(state.selectedLevel, state.selectedSubject).length === 0) {
+            state.selectedSubject = 'ALL';
+          }
           renderSubjects();
           updateHomeSummary();
         });
