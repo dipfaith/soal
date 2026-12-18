@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan interaktif IPA Kelas 7 semester ganjil tentang besaran, satuan, kalor, termometer, dan reaksi kimia.">
+  <title>IPA UAS Semester 1 (uas1-01) - SMP Kelas 7</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-topline">
+        <div class="eyebrow">SMP Kelas 7 • IPA • uas1-01</div>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan IPA Kelas 7 SMP — UAS Semester 1</h1>
+      <p class="intro">Paket latihan 10 soal IPA SMP Kelas 7 semester ganjil (tingkat kesulitan 100%). Soal menguji besaran dan satuan, kalor dan perubahan suhu, pengukuran termometer, serta reaksi kimia.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Besaran &amp; Satuan</span>
+        <span class="chip">Kalor &amp; Suhu</span>
+        <span class="chip">Termometer</span>
+        <span class="chip">Reaksi Kimia</span>
+      </div>
+      <p class="instructions"><strong>Petunjuk:</strong> Sebagian soal berupa pilihan ganda dan sebagian berupa isian singkat. Jawab semua soal, lalu klik <strong>Periksa Jawaban</strong>. Pembahasan jawaban salah terbuka otomatis; pembahasan jawaban benar dapat dibuka kembali.</p>
+    </header>
+
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>10 soal · Pilihan ganda dan isian singkat</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+<footer>
+      <p>Perhatikan satuan dan jenis perubahan sebelum memeriksa jawaban.</p>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [
+      {
+        "subject": "Besaran & Satuan",
+        "prompt": "Besaran berikut yang termasuk besaran pokok adalah …",
+        "options": ["Kecepatan", "Gaya", "Panjang", "Energi"],
+        "answer": 2,
+        "explanation": "Panjang merupakan besaran pokok dalam sistem internasional. Kecepatan, gaya, dan energi merupakan besaran turunan yang diturunkan dari besaran pokok.",
+        "check": "Susun kembali setiap besaran: kecepatan bergantung pada panjang dan waktu, gaya bergantung pada massa dan percepatan, sedangkan energi bergantung pada gaya dan perpindahan."
+      },
+      {
+        "subject": "Besaran & Satuan",
+        "prompt": "Sebuah pita panjangnya 3,5 meter. Panjang pita tersebut dalam sentimeter adalah …",
+        "options": ["35 cm", "350 cm", "3.500 cm", "35.000 cm"],
+        "answer": 1,
+        "explanation": "Satu meter sama dengan 100 sentimeter, sehingga 3,5 × 100 = 350 cm.",
+        "check": "Hasil dapat diperiksa dari arah sebaliknya: 350 cm dibagi 100 = 3,5 m."
+      },
+      {
+        "subject": "Besaran & Satuan",
+        "prompt": "Pengukuran waktu lari seorang siswa paling tepat dinyatakan dalam satuan SI …",
+        "options": ["Kilogram", "Sekon", "Meter", "Kelvin"],
+        "answer": 1,
+        "explanation": "Waktu adalah besaran pokok dengan satuan SI sekon atau detik.",
+        "check": "Cocokkan besaran dengan satuannya: panjang memakai meter, massa memakai kilogram, suhu memakai kelvin, dan waktu memakai sekon."
+      },
+      {
+        "subject": "Kalor & Suhu",
+        "prompt": "Termometer yang berisi raksa menunjukkan angka 25 °C. Nilai suhu tersebut dalam kelvin adalah …",
+        "options": ["298 K", "248 K", "273 K", "2980 K"],
+        "answer": 0,
+        "explanation": "Hubungan antara Celsius dan kelvin adalah T(K) = T(°C) + 273. Jadi, 25 + 273 = 298 K.",
+        "check": "Ubah kembali 298 K ke Celsius dengan mengurangi 273, sehingga diperoleh 298 − 273 = 25 °C."
+      },
+      {
+        "subject": "Termometer",
+        "prompt": "Jika skala Celcius menunjukkan 100 °C, skala Reamur menunjukkan …",
+        "options": ["80 °R", "100 °R", "212 °R", "373 °R"],
+        "answer": 0,
+        "explanation": "Perbandingan skala Celsius terhadap Reamur adalah 5:4. Untuk 100 °C: (4/5) × 100 = 80 °R.",
+        "check": "Kalikan 80 °R dengan 5/4 untuk memperoleh kembali 100 °C."
+      },
+      {
+        "subject": "Kalor",
+        "prompt": "Sepotong logam dipanaskan sehingga suhunya naik. Peristiwa yang paling tepat terjadi pada logam adalah …",
+        "options": ["Massa bertambah secara tetap", "Volume menyusut", "Muai atau bertambah ukuran", "Bahan berubah menjadi cair"],
+        "answer": 2,
+        "explanation": "Pemanasan umumnya menyebabkan benda padat mengalami pemuaian karena partikelnya bergerak lebih cepat dan jarak rata-ratanya bertambah.",
+        "check": "Bandingkan dengan pendinginan: benda biasanya menyusut saat dingin. Perubahan fase menjadi cair memerlukan proses mencair pada suhu tertentu, bukan sekadar kenaikan suhu."
+      },
+      {
+        "subject": "Kalor",
+        "prompt": "Sebuah benda bermassa 2 kg membutuhkan kalor 20.000 joule untuk menaikkan suhunya dari 20 °C menjadi 30 °C. Kalor jenis benda tersebut adalah …",
+        "options": ["500 J/kg·°C", "1.000 J/kg·°C", "2.000 J/kg·°C", "20.000 J/kg·°C"],
+        "answer": 1,
+        "explanation": "Kenaikan suhu adalah 10 °C. Dari Q = m·c·ΔT, c = Q/(m·ΔT) = 20.000/(2·10) = 1.000 J/kg·°C.",
+        "check": "Masukkan hasil ke rumus: 2 × 1.000 × 10 = 20.000 joule, sesuai kalor yang diberikan."
+      },
+      {
+        "subject": "Reaksi Kimia",
+        "prompt": "Setelah besi disimpan di tempat lembap, permukaannya berubah menjadi cokelat kemerahan. Peristiwa ini merupakan reaksi kimia berupa …",
+        "options": ["Pembakaran", "Korosi", "Penguapan", "Pencairan"],
+        "answer": 1,
+        "explanation": "Besi bereaksi dengan oksigen dan air membentuk oksida besi berwarna cokelat kemerahan yang dikenal sebagai karat. Ini adalah korosi atau perkaratan.",
+        "check": "Perhatikan terbentuknya zat baru yang tidak dapat kembali menjadi besi murni hanya dengan pengeringan; penguapan dan pencairan hanya perubahan wujud."
+      },
+      {
+        "subject": "Reaksi Kimia",
+        "prompt": "Tuliskan satu tanda yang dapat diamati ketika larutan asam dicampurkan dengan larutan basa secara tepat.",
+        "type": "text",
+        "answer": ["terjadi kenaikan suhu", "temperatur naik", "suhu naik", "panas"],
+        "explanation": "Reaksi netralisasi asam dan basa bersifat eksoterm, sehingga campuran dapat mengalami kenaikan suhu.",
+        "check": "Ukuran suhu sebelum pencampuran dan sesudah pencampuran dapat dijadikan pembanding; kenaikan suhu menunjukkan energi dilepaskan."
+      },
+      {
+        "subject": "Reaksi Kimia",
+        "prompt": "Es batu mencair menjadi air. Tuliskan apakah perubahan tersebut termasuk perubahan fisika atau kimia.",
+        "type": "text",
+        "answer": ["perubahan fisika", "fisika"],
+        "explanation": "Perubahan es menjadi air hanya mengubah wujud dari padat menjadi cair. Zat penyusun tetap H₂O sehingga tidak terbentuk zat baru.",
+        "check": "Bekukan kembali air tersebut menjadi es: jika kembali memiliki sifat es semula, perubahan itu adalah perubahan fisika yang dapat dibalik."
+      }
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

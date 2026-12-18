@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan interaktif berisi 25 soal Matematika untuk siswa kelas 2 SD.">
+  <title>Matematika UAS 1 (uas1-01) — SD Kelas 2</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+
+    <header class="hero card">
+      <div class="hero-topline">
+        <p><strong>SD Kelas 2 • Matematika • uas1-01</strong></p>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan Matematika Kelas 2 SD — UAS 1</h1>
+      <p class="intro">Paket 25 soal pilihan ganda. Kerjakan semua soal, lalu pilih <strong>Periksa Jawaban</strong>.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Nilai tempat</span><span class="chip">Operasi hitung</span><span class="chip">Pola bilangan</span><span class="chip">Uang</span><span class="chip">Pengukuran</span><span class="chip">Data sederhana</span>
+      </div>
+    </header>
+
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>25 soal &middot; Pilih satu jawaban tiap nomor</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+<footer>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [
+  {
+    "q": "Dalam bilangan 806, angka 8 bernilai …",
+    "o": ["800", "80", "8"],
+    "a": 0,
+    "e": "Angka 8 berada di tempat ratusan, jadi nilainya 800.",
+    "p": "806 dapat diurai menjadi 800 + 6."
+  },
+  {
+    "q": "Bilangan yang terdiri dari 5 ratusan, 0 puluhan, dan 6 satuan adalah …",
+    "o": ["560", "506", "650"],
+    "a": 1,
+    "e": "Lima ratusan adalah 500 dan enam satuan adalah 6, sehingga bilangannya 506.",
+    "p": "Pada 506, digit pertama 5 dan digit terakhir 6."
+  },
+  {
+    "q": "Bentuk penjumlahan nilai tempat dari 690 adalah …",
+    "o": ["600 + 90", "60 + 9", "600 + 9"],
+    "a": 0,
+    "e": "690 terdiri dari 6 ratusan dan 9 puluhan.",
+    "p": "Enam ratus ditambah sembilan puluh sama dengan 690."
+  },
+  {
+    "q": "Tanda yang tepat untuk 758 … 785 adalah …",
+    "o": ["<", ">", "="],
+    "a": 0,
+    "e": "Ratusannya sama-sama 7. Pada puluhan, 5 lebih kecil daripada 8.",
+    "p": "Jika diurutkan, 758 muncul sebelum 785."
+  },
+  {
+    "q": "Urutan dari terbesar untuk 705, 750, 570, dan 507 adalah …",
+    "o": ["750, 705, 570, 507", "705, 750, 570, 507", "750, 570, 705, 507"],
+    "a": 0,
+    "e": "Bandingkan ratusan terlebih dahulu, lalu puluhan untuk bilangan yang ratusannya sama.",
+    "p": "Urutan dari kecil ke besar kebalikannya: 507, 570, 705, 750."
+  },
+  {
+    "q": "Hitung mundur dengan selisih 40: 640, 600, 560, 520, …",
+    "o": ["480", "490", "500"],
+    "a": 0,
+    "e": "Setiap bilangan berkurang 40, jadi 520 - 40 = 480.",
+    "p": "480 + 40 = 520, sehingga langkahnya tetap 40."
+  },
+  {
+    "q": "Bilangan tepat sebelum 700 adalah …",
+    "o": ["699", "701", "690"],
+    "a": 0,
+    "e": "Bilangan sebelum 700 didapat dengan mengurangi 1.",
+    "p": "699 + 1 = 700."
+  },
+  {
+    "q": "Berapakah 384 + 207?",
+    "o": ["591", "581", "601"],
+    "a": 0,
+    "e": "384 + 200 = 584, lalu 584 + 7 = 591.",
+    "p": "591 - 207 = 384."
+  },
+  {
+    "q": "Sebuah museum menerima 465 pengunjung pagi dan 129 pengunjung siang. Jumlah pengunjungnya …",
+    "o": ["594", "584", "604"],
+    "a": 0,
+    "e": "465 + 129 = 465 + 100 + 29 = 594.",
+    "p": "594 - 129 = 465."
+  },
+  {
+    "q": "Nilai 700 - 248 adalah …",
+    "o": ["452", "462", "442"],
+    "a": 0,
+    "e": "700 - 200 = 500, lalu 500 - 48 = 452.",
+    "p": "452 + 248 = 700."
+  },
+  {
+    "q": "Berapakah 903 - 356?",
+    "o": ["547", "557", "537"],
+    "a": 0,
+    "e": "903 dikurangi 356 sama dengan 547.",
+    "p": "547 + 356 = 903."
+  },
+  {
+    "q": "276 + … = 650. Bilangan yang hilang adalah …",
+    "o": ["374", "384", "364"],
+    "a": 0,
+    "e": "Kurangi 650 dengan 276 untuk menemukan bagian yang hilang: hasilnya 374.",
+    "p": "276 + 374 = 650."
+  },
+  {
+    "q": "Perpustakaan memiliki 328 kartu anggota. Sebanyak 145 kartu sudah diperbarui. Berapa kartu yang belum diperbarui?",
+    "o": ["183", "193", "173"],
+    "a": 0,
+    "e": "Jumlah yang belum diperbarui adalah 328 - 145 = 183.",
+    "p": "183 kartu ditambah 145 kartu yang sudah diperbarui menjadi 328."
+  },
+  {
+    "q": "Pada hari Sabtu terjual 48 tiket dan Minggu 52 tiket. Berapa tiket terjual selama dua hari?",
+    "o": ["100", "90", "110"],
+    "a": 0,
+    "e": "48 + 52 = 100 tiket.",
+    "p": "100 - 52 = 48, sama dengan penjualan hari Sabtu."
+  },
+  {
+    "q": "Panjang 1 meter sama dengan … sentimeter.",
+    "o": ["100", "10", "1.000"],
+    "a": 0,
+    "e": "Satu meter terdiri dari 100 sentimeter.",
+    "p": "Dua meter sama dengan 200 sentimeter, yaitu dua kali 100."
+  },
+  {
+    "q": "Pita sepanjang 2 meter 30 sentimeter panjangnya … sentimeter.",
+    "o": ["230", "203", "320"],
+    "a": 0,
+    "e": "2 meter = 200 sentimeter; 200 + 30 = 230 sentimeter.",
+    "p": "230 sentimeter dapat diuraikan menjadi 200 sentimeter dan 30 sentimeter."
+  },
+  {
+    "q": "Tali 175 cm dipotong 48 cm. Panjang tali yang tersisa adalah …",
+    "o": ["127 cm", "137 cm", "123 cm"],
+    "a": 0,
+    "e": "175 - 48 = 127 cm.",
+    "p": "127 cm + 48 cm = 175 cm."
+  },
+  {
+    "q": "Sebuah botol berisi 1 liter air. Banyak air itu sama dengan …",
+    "o": ["1.000 mL", "100 mL", "10 mL"],
+    "a": 0,
+    "e": "Satu liter sama dengan seribu mililiter.",
+    "p": "Sepuluh takaran 100 mL membentuk 1.000 mL atau 1 liter."
+  },
+  {
+    "q": "Doni membayar buku seharga Rp6.500 dengan uang Rp10.000. Uang kembaliannya …",
+    "o": ["Rp3.500", "Rp4.500", "Rp3.000"],
+    "a": 0,
+    "e": "Rp10.000 - Rp6.500 = Rp3.500.",
+    "p": "Rp6.500 + Rp3.500 tepat sama dengan Rp10.000."
+  },
+  {
+    "q": "Sari memiliki dua lembar uang Rp2.000 dan tiga keping Rp500. Jumlah uangnya …",
+    "o": ["Rp5.500", "Rp4.500", "Rp6.500"],
+    "a": 0,
+    "e": "Dua lembar Rp2.000 bernilai Rp4.000; tiga keping Rp500 bernilai Rp1.500. Jumlahnya Rp5.500.",
+    "p": "Rp5.500 dapat dibayar dengan dua lembar Rp2.000 dan tiga keping Rp500."
+  },
+  {
+    "q": "Tinggi rak 128 cm, sedangkan tinggi lemari 1 m 35 cm. Benda yang lebih tinggi adalah …",
+    "o": ["Lemari", "Rak", "Keduanya sama tinggi"],
+    "a": 0,
+    "e": "1 m 35 cm = 135 cm, dan 135 cm lebih besar daripada 128 cm.",
+    "p": "Selisihnya 135 - 128 = 7 cm, jadi lemari lebih tinggi."
+  },
+  {
+    "q": "Dalam kotak ada 14 buku gambar dan 21 buku tulis. Jumlah semua buku adalah …",
+    "o": ["35", "33", "37"],
+    "a": 0,
+    "e": "14 + 21 = 35 buku.",
+    "p": "35 - 14 = 21, sesuai banyak buku tulis."
+  },
+  {
+    "q": "Ada 21 buku tulis dan 14 buku gambar. Berapa lebih banyak buku tulis?",
+    "o": ["7", "5", "9"],
+    "a": 0,
+    "e": "Cari selisihnya: 21 - 14 = 7 buku.",
+    "p": "14 + 7 = 21."
+  },
+  {
+    "q": "Bilangan terbesar yang dapat dibentuk dari angka 4, 1, dan 7 tanpa mengulang angka adalah …",
+    "o": ["741", "714", "471"],
+    "a": 0,
+    "e": "Susun digit dari yang terbesar: 7, lalu 4, lalu 1.",
+    "p": "Ratusan 7 lebih besar daripada 4 atau 1, dan puluhan terbesar yang tersisa adalah 4."
+  },
+  {
+    "q": "Bilangan tiga angka terkecil yang dapat dibentuk dari 1, 2, dan 7 tanpa mengulang angka adalah …",
+    "o": ["127", "172", "217"],
+    "a": 0,
+    "e": "Untuk mendapat bilangan terkecil, susun digit dari yang terkecil: 1, 2, lalu 7.",
+    "p": "Ratusan 1 lebih kecil daripada 2 atau 7; dari pilihan itu 127 paling kecil."
+  }
+];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

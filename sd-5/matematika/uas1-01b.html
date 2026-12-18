@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan interaktif berisi 25 soal Matematika (Bagian B) untuk siswa kelas 5 SD.">
+  <title>Matematika UAS 1 (uas1-01b) — SD Kelas 5</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+
+    <header class="hero card">
+      <div class="hero-topline">
+        <p><strong>SD Kelas 5 • Matematika • uas1-01b (Bagian B)</strong></p>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan Matematika Kelas 5 SD — UAS 1 (Bagian B)</h1>
+      <p class="intro">Bagian B (25 dari 100 soal pilihan ganda). Kerjakan semua soal, lalu pilih <strong>Periksa Jawaban</strong>.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">KPK dan FPB</span><span class="chip">Pecahan</span><span class="chip">Desimal</span>
+      </div>
+    </header>
+
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>25 soal &middot; Pilih satu jawaban tiap nomor</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+<footer>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [
+  {
+    "q": "KPK dan FPB dari 35 dan 70 adalah …",
+    "o": [
+      "70 dan 35",
+      "140 dan 35",
+      "70 dan 7"
+    ],
+    "a": 0,
+    "e": "70 adalah kelipatan 35 dan 35 adalah faktor bersama terbesar.",
+    "p": "Periksa 70 habis dibagi 35 dan 35 habis dibagi semua faktor bersama."
+  },
+  {
+    "q": "KPK dari 28 dan 42 adalah …",
+    "o": [
+      "84",
+      "56",
+      "126"
+    ],
+    "a": 0,
+    "e": "Kelipatan bersama terkecil dari 28 dan 42 adalah 84.",
+    "p": "84 habis dibagi 28 dan 42."
+  },
+  {
+    "q": "FPB dari 16 dan 24 adalah …",
+    "o": [
+      "4",
+      "8",
+      "12"
+    ],
+    "a": 1,
+    "e": "Faktor bersama terbesar dari 16 dan 24 adalah 8.",
+    "p": "Faktor 16 dan 24 bertemu terbesar pada 8."
+  },
+  {
+    "q": "KPK dari 10 dan 25 adalah …",
+    "o": [
+      "50",
+      "100",
+      "25"
+    ],
+    "a": 0,
+    "e": "Kelipatan bersama terkecil dari 10 dan 25 adalah 50.",
+    "p": "50 adalah kelipatan 10 dan 25."
+  },
+  {
+    "q": "FPB dari 14 dan 21 adalah …",
+    "o": [
+      "7",
+      "14",
+      "21"
+    ],
+    "a": 0,
+    "e": "Faktor bersama terbesar dari 14 dan 21 adalah 7.",
+    "p": "Keduanya habis dibagi 7 dan tidak ada pembagi bersama lebih besar."
+  },
+  {
+    "q": "KPK dari 18 dan 24 adalah …",
+    "o": [
+      "72",
+      "36",
+      "48"
+    ],
+    "a": 0,
+    "e": "Kelipatan bersama terkecil dari 18 dan 24 adalah 72.",
+    "p": "72 habis dibagi 18 dan 24."
+  },
+  {
+    "q": "FPB dari 36 dan 48 adalah …",
+    "o": [
+      "6",
+      "12",
+      "18"
+    ],
+    "a": 1,
+    "e": "Faktor bersama terbesar dari 36 dan 48 adalah 12.",
+    "p": "36 dan 48 sama-sama habis dibagi 12."
+  },
+  {
+    "q": "KPK dari 9 dan 12 adalah …",
+    "o": [
+      "36",
+      "24",
+      "48"
+    ],
+    "a": 0,
+    "e": "Kelipatan bersama terkecil dari 9 dan 12 adalah 36.",
+    "p": "36 adalah kelipatan 9 dan 12."
+  },
+  {
+    "q": "FPB dari 20 dan 50 adalah …",
+    "o": [
+      "5",
+      "10",
+      "20"
+    ],
+    "a": 1,
+    "e": "Faktor bersama terbesar dari 20 dan 50 adalah 10.",
+    "p": "20 dan 50 sama-sama habis dibagi 10."
+  },
+  {
+    "q": "KPK dan FPB dari 25 dan 75 adalah …",
+    "o": [
+      "75 dan 25",
+      "150 dan 25",
+      "75 dan 5"
+    ],
+    "a": 0,
+    "e": "75 adalah kelipatan 25 dan 25 adalah FPB-nya.",
+    "p": "Periksa bahwa 75 habis dibagi 25."
+  },
+  {
+    "q": "KPK dan FPB dari 16 dan 32 adalah …",
+    "o": [
+      "32 dan 16",
+      "64 dan 16",
+      "32 dan 8"
+    ],
+    "a": 0,
+    "e": "32 adalah kelipatan 16 dan 16 adalah FPB-nya.",
+    "p": "16 dapat membagi 32 dan merupakan faktor terbesar."
+  },
+  {
+    "q": "KPK dari 8 dan 12 adalah …",
+    "o": [
+      "24",
+      "16",
+      "48"
+    ],
+    "a": 0,
+    "e": "Kelipatan bersama terkecil dari 8 dan 12 adalah 24.",
+    "p": "Kelipatan 8: 8,16,24; kelipatan 12: 12,24."
+  },
+  {
+    "q": "FPB dari 27 dan 54 adalah …",
+    "o": [
+      "27",
+      "9",
+      "18"
+    ],
+    "a": 0,
+    "e": "Faktor bersama terbesar dari 27 dan 54 adalah 27.",
+    "p": "54 habis dibagi 27."
+  },
+  {
+    "q": "KPK dari 45 dan 60 adalah …",
+    "o": [
+      "180",
+      "90",
+      "240"
+    ],
+    "a": 0,
+    "e": "Kelipatan bersama terkecil dari 45 dan 60 adalah 180.",
+    "p": "180 habis dibagi 45 dan 60."
+  },
+  {
+    "q": "KPK dan FPB dari 9, 18, dan 27 adalah …",
+    "o": [
+      "54 dan 9",
+      "27 dan 9",
+      "54 dan 3"
+    ],
+    "a": 0,
+    "e": "KPK ketiganya 54 dan FPB-nya 9.",
+    "p": "54 habis dibagi semua bilangan, sedangkan 9 menjadi pembagi bersama terbesar."
+  },
+  {
+    "q": "Hasil 3/5 + 1/2 adalah …",
+    "o": [
+      "11/10",
+      "4/7",
+      "8/10"
+    ],
+    "a": 0,
+    "e": "3/5 = 6/10 dan 1/2 = 5/10, sehingga hasilnya 11/10.",
+    "p": "Jumlahkan 6/10 dan 5/10."
+  },
+  {
+    "q": "Hasil 4/7 × 2/5 adalah …",
+    "o": [
+      "8/35",
+      "6/35",
+      "8/12"
+    ],
+    "a": 0,
+    "e": "Pembilang dikali pembilang dan penyebut dikali penyebut: 8/35.",
+    "p": "Periksa dengan mengubah perkalian menjadi pembilang dan penyebut terpisah."
+  },
+  {
+    "q": "Hasil 2/3 ÷ 4/5 adalah …",
+    "o": [
+      "10/12",
+      "8/15",
+      "12/10"
+    ],
+    "a": 0,
+    "e": "2/3 dibagi 4/5 sama dengan 2/3 × 5/4 = 10/12.",
+    "p": "Sederhanakan 10/12 menjadi 5/6."
+  },
+  {
+    "q": "Urutan pecahan 1/3, 3/4, 2/5 dari terbesar adalah …",
+    "o": [
+      "3/4, 2/5, 1/3",
+      "2/5, 1/3, 3/4",
+      "1/3, 2/5, 3/4"
+    ],
+    "a": 0,
+    "e": "Dengan penyebut 60, urutannya 45/60, 24/60, 20/60.",
+    "p": "Samakan penyebut menjadi kelipatan persekutuan."
+  },
+  {
+    "q": "Pecahan yang senilai dengan 3/4 adalah …",
+    "o": [
+      "6/8",
+      "5/6",
+      "8/10"
+    ],
+    "a": 0,
+    "e": "Mengalikan pembilang dan penyebut 3/4 dengan 2 menghasilkan 6/8.",
+    "p": "Sederhanakan 6/8 dengan membagi pembilang dan penyebut dengan 2."
+  },
+  {
+    "q": "Bentuk desimal dari 7/8 adalah …",
+    "o": [
+      "0,875",
+      "0,75",
+      "0,625"
+    ],
+    "a": 0,
+    "e": "7 dibagi 8 menghasilkan 0,875.",
+    "p": "Periksa dengan 0,875 × 8 = 7."
+  },
+  {
+    "q": "Hasil 1/2 + 2/3 adalah …",
+    "o": [
+      "7/6",
+      "3/5",
+      "5/6"
+    ],
+    "a": 0,
+    "e": "Samakan penyebut menjadi 6: 3/6 + 4/6 = 7/6.",
+    "p": "Gambarkan dua pecahan pada penyebut yang sama."
+  },
+  {
+    "q": "Bentuk desimal dari 9/4 adalah …",
+    "o": [
+      "2,25",
+      "1,75",
+      "2,5"
+    ],
+    "a": 0,
+    "e": "9 dibagi 4 menghasilkan 2,25.",
+    "p": "Periksa dengan 2,25 × 4 = 9."
+  },
+  {
+    "q": "Hasil 5/9 × 2/3 adalah …",
+    "o": [
+      "10/27",
+      "7/27",
+      "10/12"
+    ],
+    "a": 0,
+    "e": "Pembilang 5 × 2 = 10 dan penyebut 9 × 3 = 27.",
+    "p": "Periksa perkalian pembilang dan penyebut secara terpisah."
+  },
+  {
+    "q": "Bentuk desimal dari 5/6 mendekati …",
+    "o": [
+      "0,83",
+      "0,75",
+      "0,67"
+    ],
+    "a": 0,
+    "e": "5 dibagi 6 mendekati 0,833.",
+    "p": "Kalikan pembilang atau gunakan pembagian panjang."
+  }
+];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

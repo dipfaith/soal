@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan interaktif berisi 25 soal Matematika (Bagian C) untuk siswa kelas 5 SD.">
+  <title>Matematika UAS 1 (uas1-01c) — SD Kelas 5</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+
+    <header class="hero card">
+      <div class="hero-topline">
+        <p><strong>SD Kelas 5 • Matematika • uas1-01c (Bagian C)</strong></p>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan Matematika Kelas 5 SD — UAS 1 (Bagian C)</h1>
+      <p class="intro">Bagian C (25 dari 100 soal pilihan ganda). Kerjakan semua soal, lalu pilih <strong>Periksa Jawaban</strong>.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Pecahan</span><span class="chip">Keliling bangun datar</span><span class="chip">Keliling lingkaran</span>
+      </div>
+    </header>
+
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>25 soal &middot; Pilih satu jawaban tiap nomor</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+<footer>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [
+  {
+    "q": "Hasil 3/4 ÷ 2/5 adalah …",
+    "o": [
+      "15/8",
+      "6/20",
+      "8/15"
+    ],
+    "a": 0,
+    "e": "3/4 × 5/2 = 15/8.",
+    "p": "Gunakan pembalikan pecahan pembagi."
+  },
+  {
+    "q": "Bentuk paling sederhana dari 9/27 adalah …",
+    "o": [
+      "1/3",
+      "3/9",
+      "9/27"
+    ],
+    "a": 0,
+    "e": "Pembilang dan penyebut dibagi 9 menjadi 1/3.",
+    "p": "FPB dari 9 dan 27 adalah 9."
+  },
+  {
+    "q": "Hasil 7/10 + 2/5 adalah …",
+    "o": [
+      "11/10",
+      "9/15",
+      "10/10"
+    ],
+    "a": 0,
+    "e": "2/5 = 4/10, sehingga 7/10 + 4/10 = 11/10.",
+    "p": "Samakan penyebut menjadi 10."
+  },
+  {
+    "q": "Pecahan senilai dengan 2/5 adalah …",
+    "o": [
+      "4/10",
+      "6/10",
+      "8/15"
+    ],
+    "a": 0,
+    "e": "Kalikan pembilang dan penyebut 2/5 dengan 2.",
+    "p": "Sederhanakan 4/10 menjadi 2/5."
+  },
+  {
+    "q": "Hasil 1/3 + 2/9 adalah …",
+    "o": [
+      "5/9",
+      "3/12",
+      "3/9"
+    ],
+    "a": 0,
+    "e": "1/3 = 3/9, sehingga 3/9 + 2/9 = 5/9.",
+    "p": "Samakan penyebut menjadi 9."
+  },
+  {
+    "q": "Urutan pecahan 3/5, 2/3, 4/9 dari terkecil adalah …",
+    "o": [
+      "4/9, 3/5, 2/3",
+      "2/3, 3/5, 4/9",
+      "3/5, 4/9, 2/3"
+    ],
+    "a": 0,
+    "e": "Samakan penyebut menjadi 45: 27/45, 30/45, 20/45.",
+    "p": "Urutkan pembilang setelah penyebut sama."
+  },
+  {
+    "q": "Hasil 2/5 ÷ 3/4 adalah …",
+    "o": [
+      "8/15",
+      "6/20",
+      "5/12"
+    ],
+    "a": 0,
+    "e": "2/5 × 4/3 = 8/15.",
+    "p": "Balikkan 3/4 menjadi 4/3 sebelum dikalikan."
+  },
+  {
+    "q": "Bentuk paling sederhana dari 12/16 adalah …",
+    "o": [
+      "3/4",
+      "6/8",
+      "2/3"
+    ],
+    "a": 0,
+    "e": "Pembilang dan penyebut dibagi 4 menghasilkan 3/4.",
+    "p": "FPB dari 12 dan 16 adalah 4."
+  },
+  {
+    "q": "Hasil 4/9 - 1/3 adalah …",
+    "o": [
+      "1/9",
+      "3/6",
+      "3/9"
+    ],
+    "a": 0,
+    "e": "1/3 = 3/9, sehingga 4/9 - 3/9 = 1/9.",
+    "p": "Samakan penyebut menjadi 9."
+  },
+  {
+    "q": "Pecahan yang senilai dengan 5/6 adalah …",
+    "o": [
+      "10/12",
+      "11/13",
+      "15/20"
+    ],
+    "a": 0,
+    "e": "Mengalikan 5/6 dengan 2 menghasilkan 10/12.",
+    "p": "Sederhanakan 10/12 kembali menjadi 5/6."
+  },
+  {
+    "q": "Keliling persegi panjang dengan panjang 12 cm dan lebar 6 cm adalah …",
+    "o": [
+      "36 cm",
+      "48 cm",
+      "18 cm"
+    ],
+    "a": 0,
+    "e": "Keliling = 2 × (12 + 6) = 36 cm.",
+    "p": "Jumlahkan 12 + 6 + 12 + 6."
+  },
+  {
+    "q": "Keliling persegi dengan sisi 9 cm adalah …",
+    "o": [
+      "36 cm",
+      "27 cm",
+      "18 cm"
+    ],
+    "a": 0,
+    "e": "Keliling persegi = 4 × 9 = 36 cm.",
+    "p": "Tambahkan sisi 9 sebanyak empat kali."
+  },
+  {
+    "q": "Keliling persegi dengan sisi 7 cm adalah …",
+    "o": [
+      "28 cm",
+      "21 cm",
+      "14 cm"
+    ],
+    "a": 0,
+    "e": "Keliling persegi = 4 × 7 = 28 cm.",
+    "p": "Uji dengan 7 + 7 + 7 + 7."
+  },
+  {
+    "q": "Keliling segitiga sama sisi dengan sisi 8 cm adalah …",
+    "o": [
+      "24 cm",
+      "16 cm",
+      "32 cm"
+    ],
+    "a": 0,
+    "e": "3 × 8 = 24 cm.",
+    "p": "Jumlahkan ketiga sisinya."
+  },
+  {
+    "q": "Keliling persegi panjang 10 cm × 6 cm adalah …",
+    "o": [
+      "32 cm",
+      "16 cm",
+      "60 cm"
+    ],
+    "a": 0,
+    "e": "Keliling = 2 × (10 + 6) = 32 cm.",
+    "p": "Tambahkan 10 + 6 + 10 + 6."
+  },
+  {
+    "q": "Keliling persegi adalah 36 cm. Panjang satu sisinya adalah …",
+    "o": [
+      "9 cm",
+      "6 cm",
+      "12 cm"
+    ],
+    "a": 0,
+    "e": "36 dibagi 4 sama dengan 9 cm.",
+    "p": "Kalikan 9 × 4 untuk memeriksa."
+  },
+  {
+    "q": "Keliling segitiga dengan sisi 5 cm, 6 cm, dan 7 cm adalah …",
+    "o": [
+      "18 cm",
+      "16 cm",
+      "15 cm"
+    ],
+    "a": 0,
+    "e": "5 + 6 + 7 = 18 cm.",
+    "p": "Jumlahkan sisi-sisi secara berurutan."
+  },
+  {
+    "q": "Keliling lingkaran berdiameter 14 cm dengan π = 22/7 adalah …",
+    "o": [
+      "44 cm",
+      "42 cm",
+      "28 cm"
+    ],
+    "a": 0,
+    "e": "Keliling = π × d = 22/7 × 14 = 44 cm.",
+    "p": "Gunakan 14 dibagi 7 menjadi 2, lalu dikali 22."
+  },
+  {
+    "q": "Keliling lingkaran berjari-jari 10 cm dengan π = 3,14 adalah …",
+    "o": [
+      "62,8 cm",
+      "31,4 cm",
+      "628 cm"
+    ],
+    "a": 0,
+    "e": "Keliling = 2 × 3,14 × 10 = 62,8 cm.",
+    "p": "Hitung diameter 20 cm lalu dikali 3,14."
+  },
+  {
+    "q": "Keliling persegi panjang 14 cm × 6 cm adalah …",
+    "o": [
+      "40 cm",
+      "20 cm",
+      "84 cm"
+    ],
+    "a": 0,
+    "e": "2 × (14 + 6) = 40 cm.",
+    "p": "Jumlahkan keempat sisi."
+  },
+  {
+    "q": "Keliling persegi dengan sisi 12 cm adalah …",
+    "o": [
+      "48 cm",
+      "36 cm",
+      "24 cm"
+    ],
+    "a": 0,
+    "e": "4 × 12 = 48 cm.",
+    "p": "Periksa dengan penjumlahan 12 sebanyak empat kali."
+  },
+  {
+    "q": "Keliling lingkaran berjari-jari 21 cm dengan π = 22/7 adalah …",
+    "o": [
+      "132 cm",
+      "44 cm",
+      "66 cm"
+    ],
+    "a": 0,
+    "e": "Keliling = 2 × 22/7 × 21 = 132 cm.",
+    "p": "21 dibagi 7 menghasilkan 3, lalu dikali 44."
+  },
+  {
+    "q": "Keliling segitiga bersisi 8 cm, 6 cm, dan 5 cm adalah …",
+    "o": [
+      "19 cm",
+      "18 cm",
+      "20 cm"
+    ],
+    "a": 0,
+    "e": "8 + 6 + 5 = 19 cm.",
+    "p": "Jumlahkan semua sisi."
+  },
+  {
+    "q": "Keliling lingkaran berdiameter 20 cm dengan π = 3,14 adalah …",
+    "o": [
+      "62,8 cm",
+      "31,4 cm",
+      "628 cm"
+    ],
+    "a": 0,
+    "e": "Keliling = 3,14 × 20 = 62,8 cm.",
+    "p": "Kalikan 3,14 dengan dua kali 10."
+  },
+  {
+    "q": "Keliling segitiga sama sisi bersisi 10 cm adalah …",
+    "o": [
+      "30 cm",
+      "20 cm",
+      "40 cm"
+    ],
+    "a": 0,
+    "e": "3 × 10 = 30 cm.",
+    "p": "Jumlahkan 10 + 10 + 10."
+  }
+];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

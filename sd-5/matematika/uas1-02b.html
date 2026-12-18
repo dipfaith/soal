@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan interaktif berisi 20 soal Matematika (Paket 2 Bagian B) untuk siswa kelas 5 SD.">
+  <title>Matematika UAS 1 Paket 2 (uas1-02b) — SD Kelas 5</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+
+    <header class="hero card">
+      <div class="hero-topline">
+        <p><strong>SD Kelas 5 • Matematika • uas1-02b (Bagian B)</strong></p>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan Matematika Kelas 5 SD — UAS 1 Paket 2 (Bagian B)</h1>
+      <p class="intro">Bagian B (20 dari 40 soal pilihan ganda, isian, dan uraian). Kerjakan semua soal, lalu pilih <strong>Periksa Jawaban</strong>.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Keliling</span><span class="chip">Luas</span><span class="chip">KPK dan FPB</span><span class="chip">Pecahan</span>
+      </div>
+    </header>
+
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>20 soal &middot; Pilihan ganda, isian, dan uraian</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+<footer>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [
+  {
+    "type": "mc",
+    "q": "Luas jajargenjang dengan alas 15 cm dan tinggi 8 cm adalah …",
+    "o": [
+      "23 cm²",
+      "120 cm²",
+      "46 cm²"
+    ],
+    "a": 1,
+    "e": "Luas jajargenjang = alas × tinggi = 15 × 8 = 120 cm².",
+    "p": "Cek perkalian 15 × 8 dapat dihitung 15 × 10 - 15 × 2."
+  },
+  {
+    "type": "mc",
+    "q": "Luas segitiga dengan alas 20 cm dan tinggi 12 cm adalah …",
+    "o": [
+      "240 cm²",
+      "120 cm²",
+      "160 cm²"
+    ],
+    "a": 1,
+    "e": "Luas segitiga = 1/2 × 20 × 12 = 120 cm².",
+    "p": "Hitung 20 × 12 = 240, lalu bagi dua."
+  },
+  {
+    "type": "mc",
+    "q": "Keliling belah ketupat dengan sisi 9 cm adalah …",
+    "o": [
+      "18 cm",
+      "36 cm",
+      "81 cm"
+    ],
+    "a": 1,
+    "e": "Empat sisi belah ketupat sama panjang, sehingga 4 × 9 = 36 cm.",
+    "p": "Tambahkan 9 sebanyak empat kali."
+  },
+  {
+    "type": "mc",
+    "q": "Luas taman persegi panjang 24 m × 7 m adalah …",
+    "o": [
+      "168 m²",
+      "62 m²",
+      "31 m²"
+    ],
+    "a": 0,
+    "e": "24 × 7 = 168 m².",
+    "p": "Hitung 24 × (5 + 2) = 120 + 48."
+  },
+  {
+    "type": "mc",
+    "q": "Keliling lapangan segitiga dengan sisi 10 m, 14 m, dan 16 m adalah …",
+    "o": [
+      "40 m",
+      "40 m²",
+      "224 m"
+    ],
+    "a": 0,
+    "e": "Keliling adalah jumlah ketiga sisi: 10 + 14 + 16 = 40 m.",
+    "p": "Jumlahkan dua sisi dahulu: 10 + 14 = 24, lalu tambah 16."
+  },
+  {
+    "type": "text",
+    "q": "Tentukan KPK dari 8 dan 12.",
+    "a": [
+      "24"
+    ],
+    "e": "Kelipatan 8 dan 12 bertemu pertama kali pada 24.",
+    "p": "Tuliskan kelipatan 8 dan kelipatan 12, lalu cari bilangan sama yang paling kecil."
+  },
+  {
+    "type": "text",
+    "q": "Tentukan FPB dari 16 dan 28.",
+    "a": [
+      "4"
+    ],
+    "e": "Faktor bersama terbesar dari 16 dan 28 adalah 4.",
+    "p": "Coba pembagian 16 dan 28 oleh 2 dan 4; pembagi bersama terbesar adalah 4."
+  },
+  {
+    "type": "text",
+    "q": "Tentukan FPB dari 18, 24, dan 36.",
+    "a": [
+      "6"
+    ],
+    "e": "Ketiga bilangan dapat dibagi habis oleh 6, dan tidak ada pembagi bersama yang lebih besar.",
+    "p": "Cek faktornya atau bagi ketiga bilangan dengan 6."
+  },
+  {
+    "type": "text",
+    "q": "Hani berkunjung setiap 3 hari sekali dan Maya setiap 5 hari sekali. Jika hari ini mereka bertemu, berapa hari lagi mereka bertemu kembali?",
+    "a": [
+      "15",
+      "15 hari"
+    ],
+    "e": "KPK dari 3 dan 5 adalah 15.",
+    "p": "15 habis dibagi 3 dan 5."
+  },
+  {
+    "type": "text",
+    "q": "Urutkan pecahan 3/10, 7/10, 1/10, dan 9/10 dari terbesar ke terkecil.",
+    "a": [
+      "9/10, 7/10, 3/10, 1/10",
+      "9/10,7/10,3/10,1/10"
+    ],
+    "e": "Karena penyebutnya sama, urutan ditentukan oleh pembilang dari terbesar ke terkecil.",
+    "p": "Bandingkan pembilang 9, 7, 3, dan 1."
+  },
+  {
+    "type": "text",
+    "q": "Sebuah persegi panjang berukuran panjang 12 cm dan lebar 7 cm. Berapa kelilingnya? Tuliskan satuan cm.",
+    "a": [
+      "38 cm",
+      "38"
+    ],
+    "e": "Keliling = 2 × (12 + 7) = 38 cm.",
+    "p": "Jumlahkan 12 + 7 + 12 + 7."
+  },
+  {
+    "type": "text",
+    "q": "Pak Rio memiliki kebun panjang 18 m dan lebar 13 m. Berapa panjang pagar yang dibutuhkan untuk mengelilinginya?",
+    "a": [
+      "62 m",
+      "62"
+    ],
+    "e": "Keliling = 2 × (18 + 13) = 62 m.",
+    "p": "Hitung 18 + 13 + 18 + 13."
+  },
+  {
+    "type": "text",
+    "q": "Tutup makanan berbentuk persegi panjang berukuran 85 cm × 40 cm. Berapa kelilingnya?",
+    "a": [
+      "250 cm",
+      "250"
+    ],
+    "e": "Keliling = 2 × (85 + 40) = 250 cm.",
+    "p": "Jumlahkan keempat sisinya: 85 + 40 + 85 + 40."
+  },
+  {
+    "type": "text",
+    "q": "Keliling sebuah segi empat beraturan adalah 48 cm. Berapa panjang setiap sisinya?",
+    "a": [
+      "12 cm",
+      "12"
+    ],
+    "e": "Segi empat beraturan memiliki empat sisi sama panjang, sehingga 48 dibagi 4 = 12 cm.",
+    "p": "Kalikan 12 × 4 untuk memeriksa kembali."
+  },
+  {
+    "type": "text",
+    "q": "Dua persegi sama ukuran disusun berdampingan. Jika satu sisi persegi 15 cm, berapa keliling gabungan?",
+    "a": [
+      "90 cm",
+      "90"
+    ],
+    "e": "Bentuk gabungan memiliki panjang 30 cm dan lebar 15 cm, sehingga kelilingnya 2 × (30 + 15) = 90 cm.",
+    "p": "Hitung jumlah semua sisi luar gabungan."
+  },
+  {
+    "type": "essay",
+    "q": "Diketahui jajargenjang memiliki alas 16 cm dan tinggi 9 cm. Hitung luasnya dan tuliskan satuan cm².",
+    "a": [
+      "144 cm²",
+      "144"
+    ],
+    "e": "Luas jajargenjang adalah alas × tinggi. 16 × 9 = 144 cm².",
+    "p": "Gambarkan kembali bentuknya dan hitung 16 × (10 - 1)."
+  },
+  {
+    "type": "essay",
+    "q": "Pada sebuah layang-layang, garis sejajar yang berlawanan tidak digunakan untuk menghitung keliling. Jelaskan dua pasang sisi yang sama panjang pada layang-layang.",
+    "a": [
+      "dua pasang sisi yang berdekatan sama panjang",
+      "pasangan sisi atas sama panjang dan pasangan sisi bawah sama panjang",
+      "dua pasang sisi berdekatan sama panjang"
+    ],
+    "e": "Layang-layang memiliki dua pasang sisi berdekatan yang sama panjang.",
+    "p": "Bandingkan panjang sisi kiri atas dengan kiri bawah, serta kanan atas dengan kanan bawah."
+  },
+  {
+    "type": "essay",
+    "q": "Belah ketupat memiliki panjang sisi 28 cm. Hitung kelilingnya.",
+    "a": [
+      "112 cm",
+      "112"
+    ],
+    "e": "Keliling belah ketupat = 4 × 28 = 112 cm.",
+    "p": "Jumlahkan 28 empat kali: 28 + 28 + 28 + 28."
+  },
+  {
+    "type": "essay",
+    "q": "Lapangan berbentuk persegi panjang berukuran panjang 100 m dan lebar 64 m. Hitung luasnya.",
+    "a": [
+      "6400 m²",
+      "6400",
+      "6.400 m²",
+      "6.400"
+    ],
+    "e": "Luas = 100 × 64 = 6.400 m².",
+    "p": "Cek dengan 64 × (10 × 10)."
+  },
+  {
+    "type": "essay",
+    "q": "Sebuah segitiga mempunyai alas 18 cm dan tinggi 10 cm. Hitung luasnya.",
+    "a": [
+      "90 cm²",
+      "90"
+    ],
+    "e": "Luas segitiga = 1/2 × 18 × 10 = 90 cm².",
+    "p": "Hitung 18 × 10 = 180, lalu bagi dua."
+  }
+];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

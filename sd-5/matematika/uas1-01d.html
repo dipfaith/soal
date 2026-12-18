@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan interaktif berisi 25 soal Matematika (Bagian D) untuk siswa kelas 5 SD.">
+  <title>Matematika UAS 1 (uas1-01d) — SD Kelas 5</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+
+    <header class="hero card">
+      <div class="hero-topline">
+        <p><strong>SD Kelas 5 • Matematika • uas1-01d (Bagian D)</strong></p>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan Matematika Kelas 5 SD — UAS 1 (Bagian D)</h1>
+      <p class="intro">Bagian D (25 dari 100 soal pilihan ganda). Kerjakan semua soal, lalu pilih <strong>Periksa Jawaban</strong>.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Keliling lingkaran</span><span class="chip">Luas bangun datar</span><span class="chip">Luas lingkaran</span>
+      </div>
+    </header>
+
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>25 soal &middot; Pilih satu jawaban tiap nomor</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+<footer>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [
+  {
+    "q": "Keliling persegi panjang 15 cm × 8 cm adalah …",
+    "o": [
+      "46 cm",
+      "23 cm",
+      "42 cm"
+    ],
+    "a": 0,
+    "e": "2 × (15 + 8) = 46 cm.",
+    "p": "Cek dengan menjumlahkan semua sisi."
+  },
+  {
+    "q": "Keliling persegi panjang adalah 60 cm dan panjangnya 20 cm. Lebarnya adalah …",
+    "o": [
+      "10 cm",
+      "15 cm",
+      "20 cm"
+    ],
+    "a": 0,
+    "e": "Setengah keliling adalah 30 cm, sehingga lebar = 30 - 20 = 10 cm.",
+    "p": "Gunakan 2 × (20 + lebar) = 60."
+  },
+  {
+    "q": "Keliling lingkaran berjari-jari 14 cm dengan π = 22/7 adalah …",
+    "o": [
+      "88 cm",
+      "44 cm",
+      "66 cm"
+    ],
+    "a": 0,
+    "e": "Keliling = 2 × 22/7 × 14 = 88 cm.",
+    "p": "14 dibagi 7 menghasilkan 2, lalu dikali 44."
+  },
+  {
+    "q": "Keliling segitiga sama sisi bersisi 11 cm adalah …",
+    "o": [
+      "33 cm",
+      "22 cm",
+      "44 cm"
+    ],
+    "a": 0,
+    "e": "3 × 11 = 33 cm.",
+    "p": "Jumlahkan 11 tiga kali."
+  },
+  {
+    "q": "Keliling lingkaran berdiameter 12 cm dengan π = 3,14 adalah …",
+    "o": [
+      "37,68 cm",
+      "36,64 cm",
+      "24 cm"
+    ],
+    "a": 0,
+    "e": "Keliling = 3,14 × 12 = 37,68 cm.",
+    "p": "Kalikan 3,14 dengan 10 dan 2, lalu jumlahkan."
+  },
+  {
+    "q": "Luas persegi dengan sisi 12 cm adalah …",
+    "o": [
+      "144 cm²",
+      "120 cm²",
+      "150 cm²"
+    ],
+    "a": 0,
+    "e": "Luas persegi = 12 × 12 = 144 cm².",
+    "p": "Susun 12 baris dengan 12 satuan pada setiap baris."
+  },
+  {
+    "q": "Luas persegi panjang 8 cm × 6 cm adalah …",
+    "o": [
+      "48 cm²",
+      "50 cm²",
+      "54 cm²"
+    ],
+    "a": 0,
+    "e": "8 × 6 = 48 cm².",
+    "p": "Cek perkalian 6 × 8."
+  },
+  {
+    "q": "Luas segitiga dengan alas 10 cm dan tinggi 6 cm adalah …",
+    "o": [
+      "30 cm²",
+      "20 cm²",
+      "60 cm²"
+    ],
+    "a": 0,
+    "e": "1/2 × 10 × 6 = 30 cm².",
+    "p": "Kalikan alas dan tinggi, lalu bagi dua."
+  },
+  {
+    "q": "Luas lingkaran berjari-jari 7 cm dengan π = 22/7 adalah …",
+    "o": [
+      "154 cm²",
+      "144 cm²",
+      "132 cm²"
+    ],
+    "a": 0,
+    "e": "22/7 × 7 × 7 = 154 cm².",
+    "p": "Gunakan jari-jari dikuadratkan menjadi 49."
+  },
+  {
+    "q": "Luas persegi dengan sisi 9 cm adalah …",
+    "o": [
+      "81 cm²",
+      "72 cm²",
+      "90 cm²"
+    ],
+    "a": 0,
+    "e": "9 × 9 = 81 cm².",
+    "p": "Susun sembilan baris dan sembilan kolom."
+  },
+  {
+    "q": "Luas segitiga dengan alas 12 cm dan tinggi 8 cm adalah …",
+    "o": [
+      "48 cm²",
+      "36 cm²",
+      "72 cm²"
+    ],
+    "a": 0,
+    "e": "1/2 × 12 × 8 = 48 cm².",
+    "p": "Kalikan 12 × 8, lalu bagi dua."
+  },
+  {
+    "q": "Luas persegi panjang 10 cm × 5 cm adalah …",
+    "o": [
+      "50 cm²",
+      "40 cm²",
+      "60 cm²"
+    ],
+    "a": 0,
+    "e": "10 × 5 = 50 cm².",
+    "p": "Periksa dengan 5 baris berisi 10 satuan."
+  },
+  {
+    "q": "Luas lingkaran berdiameter 14 cm dengan π = 22/7 adalah …",
+    "o": [
+      "154 cm²",
+      "132 cm²",
+      "88 cm²"
+    ],
+    "a": 0,
+    "e": "Jari-jari lingkaran adalah 7 cm, sehingga luas = 154 cm².",
+    "p": "Ubah diameter menjadi jari-jari, lalu kuadratkan."
+  },
+  {
+    "q": "Luas trapesium dengan sisi sejajar 10 cm dan 6 cm serta tinggi 8 cm adalah …",
+    "o": [
+      "64 cm²",
+      "48 cm²",
+      "80 cm²"
+    ],
+    "a": 0,
+    "e": "1/2 × (10 + 6) × 8 = 64 cm².",
+    "p": "Jumlahkan sisi sejajar, lalu dikali setengah tinggi."
+  },
+  {
+    "q": "Luas jajargenjang dengan alas 15 cm dan tinggi 10 cm adalah …",
+    "o": [
+      "150 cm²",
+      "100 cm²",
+      "200 cm²"
+    ],
+    "a": 0,
+    "e": "15 × 10 = 150 cm².",
+    "p": "Gunakan rumus alas dikali tinggi."
+  },
+  {
+    "q": "Luas lingkaran berjari-jari 14 cm dengan π = 22/7 adalah …",
+    "o": [
+      "616 cm²",
+      "314 cm²",
+      "532 cm²"
+    ],
+    "a": 0,
+    "e": "22/7 × 14 × 14 = 616 cm².",
+    "p": "14 dibagi 7 menghasilkan 2, lalu 22 × 28."
+  },
+  {
+    "q": "Luas segitiga dengan alas 8 cm dan tinggi 12 cm adalah …",
+    "o": [
+      "48 cm²",
+      "36 cm²",
+      "96 cm²"
+    ],
+    "a": 0,
+    "e": "1/2 × 8 × 12 = 48 cm².",
+    "p": "Kalikan alas dan tinggi, lalu bagi dua."
+  },
+  {
+    "q": "Luas belah ketupat dengan diagonal 10 cm dan 8 cm adalah …",
+    "o": [
+      "40 cm²",
+      "80 cm²",
+      "60 cm²"
+    ],
+    "a": 0,
+    "e": "1/2 × 10 × 8 = 40 cm².",
+    "p": "Kalikan kedua diagonal lalu bagi dua."
+  },
+  {
+    "q": "Luas persegi panjang 14 cm × 9 cm adalah …",
+    "o": [
+      "126 cm²",
+      "114 cm²",
+      "130 cm²"
+    ],
+    "a": 0,
+    "e": "14 × 9 = 126 cm².",
+    "p": "Cek dengan 9 × (10 + 4)."
+  },
+  {
+    "q": "Luas layang-layang dengan diagonal 12 cm dan 10 cm adalah …",
+    "o": [
+      "60 cm²",
+      "120 cm²",
+      "90 cm²"
+    ],
+    "a": 0,
+    "e": "1/2 × 12 × 10 = 60 cm².",
+    "p": "Kalikan kedua diagonal lalu bagi dua."
+  },
+  {
+    "q": "Luas jajargenjang dengan alas 18 cm dan tinggi 9 cm adalah …",
+    "o": [
+      "162 cm²",
+      "144 cm²",
+      "180 cm²"
+    ],
+    "a": 0,
+    "e": "18 × 9 = 162 cm².",
+    "p": "Gunakan rumus alas dikali tinggi."
+  },
+  {
+    "q": "Luas segitiga dengan alas 10 cm dan tinggi 7 cm adalah …",
+    "o": [
+      "35 cm²",
+      "40 cm²",
+      "45 cm²"
+    ],
+    "a": 0,
+    "e": "1/2 × 10 × 7 = 35 cm².",
+    "p": "Kalikan 10 × 7, lalu bagi dua."
+  },
+  {
+    "q": "Luas trapesium dengan sisi sejajar 12 cm dan 8 cm serta tinggi 6 cm adalah …",
+    "o": [
+      "60 cm²",
+      "48 cm²",
+      "72 cm²"
+    ],
+    "a": 0,
+    "e": "1/2 × (12 + 8) × 6 = 60 cm².",
+    "p": "Jumlahkan sisi sejajar, dikali tinggi, lalu dibagi dua."
+  },
+  {
+    "q": "Luas persegi dengan sisi 20 cm adalah …",
+    "o": [
+      "400 cm²",
+      "300 cm²",
+      "500 cm²"
+    ],
+    "a": 0,
+    "e": "20 × 20 = 400 cm².",
+    "p": "Susun 20 baris dan 20 kolom."
+  },
+  {
+    "q": "Luas persegi panjang 12 cm × 8 cm adalah …",
+    "o": [
+      "96 cm²",
+      "80 cm²",
+      "100 cm²"
+    ],
+    "a": 0,
+    "e": "12 × 8 = 96 cm².",
+    "p": "Cek perkalian dengan 8 × (10 + 2)."
+  }
+];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

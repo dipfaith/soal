@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Latihan persiapan tes masuk SMA bagian A (30 soal lintas mata pelajaran).">
+  <title>Latihan Tes Masuk SMA — latihan-01a</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body class="sma-quiz">
+  <main class="page page--sma">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-topline">
+        <div class="eyebrow">Masuk SMA • Semua Mata Pelajaran • latihan-01a (Bagian A)</div>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan Tes Masuk SMA — Paket 01 (Bagian A)</h1>
+      <p class="intro">Bagian A berisi 30 soal pilihan ganda lintas mata pelajaran untuk melatih numerasi, literasi, penalaran, sains, dan pengetahuan sosial.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Literasi</span><span class="chip">Matematika</span><span class="chip">Sains</span><span class="chip">IPS</span><span class="chip">Bahasa Inggris</span><span class="chip">Penalaran</span>
+      </div>
+      <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban untuk setiap soal, lalu tekan <strong>Periksa Jawaban</strong>. Setelah dinilai, pembahasan jawaban benar bisa dibuka; pembahasan jawaban yang salah akan langsung terlihat.</p>
+    </header>
+
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>30 soal &middot; Pilih satu jawaban tiap nomor</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+<footer>
+      <p>Kerjakan dengan teliti, lalu gunakan pembahasan untuk memeriksa cara berpikirmu.</p>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [
+  {
+    "subject": "Bahasa Indonesia · Membaca",
+    "prompt": "Atap sekolah ditanami bunga lokal. Saat berbunga, kebun itu menarik kupu-kupu dan lebah; tanaman tersebut juga memerlukan sedikit penyiraman. Kesimpulan terbaik?",
+    "options": [
+      "Semua serangga berbahaya.",
+      "Tanaman lokal dapat mendukung penyerbuk dan menghemat air.",
+      "Bunga hanya tumbuh di atap.",
+      "Tanaman berbunga tak perlu disiram."
+    ],
+    "answer": 1,
+    "explanation": "Bunga menarik penyerbuk dan tanaman lokal memerlukan sedikit air.",
+    "check": "Cocokkan dua klaim dengan bukti: kunjungan serangga dan kebutuhan air."
+  },
+  {
+    "subject": "Bahasa Indonesia · Kalimat efektif",
+    "prompt": "Kalimat paling efektif untuk menyampaikan bahwa rapat dimulai pukul 10.00 adalah ...",
+    "options": [
+      "Rapat tersebut dimulai pada pukul 10.00 pagi hari.",
+      "Rapat dimulai pukul 10.00.",
+      "Rapat itu adalah merupakan rapat yang dimulai jam 10.00.",
+      "Pada pukul 10.00 rapat mulai dimulai oleh para peserta."
+    ],
+    "answer": 1,
+    "explanation": "Kalimat ini ringkas dan tidak mengulang penanda waktu atau memakai kata berlebihan.",
+    "check": "Informasi waktu dan kegiatan dapat dipahami sekali baca tanpa pengulangan."
+  },
+  {
+    "subject": "Bahasa Indonesia · Kosakata",
+    "prompt": "Makna kata 'kendati' pada kalimat 'Kendati hujan turun, pertandingan tetap berlangsung' paling dekat dengan ...",
+    "options": [
+      "karena",
+      "meskipun",
+      "sebelum",
+      "agar"
+    ],
+    "answer": 1,
+    "explanation": "'Kendati' menyatakan konsesi, sama seperti 'meskipun'.",
+    "check": "Ganti dengan 'meskipun'; hubungan makna kalimat tetap sama."
+  },
+  {
+    "subject": "Bahasa Indonesia · Susunan gagasan",
+    "prompt": "Susun kalimat berikut: (1) Akibatnya, sampah daur ulang lebih mudah dipilah. (2) Warga memasang tiga wadah di balai. (3) Mereka memberi label kertas, plastik, dan sisa makanan.",
+    "options": [
+      "(1),(2),(3)",
+      "(2),(3),(1)",
+      "(3),(1),(2)",
+      "(2),(1),(3)"
+    ],
+    "answer": 1,
+    "explanation": "Tindakan memasang wadah diikuti penjelasan label, kemudian akibatnya.",
+    "check": "Kata 'Akibatnya' menandakan kalimat (1) mengikuti uraian tindakan."
+  },
+  {
+    "subject": "Bahasa Indonesia · Teks laporan",
+    "prompt": "Laporan pengamatan membandingkan kelembapan tanah pada tiga lokasi. Bentuk penyajian paling membantu adalah ...",
+    "options": [
+      "Cerita rekaan perjalanan.",
+      "Tabel nama lokasi dan angka pengukuran.",
+      "Slogan menyiram tanaman.",
+      "Dialog imajinatif."
+    ],
+    "answer": 1,
+    "explanation": "Tabel menata data sejenis berdampingan agar mudah dibandingkan.",
+    "check": "Kolom lokasi dan angka memudahkan pembaca mencari serta membandingkan nilai."
+  },
+  {
+    "subject": "Matematika · Skala",
+    "prompt": "Pada denah berskala 1 : 25.000, jarak dua tempat 6,4 cm. Berapa jarak sebenarnya?",
+    "options": [
+      "160 m",
+      "1,6 km",
+      "16 km",
+      "160 km"
+    ],
+    "answer": 1,
+    "explanation": "6,4 × 25.000 = 160.000 cm = 1,6 km.",
+    "check": "Setiap cm mewakili 250 m; 6,4 × 250 = 1.600 m."
+  },
+  {
+    "subject": "Matematika · Pertidaksamaan",
+    "prompt": "Penyelesaian 3(2x − 1) < 15 adalah ...",
+    "options": [
+      "x > 3",
+      "x < 3",
+      "x ≤ 3",
+      "x ≥ 3"
+    ],
+    "answer": 1,
+    "explanation": "6x − 3 < 15, sehingga 6x < 18 dan x < 3.",
+    "check": "x=2 memenuhi pertidaksamaan; x=3 menghasilkan 15, bukan kurang dari 15."
+  },
+  {
+    "subject": "Matematika · Rata-rata",
+    "prompt": "Rata-rata nilai lima siswa 76. Empat nilainya 70, 80, 74, dan 78. Nilai kelima adalah ...",
+    "options": [
+      "76",
+      "78",
+      "80",
+      "82"
+    ],
+    "answer": 1,
+    "explanation": "Total harus 5×76=380; empat nilai berjumlah 302, jadi sisanya 78.",
+    "check": "70+80+74+78+78=380; 380÷5=76."
+  },
+  {
+    "subject": "Matematika · Koordinat",
+    "prompt": "Titik P berada di (−2, 3) dan Q di (4, 3). Berapa jarak PQ?",
+    "options": [
+      "2",
+      "4",
+      "6",
+      "8"
+    ],
+    "answer": 2,
+    "explanation": "Koordinat y sama, jadi jarak mendatar 4−(−2)=6 satuan.",
+    "check": "Dari −2 ke 0 ada 2 satuan dan dari 0 ke 4 ada 4; total 6."
+  },
+  {
+    "subject": "Matematika · Statistika",
+    "prompt": "Median data terurut 4, 6, 6, 8, 11, 13, 14 adalah ...",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "11"
+    ],
+    "answer": 2,
+    "explanation": "Dengan tujuh data, nilai tengah adalah data keempat, yaitu 8.",
+    "check": "Hapus tiga nilai dari tiap ujung; nilai yang tersisa di tengah ialah 8."
+  },
+  {
+    "subject": "IPA · Rangkaian listrik",
+    "prompt": "Dua lampu berada pada cabang berbeda dalam rangkaian paralel. Jika satu lampu putus, apa yang terjadi pada lampu lain?",
+    "options": [
+      "Ikut padam karena jalurnya terputus.",
+      "Tetap menyala karena memiliki cabang sendiri.",
+      "Berubah menjadi sumber listrik.",
+      "Menyala jika baterai dilepas."
+    ],
+    "answer": 1,
+    "explanation": "Cabang lampu lain tetap membentuk lintasan listrik tertutup.",
+    "check": "Telusuri lintasan baterai melalui cabang lampu yang masih utuh."
+  },
+  {
+    "subject": "IPA · Ekosistem",
+    "prompt": "Ikan besar memangsa ikan kecil; ikan kecil memakan alga. Jika jumlah ikan besar turun dan faktor lain tetap, perubahan awal yang mungkin adalah ...",
+    "options": [
+      "Ikan kecil berkurang dan alga bertambah.",
+      "Ikan kecil bertambah dan alga berkurang.",
+      "Ikan kecil dan alga langsung hilang.",
+      "Alga berubah menjadi ikan besar."
+    ],
+    "answer": 1,
+    "explanation": "Tekanan pemangsaan berkurang sehingga ikan kecil dapat bertambah dan mengonsumsi lebih banyak alga.",
+    "check": "Telusuri rantai: predator turun, mangsa bertambah, lalu makanan mangsa lebih banyak dikonsumsi."
+  },
+  {
+    "subject": "IPA · Massa jenis",
+    "prompt": "Benda bermassa jenis 0,8 g/cm³ dimasukkan ke cairan bermassa jenis 1,0 g/cm³. Jika tidak larut, benda akan ...",
+    "options": [
+      "tenggelam seluruhnya",
+      "mengapung sebagian",
+      "melayang tepat di dasar",
+      "menguap"
+    ],
+    "answer": 1,
+    "explanation": "Benda yang kurang rapat daripada cairannya mengapung dengan sebagian volume tercelup.",
+    "check": "Untuk volume sama, benda lebih ringan daripada cairan sehingga gaya apung dapat menopangnya."
+  },
+  {
+    "subject": "IPA · Asam dan basa",
+    "prompt": "Larutan X mengubah kertas lakmus biru menjadi merah. Sifat larutan X adalah ...",
+    "options": [
+      "asam",
+      "basa",
+      "netral",
+      "selalu garam dapur"
+    ],
+    "answer": 0,
+    "explanation": "Larutan asam mengubah lakmus biru menjadi merah.",
+    "check": "Ciri basa justru mengubah lakmus merah menjadi biru."
+  },
+  {
+    "subject": "IPA · Astronomi",
+    "prompt": "Bentuk Bulan yang tampak berubah dari malam ke malam terutama karena ...",
+    "options": [
+      "Bulan menghasilkan cahaya berbeda-beda.",
+      "Bagian yang disinari Matahari terlihat dari sudut berbeda saat Bulan mengorbit Bumi.",
+      "Bayangan Bumi selalu menutupi Bulan.",
+      "Bulan berubah ukuran tiap pekan."
+    ],
+    "answer": 1,
+    "explanation": "Bagian Bulan yang disinari tetap, tetapi sudut pandang dari Bumi berubah selama orbitnya.",
+    "check": "Fase berulang mengikuti orbit Bulan; gerhana hanya terjadi sesekali."
+  },
+  {
+    "subject": "IPS · Geografi",
+    "prompt": "Pusat kota dengan banyak beton dan sedikit pepohonan cenderung lebih panas daripada sekitarnya. Fenomena ini disebut ...",
+    "options": [
+      "pulau panas perkotaan",
+      "angin muson",
+      "pasang surut",
+      "pelapukan kimia"
+    ],
+    "answer": 0,
+    "explanation": "Aspal dan beton menyimpan panas, sementara sedikit vegetasi mengurangi peneduhan dan pendinginan.",
+    "check": "Bandingkan area padat permukaan kedap dengan area berpohon pada waktu yang sama."
+  },
+  {
+    "subject": "IPS · Ekonomi",
+    "prompt": "Rani memilih belajar daripada menghadiri pertunjukan yang tiketnya sudah dimiliki. Dalam biaya peluang, yang dikorbankan adalah ...",
+    "options": [
+      "harga buku pelajaran",
+      "manfaat terbaik dari kesempatan menonton pertunjukan",
+      "seluruh waktu istirahat sepekan",
+      "nilai ujian yang belum diperoleh"
+    ],
+    "answer": 1,
+    "explanation": "Biaya peluang adalah manfaat pilihan terbaik yang dilepas saat mengambil pilihan lain.",
+    "check": "Tanyakan manfaat pilihan yang tidak diambil karena keputusan belajar."
+  },
+  {
+    "subject": "IPS · Kewarganegaraan",
+    "prompt": "Warga menyampaikan usulan perbaikan trotoar lewat musyawarah, lalu pemerintah kota mempertimbangkannya dalam rencana kerja. Ini contoh ...",
+    "options": [
+      "partisipasi dalam kebijakan publik",
+      "penghapusan aturan daerah",
+      "penggantian fungsi pengadilan",
+      "pemungutan pajak pribadi"
+    ],
+    "answer": 0,
+    "explanation": "Warga turut menyampaikan kebutuhan dalam proses kebijakan publik.",
+    "check": "Warga mengusulkan kebutuhan dan pemerintah mempertimbangkannya dalam rencana."
+  },
+  {
+    "subject": "IPS · Perdagangan",
+    "prompt": "Jika nilai ekspor suatu negara melebihi nilai impornya, keadaan perdagangan barangnya disebut ...",
+    "options": [
+      "defisit perdagangan",
+      "surplus perdagangan",
+      "inflasi domestik",
+      "barter lokal"
+    ],
+    "answer": 1,
+    "explanation": "Surplus perdagangan terjadi saat nilai ekspor melampaui impor.",
+    "check": "Ekspor dikurangi impor menghasilkan nilai positif."
+  },
+  {
+    "subject": "IPS · Kependudukan",
+    "prompt": "Keluarga meninggalkan daerah asal setelah gagal panen berulang dan pindah ke kota mencari kerja. Gagal panen merupakan faktor ...",
+    "options": [
+      "penarik dari kota",
+      "pendorong dari daerah asal",
+      "penentu garis bujur",
+      "pembatas perdagangan"
+    ],
+    "answer": 1,
+    "explanation": "Kesulitan di daerah asal mendorong warga pindah; peluang kerja kota menjadi faktor penarik.",
+    "check": "Peristiwa terjadi di tempat yang ditinggalkan, jadi termasuk faktor pendorong."
+  },
+  {
+    "subject": "Bahasa Inggris · Tenses",
+    "prompt": "Choose the correct completion: “By the time the guests arrived, we ___ dinner.”",
+    "options": [
+      "finish",
+      "have finished",
+      "had finished",
+      "will finish"
+    ],
+    "answer": 2,
+    "explanation": "Past perfect 'had finished' marks the action completed before the guests arrived.",
+    "check": "Dinner finished first; the guests' arrival is the later past event."
+  },
+  {
+    "subject": "Bahasa Inggris · Subject–verb agreement",
+    "prompt": "Choose the correct verb: “Neither of the two proposals ___ enough evidence.”",
+    "options": [
+      "have",
+      "has",
+      "are having",
+      "were"
+    ],
+    "answer": 1,
+    "explanation": "'Neither' is singular here and takes 'has'.",
+    "check": "Replace it with 'not one proposal': the singular verb remains 'has'."
+  },
+  {
+    "subject": "Bahasa Inggris · Reading",
+    "prompt": "Read: “The library placed book lockers beside several bus stops. Readers can reserve titles online, collect them on the way home, and return them at any branch.” What is one benefit of the lockers?",
+    "options": [
+      "Readers can collect reserved books near their regular route.",
+      "Readers no longer need to return books.",
+      "Every book becomes available without a reservation.",
+      "The bus stops become library buildings."
+    ],
+    "answer": 0,
+    "explanation": "The lockers are beside bus stops, so readers can pick up reserved titles while traveling home.",
+    "check": "Match the stated location and action: the lockers are by bus stops and allow collection on the way home."
+  },
+  {
+    "subject": "Bahasa Inggris · Penghubung",
+    "prompt": "Choose the best connector: “The main bridge was flooded; ___, the bus followed a different route.”",
+    "options": [
+      "however",
+      "therefore",
+      "meanwhile",
+      "unless"
+    ],
+    "answer": 1,
+    "explanation": "'Therefore' introduces the result of the flooding.",
+    "check": "The route change is a consequence, not a contrast or condition."
+  },
+  {
+    "subject": "Bahasa Inggris · Rujukan kata",
+    "prompt": "In “The museum lends visitors audio guides. They can return them at the front desk,” what does “They” refer to?",
+    "options": [
+      "the museum",
+      "the audio guides",
+      "the front desk",
+      "the visitors"
+    ],
+    "answer": 3,
+    "explanation": "Visitors are the people who return the guides.",
+    "check": "Substitute 'the visitors can return them'; the sentence keeps its intended meaning."
+  },
+  {
+    "subject": "Penalaran · Kalender",
+    "prompt": "A club meets every 9 days. A meeting is held on 3 March. The third meeting after that date is on ...",
+    "options": [
+      "21 March",
+      "24 March",
+      "30 March",
+      "2 April"
+    ],
+    "answer": 2,
+    "explanation": "Three intervals of 9 days add 27 days to 3 March, giving 30 March.",
+    "check": "List the dates: 12 March, 21 March, then 30 March."
+  },
+  {
+    "subject": "Penalaran · Urutan",
+    "prompt": "Presentations P, Q, and R use different slots. P must be before R; Q must be immediately after R. Which presentation is certainly first?",
+    "options": [
+      "P",
+      "Q",
+      "R",
+      "cannot be determined"
+    ],
+    "answer": 0,
+    "explanation": "The order must be R then Q, and P must precede R, so the order is P-R-Q.",
+    "check": "Treat R-Q as a block; P must be before that block."
+  },
+  {
+    "subject": "Penalaran · Jadwal",
+    "prompt": "Four sessions last 20 minutes each, with a 10-minute break after session two. Starting at 09:15, when does the event end?",
+    "options": [
+      "10:25",
+      "10:35",
+      "10:45",
+      "10:55"
+    ],
+    "answer": 2,
+    "explanation": "Four sessions take 80 minutes; with the break, the total is 90 minutes, ending at 10:45.",
+    "check": "Two sessions end at 09:55; after the break it is 10:05, then two sessions end at 10:45."
+  },
+  {
+    "subject": "Penalaran · Evaluasi bukti",
+    "prompt": "A voluntary survey in one class found that 18 of 24 students like gardening. Which conclusion is safest?",
+    "options": [
+      "Every student in the city likes gardening.",
+      "Most respondents in that class like gardening.",
+      "Gardening raises every student's grades.",
+      "Nonrespondents dislike gardening."
+    ],
+    "answer": 1,
+    "explanation": "The evidence describes only the 24 respondents, among whom 18 are a majority.",
+    "check": "Keep the conclusion within the sample surveyed; one class cannot establish a citywide claim."
+  },
+  {
+    "subject": "Penalaran · Klasifikasi",
+    "prompt": "Which item differs most by how it obtains energy?",
+    "options": [
+      "mushroom",
+      "rice plant",
+      "moss",
+      "grass"
+    ],
+    "answer": 0,
+    "explanation": "A mushroom obtains organic matter from other sources; the plants can make food through photosynthesis.",
+    "check": "Group the organisms able to photosynthesize: rice, moss, and grass; the mushroom is the outlier."
+  }
+];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

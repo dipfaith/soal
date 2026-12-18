@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan interaktif berisi 20 soal pilihan ganda IPA untuk siswa kelas 8 SMP semester ganjil.">
+  <title>IPA UAS Semester 1 (uas1-01) — SMP Kelas 8</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body class="sma-quiz">
+  <main class="page page--sma">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-topline">
+        <div class="eyebrow">SMP Kelas 8 • IPA • uas1-01</div>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan IPA Kelas 8 SMP — UAS Semester 1</h1>
+      <p class="intro">Paket latihan 20 soal pilihan ganda IPA SMP Kelas 8 semester ganjil (tingkat kesulitan 100%), disusun mandiri dari tujuan pembelajaran umum tentang sel dan sistem tubuh manusia. Artikel rujukan diperiksa untuk kemiripan, bukan digunakan sebagai templat soal.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Sel &amp; Organisasi Kehidupan</span><span class="chip">Sistem Gerak</span><span class="chip">Nutrisi &amp; Pencernaan</span><span class="chip">Pernapasan &amp; Peredaran Darah</span><span class="chip">Ekskresi &amp; Keseimbangan Tubuh</span>
+      </div>
+      <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban paling tepat untuk setiap nomor, lalu klik <strong>Periksa Jawaban</strong>. Pembahasan jawaban yang salah akan terbuka otomatis, sedangkan pembahasan jawaban yang benar dapat kamu buka untuk memeriksa cara berpikir alternatif.</p>
+    </header>
+
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>20 soal · Pilih satu jawaban tiap nomor</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+<footer>
+      <p>Teliti kembali satuannya pada soal hitungan fisika sebelum memeriksa jawaban.</p>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [
+      {
+        "subject": "Sel & Organisasi Kehidupan",
+        "prompt": "Pada preparat jaringan, satu sel tampak panjang dan memiliki banyak bagian yang membantu menghantarkan pesan. Sel itu paling mungkin berasal dari jaringan …",
+        "options": [
+          "Saraf",
+          "Lemak",
+          "Tulang rawan",
+          "Epitel pelapis"
+        ],
+        "answer": 0,
+        "explanation": "Sel saraf memiliki bentuk khusus dengan juluran panjang untuk menerima dan meneruskan impuls ke sel lain.",
+        "check": "Bandingkan fungsi jaringan: lemak menyimpan energi, tulang rawan menyokong bagian tubuh yang lentur, sedangkan epitel melapisi permukaan."
+      },
+      {
+        "subject": "Sistem Gerak",
+        "prompt": "Saat menekuk siku, lengan bawah bergerak mendekati lengan atas. Pasangan otot yang bekerja pada gerakan itu menunjukkan bahwa otot rangka umumnya …",
+        "options": [
+          "Bekerja berpasangan dengan tarikan yang berlawanan",
+          "Mendorong tulang ke dua arah secara bersamaan",
+          "Mengubah tulang menjadi jaringan yang lentur",
+          "Bergerak tanpa melekat pada tulang"
+        ],
+        "answer": 0,
+        "explanation": "Otot rangka menarik tulang saat berkontraksi. Gerak berlawanan, seperti menekuk dan meluruskan siku, dilakukan oleh pasangan otot yang bekerja bergantian.",
+        "check": "Coba rasakan bagian depan dan belakang lengan atas ketika siku ditekuk lalu diluruskan; satu otot menegang saat pasangannya mengendur."
+      },
+      {
+        "subject": "Sel & Organisasi Kehidupan",
+        "prompt": "Urutan tingkat organisasi yang tepat dari bagian terkecil hingga terbentuk sistem yang menjalankan fungsi tubuh adalah …",
+        "options": [
+          "Sel → jaringan → organ → sistem organ",
+          "Jaringan → sel → sistem organ → organ",
+          "Organ → sel → jaringan → sistem organ",
+          "Sel → organ → jaringan → sistem organ"
+        ],
+        "answer": 0,
+        "explanation": "Sel sejenis bekerja bersama membentuk jaringan; beberapa jaringan membentuk organ, lalu organ-organ bekerja sama dalam sistem organ.",
+        "check": "Contoh urutan pada tubuh: sel otot membentuk jaringan otot, jaringan menyusun jantung, dan jantung bekerja dalam sistem peredaran darah."
+      },
+      {
+        "subject": "Sistem Gerak",
+        "prompt": "Pada model rangka, dua tulang bertemu di bahu dan memungkinkan lengan bergerak ke banyak arah. Jenis hubungan antartulang tersebut adalah sendi …",
+        "options": [
+          "Engsel",
+          "Peluru",
+          "Putar",
+          "Geser"
+        ],
+        "answer": 1,
+        "explanation": "Sendi peluru pada bahu memungkinkan gerak dalam berbagai arah, termasuk mengayun dan memutar lengan.",
+        "check": "Bandingkan dengan lutut yang terutama menekuk dan melurus (sendi engsel) serta leher yang membantu gerak memutar (sendi putar)."
+      },
+      {
+        "subject": "Nutrisi & Pencernaan",
+        "prompt": "Seorang siswa menyusun menu makan siang dengan nasi, tempe, sayur, dan buah. Kelompok zat gizi yang terutama menjadi sumber energi cepat dari nasi adalah …",
+        "options": [
+          "Karbohidrat",
+          "Protein",
+          "Vitamin",
+          "Mineral"
+        ],
+        "answer": 0,
+        "explanation": "Nasi kaya karbohidrat yang dicerna menjadi gula sederhana untuk digunakan sel sebagai sumber energi.",
+        "check": "Dalam menu tersebut, tempe terutama menyumbang protein, sementara sayur dan buah menyediakan vitamin, mineral, serta serat."
+      },
+      {
+        "subject": "Sistem Gerak",
+        "prompt": "Seorang anak jarang mendapat paparan sinar matahari dan asupan vitamin D-nya rendah. Dalam jangka panjang, kondisi ini dapat mengganggu pembentukan tulang karena vitamin D membantu tubuh …",
+        "options": [
+          "Menyerap kalsium",
+          "Menghasilkan sel darah putih",
+          "Mengubah otot menjadi tulang",
+          "Menghentikan pertumbuhan tulang"
+        ],
+        "answer": 0,
+        "explanation": "Vitamin D membantu penyerapan kalsium, mineral penting untuk pembentukan dan pemeliharaan tulang.",
+        "check": "Kalsium merupakan bahan mineral tulang; bila penyerapannya terganggu, tulang lebih sulit memperoleh bahan yang diperlukan untuk tetap kuat."
+      },
+      {
+        "subject": "Nutrisi & Pencernaan",
+        "prompt": "Ketika makanan dikunyah, gigi memotong dan menghaluskannya sebelum ditelan. Perubahan ukuran makanan oleh gigi termasuk pencernaan …",
+        "options": [
+          "Mekanis",
+          "Kimiawi",
+          "Seluler",
+          "Ekskresi"
+        ],
+        "answer": 0,
+        "explanation": "Pencernaan mekanis mengubah makanan menjadi potongan lebih kecil secara fisik tanpa mengubah jenis zatnya.",
+        "check": "Pencernaan kimiawi melibatkan enzim yang menguraikan molekul makanan; gerakan gigi sendiri tidak melakukan penguraian oleh enzim."
+      },
+      {
+        "subject": "Sistem Pernapasan",
+        "prompt": "Ketika menarik napas, diafragma berkontraksi dan bergerak lebih mendatar. Perubahan ini membuat rongga dada …",
+        "options": [
+          "Membesar sehingga udara masuk ke paru-paru",
+          "Mengecil sehingga udara masuk ke paru-paru",
+          "Membesar sehingga udara keluar dari paru-paru",
+          "Tetap sama sehingga udara bergerak sendiri"
+        ],
+        "answer": 0,
+        "explanation": "Kontraksi diafragma memperbesar volume rongga dada dan menurunkan tekanan di dalamnya, sehingga udara mengalir masuk ke paru-paru.",
+        "check": "Pada embusan napas biasa, diafragma mengendur, volume rongga dada mengecil, dan udara terdorong keluar."
+      },
+      {
+        "subject": "Sistem Pencernaan",
+        "prompt": "Dinding usus halus memiliki banyak jonjot kecil. Bentuk ini membantu penyerapan sari makanan terutama karena …",
+        "options": [
+          "Memperluas permukaan yang bersentuhan dengan makanan",
+          "Menghentikan gerakan makanan di seluruh saluran",
+          "Mengubah sari makanan menjadi udara",
+          "Mencegah semua zat masuk ke pembuluh darah"
+        ],
+        "answer": 0,
+        "explanation": "Jonjot memperbesar luas permukaan usus halus, sehingga lebih banyak zat hasil pencernaan dapat diserap ke pembuluh darah atau limfa.",
+        "check": "Permukaan yang lebih luas menyediakan lebih banyak tempat penyerapan, seperti kain berlipat yang menyentuh area lebih besar daripada kain rata dengan ukuran sama."
+      },
+      {
+        "subject": "Sistem Peredaran Darah",
+        "prompt": "Setelah berlari beberapa putaran, denyut nadi seorang siswa meningkat. Perubahan ini membantu tubuh karena jantung …",
+        "options": [
+          "Mengalirkan lebih banyak darah untuk memenuhi kebutuhan jaringan yang meningkat",
+          "Mengurangi aliran darah ke seluruh otot yang bekerja",
+          "Menghentikan pertukaran oksigen di paru-paru",
+          "Mengubah sel darah merah menjadi sel otot"
+        ],
+        "answer": 0,
+        "explanation": "Otot yang aktif memerlukan lebih banyak oksigen dan zat makanan. Peningkatan denyut jantung membantu mengirim darah lebih cepat ke jaringan.",
+        "check": "Setelah beristirahat, kebutuhan energi otot menurun dan denyut nadi biasanya berangsur kembali mendekati nilai sebelum berlari."
+      },
+      {
+        "subject": "Sistem Peredaran Darah",
+        "prompt": "Saat kulit terluka kecil, darah yang keluar lama-kelamaan membentuk bekuan. Komponen darah yang berperan penting dalam proses awal pembekuan adalah …",
+        "options": [
+          "Trombosit",
+          "Sel darah merah",
+          "Plasma saja",
+          "Sel saraf"
+        ],
+        "answer": 0,
+        "explanation": "Trombosit berkumpul di daerah luka dan membantu memulai proses pembekuan untuk mengurangi kehilangan darah.",
+        "check": "Sel darah merah terutama mengangkut oksigen; trombosit berbeda karena tugas utamanya berkaitan dengan penutupan luka."
+      },
+      {
+        "subject": "Sistem Pernapasan",
+        "prompt": "Dinding kantung udara di paru-paru sangat tipis dan dikelilingi banyak pembuluh kapiler. Ciri tersebut mendukung fungsi kantung udara untuk …",
+        "options": [
+          "Memudahkan pertukaran oksigen dan karbon dioksida",
+          "Menghasilkan suara ketika seseorang berbicara",
+          "Mendorong makanan menuju lambung",
+          "Menyaring zat sisa dari darah menjadi urine"
+        ],
+        "answer": 0,
+        "explanation": "Dinding tipis dan jaringan kapiler membuat oksigen dapat berdifusi ke darah, sementara karbon dioksida berdifusi dari darah ke udara paru-paru.",
+        "check": "Pertukaran terjadi antara udara di kantung paru-paru dan darah kapiler; suara dihasilkan di laring, sedangkan pembentukan urine berlangsung di ginjal."
+      },
+      {
+        "subject": "Sistem Ekskresi",
+        "prompt": "Ginjal menyaring darah dan menghasilkan urine. Zat yang seharusnya masih diserap kembali ke darah dalam jumlah besar pada orang sehat adalah …",
+        "options": [
+          "Glukosa",
+          "Urea",
+          "Sisa obat tertentu",
+          "Kelebihan garam"
+        ],
+        "answer": 0,
+        "explanation": "Glukosa yang tersaring normalnya diserap kembali ke darah dan digunakan sebagai sumber energi, sehingga tidak ditemukan dalam urine sehat.",
+        "check": "Urea merupakan zat sisa metabolisme yang dikeluarkan melalui urine; temuan glukosa dalam urine dapat menandakan tubuh tidak mengaturnya dengan baik."
+      },
+      {
+        "subject": "Sistem Peredaran Darah",
+        "prompt": "Pembuluh kapiler memiliki dinding sangat tipis. Sifat ini penting agar …",
+        "options": [
+          "Zat seperti oksigen dan nutrisi dapat berpindah antara darah dan jaringan",
+          "Darah mengalir keluar dari jantung dengan tekanan paling tinggi",
+          "Darah dapat disimpan sebagai cadangan di tulang",
+          "Pembuluh tidak terhubung dengan pembuluh lain"
+        ],
+        "answer": 0,
+        "explanation": "Dinding kapiler yang tipis memperpendek jarak perpindahan zat antara darah dan sel-sel tubuh.",
+        "check": "Arteri berdinding lebih tebal untuk menahan tekanan dari jantung, sedangkan kapiler beradaptasi untuk pertukaran zat."
+      },
+      {
+        "subject": "Sistem Ekskresi",
+        "prompt": "Pada hari yang panas, seseorang berkeringat lebih banyak daripada saat beristirahat di ruangan sejuk. Penguapan keringat membantu tubuh …",
+        "options": [
+          "Melepaskan panas dan menjaga suhu tubuh",
+          "Meningkatkan suhu kulit dengan cepat",
+          "Menyimpan seluruh air di permukaan kulit",
+          "Menghentikan kerja kelenjar keringat"
+        ],
+        "answer": 0,
+        "explanation": "Penguapan keringat mengambil panas dari permukaan kulit sehingga membantu mendinginkan tubuh.",
+        "check": "Ketika lingkungan lebih sejuk dan tubuh tidak banyak menghasilkan panas, produksi keringat biasanya berkurang."
+      },
+      {
+        "subject": "Sistem Pencernaan",
+        "prompt": "Gerakan berombak pada dinding kerongkongan mendorong makanan menuju lambung, bahkan ketika seseorang tidak sedang berdiri tegak. Gerakan itu disebut …",
+        "options": [
+          "Peristaltik",
+          "Filtrasi",
+          "Difusi",
+          "Kontraksi jantung"
+        ],
+        "answer": 0,
+        "explanation": "Peristaltik adalah rangkaian kontraksi otot saluran pencernaan yang mendorong makanan ke arah berikutnya.",
+        "check": "Gerakan peristaltik juga terjadi pada bagian lain saluran pencernaan; filtrasi adalah penyaringan, bukan gerakan mendorong makanan."
+      },
+      {
+        "subject": "Sistem Pernapasan",
+        "prompt": "Dalam kegiatan pengamatan, siswa menghitung frekuensi napas teman yang sama sebelum dan sesudah berjalan cepat. Agar perbandingan cukup adil, hal yang perlu dibuat tetap adalah …",
+        "options": [
+          "Lama waktu menghitung napas pada kedua pengukuran",
+          "Jumlah siswa yang menghitung pada pengukuran kedua saja",
+          "Warna pakaian teman yang diamati",
+          "Jenis alat tulis yang digunakan"
+        ],
+        "answer": 0,
+        "explanation": "Frekuensi napas perlu dihitung dalam durasi yang sama pada kedua kondisi agar hasil dapat dibandingkan dengan benar.",
+        "check": "Jika satu pengukuran berlangsung lebih lama, jumlah napasnya tidak bisa dibandingkan langsung; gunakan satuan seperti napas per menit."
+      },
+      {
+        "subject": "Sistem Peredaran Darah",
+        "prompt": "Katup di antara ruang-ruang jantung membuka dan menutup mengikuti perubahan tekanan. Peran utamanya adalah …",
+        "options": [
+          "Menjaga aliran darah bergerak ke arah yang benar",
+          "Mengubah darah menjadi udara",
+          "Menghasilkan sel darah merah",
+          "Menyerap sari makanan dari usus"
+        ],
+        "answer": 0,
+        "explanation": "Katup jantung membantu mencegah darah mengalir kembali ke ruang sebelumnya sehingga aliran tetap satu arah.",
+        "check": "Jika katup tidak menutup dengan baik, sebagian darah dapat mengalir balik; hal itu menunjukkan pentingnya katup sebagai pengatur arah."
+      },
+      {
+        "subject": "Sistem Gerak",
+        "prompt": "Saat duduk lama dengan punggung membungkuk, beban pada beberapa bagian rangka dapat meningkat. Kebiasaan yang paling membantu menjaga kesehatan sistem gerak adalah …",
+        "options": [
+          "Menjaga posisi duduk dan berdiri tetap baik serta bergerak secara teratur",
+          "Menghindari semua aktivitas fisik",
+          "Membawa beban berat pada satu sisi tubuh setiap hari",
+          "Mengunci sendi agar tidak bergerak"
+        ],
+        "answer": 0,
+        "explanation": "Postur yang baik dan aktivitas teratur membantu mengurangi beban yang tidak merata serta menjaga kekuatan otot dan tulang.",
+        "check": "Perhatikan apakah beban tas terasa berat sebelah; membaginya secara seimbang lebih baik daripada terus membebani satu sisi."
+      },
+      {
+        "subject": "Sistem Ekskresi",
+        "prompt": "Ketika tubuh kekurangan air, urine biasanya menjadi lebih sedikit dan lebih pekat. Perubahan ini membantu tubuh …",
+        "options": [
+          "Menghemat air dengan mengurangi kehilangan cairan",
+          "Membuang lebih banyak air daripada biasanya",
+          "Menghentikan penyaringan darah oleh ginjal",
+          "Mengubah urine menjadi darah"
+        ],
+        "answer": 0,
+        "explanation": "Ginjal menyesuaikan banyaknya air yang dikeluarkan; saat tubuh kekurangan air, lebih banyak air dipertahankan sehingga volume urine menurun.",
+        "check": "Setelah cukup minum, urine umumnya menjadi lebih encer karena tubuh tidak perlu menghemat air sebanyak sebelumnya."
+      }
+    ];
+
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

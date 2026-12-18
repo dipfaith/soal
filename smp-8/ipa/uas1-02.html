@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan berisi 20 soal pilihan ganda IPA SMP kelas 8 tentang gaya, gerak, Hukum Newton, dan ciri makhluk hidup.">
+  <title>IPA UAS Semester 1 (uas1-02) — SMP Kelas 8</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-topline">
+        <p><strong>SMP KELAS 8 • IPA • UAS1-02</strong></p>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan IPA Kelas 8 SMP — UAS Semester 1</h1>
+      <p class="intro">Paket 20 soal pilihan ganda dengan tingkat kesulitan 100%. Latihan ini membahas gaya dan pengaruhnya, massa, resultan gaya, Hukum Newton, serta ciri-ciri makhluk hidup.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Gaya dan Gerak</span><span class="chip">Massa dan Resultan Gaya</span><span class="chip">Hukum Newton</span><span class="chip">Ciri Makhluk Hidup</span>
+      </div>
+      <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban paling tepat untuk setiap nomor, lalu klik <strong>Periksa Jawaban</strong>. Ulasan jawaban yang salah terbuka otomatis setelah penilaian.</p>
+    </header>
+
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>20 soal · Pilih satu jawaban tiap nomor</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+<footer>
+      <p>Periksa arah gaya dan satuan sebelum menentukan jawaban.</p>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [
+      {
+        "subject": "Gaya dan Gerak",
+        "prompt": "Sebuah spons berubah bentuk ketika ditekan dengan telapak tangan. Contoh ini menunjukkan bahwa gaya dapat …",
+        "options": [
+          "mengubah bentuk benda",
+          "mengubah massa benda",
+          "menghilangkan gaya gravitasi",
+          "mengubah zat menjadi makhluk hidup"
+        ],
+        "answer": 0,
+        "explanation": "Tekanan tangan memberikan gaya pada spons sehingga bentuknya berubah. Gaya dapat mengubah bentuk, arah gerak, atau kecepatan benda.",
+        "check": "Bandingkan dengan bola yang ditendang: tendangan mengubah gerak bola, sedangkan tekanan pada spons yang lentur mengubah bentuknya."
+      },
+      {
+        "subject": "Gaya dan Gerak",
+        "prompt": "Manakah kegiatan yang memerlukan sentuhan langsung antara pemberi gaya dan benda?",
+        "options": [
+          "Bumi menarik batu yang jatuh",
+          "Magnet menarik klip kertas",
+          "Seseorang mendorong kotak di lantai",
+          "Benda bermuatan menarik serpihan kertas"
+        ],
+        "answer": 2,
+        "explanation": "Saat kotak didorong, tangan bersentuhan langsung dengan kotak. Gravitasi, magnet, dan gaya listrik dapat bekerja tanpa sentuhan langsung.",
+        "check": "Bayangkan ada celah udara antara benda dan sumber gaya: magnet masih dapat menarik klip, tetapi kotak tidak dapat didorong tangan dari jarak jauh."
+      },
+      {
+        "subject": "Massa dan Gaya",
+        "prompt": "Sebuah alat ukur menunjukkan massa batu 4 kg. Batu itu dibawa dari halaman rumah ke puncak bukit. Berapa massanya setelah dipindahkan?",
+        "options": [
+          "Kurang dari 4 kg karena tempatnya lebih tinggi",
+          "Tetap 4 kg",
+          "Lebih dari 4 kg karena gravitasinya berubah",
+          "Tidak dapat memiliki massa di atas bukit"
+        ],
+        "answer": 1,
+        "explanation": "Massa menyatakan banyaknya materi pada benda. Memindahkan benda ke lokasi lain tidak mengubah jumlah materinya.",
+        "check": "Timbang batu yang sama sebelum dan sesudah dipindahkan dengan alat ukur massa; hasilnya tetap sama selama tidak ada bagian batu yang hilang."
+      },
+      {
+        "subject": "Resultan Gaya",
+        "prompt": "Dua anak menarik sebuah kereta kecil ke arah berlawanan. Anak pertama menarik ke barat dengan gaya 280 N, sedangkan anak kedua menarik ke timur dengan gaya 190 N. Resultan gayanya adalah …",
+        "options": [
+          "90 N ke barat",
+          "90 N ke timur",
+          "470 N ke barat",
+          "470 N ke timur"
+        ],
+        "answer": 0,
+        "explanation": "Gaya yang berlawanan arah dikurangkan: 280 N − 190 N = 90 N. Arahnya mengikuti gaya yang lebih besar, yaitu ke barat.",
+        "check": "Jika kedua gaya dibuat sama besar, kereta tidak memiliki resultan ke barat atau timur; karena gaya barat lebih besar, sisanya 90 N ke barat."
+      },
+      {
+        "subject": "Resultan Gaya",
+        "prompt": "Sebuah peti ditarik ke arah yang sama oleh dua tali. Tali pertama memberi gaya 42 N dan tali kedua 68 N. Berapa resultan gaya pada peti?",
+        "options": [
+          "26 N",
+          "68 N",
+          "110 N",
+          "2.856 N"
+        ],
+        "answer": 2,
+        "explanation": "Untuk gaya-gaya yang searah, besar resultan diperoleh dengan menjumlahkannya: 42 N + 68 N = 110 N.",
+        "check": "Gambarkan dua panah dengan arah sama; panjang gabungan kedua panah mewakili jumlah, bukan selisih, gaya."
+      },
+      {
+        "subject": "Hukum Newton",
+        "prompt": "Sebuah bola yang menggelinding di lantai akhirnya melambat dan berhenti. Jika hambatan lantai dan udara dapat dihilangkan, bola akan terus bergerak lurus dengan kecepatan tetap. Pernyataan ini sesuai dengan …",
+        "options": [
+          "Hukum I Newton",
+          "Hukum II Newton",
+          "Hukum III Newton",
+          "Hukum pemantulan"
+        ],
+        "answer": 0,
+        "explanation": "Hukum I Newton menyatakan bahwa benda mempertahankan keadaan diam atau gerak lurus beraturan jika resultan gaya yang bekerja padanya nol.",
+        "check": "Cari penyebab perubahan gerak bola di lantai nyata: gesekan memberi gaya resultan yang membuat bola melambat."
+      },
+      {
+        "subject": "Hukum Newton",
+        "prompt": "Sebuah kereta bermassa 5 kg mendapat resultan gaya 20 N. Berapakah percepatan kereta?",
+        "options": [
+          "0,25 m/s²",
+          "4 m/s²",
+          "15 m/s²",
+          "100 m/s²"
+        ],
+        "answer": 1,
+        "explanation": "Menurut Hukum II Newton, F = m × a, sehingga a = F ÷ m = 20 N ÷ 5 kg = 4 m/s².",
+        "check": "Masukkan kembali hasilnya ke persamaan: 5 kg × 4 m/s² menghasilkan gaya 20 N."
+      },
+      {
+        "subject": "Hukum Newton",
+        "prompt": "Saat berenang, seorang perenang mendorong air ke belakang dengan tangannya. Mengapa tubuhnya bergerak maju?",
+        "options": [
+          "Air tidak memberikan gaya pada perenang",
+          "Air memberikan gaya berlawanan arah pada perenang",
+          "Massa perenang berubah menjadi lebih kecil",
+          "Gaya gravitasi berubah arah"
+        ],
+        "answer": 1,
+        "explanation": "Menurut Hukum III Newton, ketika tangan mendorong air ke belakang, air memberikan gaya reaksi pada tangan dan tubuh ke arah depan.",
+        "check": "Amati pasangan interaksinya: gaya tangan pada air dan gaya air pada tangan bekerja pada dua benda berbeda serta berlawanan arah."
+      },
+      {
+        "subject": "Resultan Gaya",
+        "prompt": "Sebuah buku terletak diam di atas meja. Gaya berat buku ke bawah seimbang dengan gaya dari meja ke atas. Berapakah resultan gaya pada buku?",
+        "options": [
+          "Nol",
+          "Sama dengan gaya berat ke bawah",
+          "Sama dengan gaya meja ke atas",
+          "Selalu mengarah ke samping"
+        ],
+        "answer": 0,
+        "explanation": "Dua gaya yang sama besar dan berlawanan arah saling meniadakan, sehingga resultan gaya pada buku nol.",
+        "check": "Buku tetap diam tanpa percepatan; keadaan itu konsisten dengan resultan gaya nol."
+      },
+      {
+        "subject": "Gaya dan Gerak",
+        "prompt": "Gaya manakah yang merupakan gaya sentuh?",
+        "options": [
+          "Gaya gravitasi bumi pada satelit",
+          "Gaya magnet pada jarum kompas",
+          "Gaya gesek antara ban dan jalan",
+          "Gaya listrik antara dua muatan"
+        ],
+        "answer": 2,
+        "explanation": "Gaya gesek terjadi pada permukaan yang saling bersentuhan, seperti ban yang bergulir di jalan.",
+        "check": "Jika kedua permukaan dipisahkan, gaya gesek antara ban dan jalan tidak bekerja; gaya gravitasi dan magnet tetap dapat bekerja tanpa kontak langsung."
+      },
+      {
+        "subject": "Ciri Makhluk Hidup",
+        "prompt": "Tanaman dalam pot bertambah tinggi dan menghasilkan daun baru selama beberapa minggu. Ciri makhluk hidup yang paling jelas ditunjukkan adalah …",
+        "options": [
+          "tumbuh",
+          "berkarat",
+          "mencair",
+          "memantulkan cahaya"
+        ],
+        "answer": 0,
+        "explanation": "Pertambahan ukuran dan terbentuknya bagian baru merupakan tanda pertumbuhan pada makhluk hidup.",
+        "check": "Bandingkan tinggi tanaman pada waktu berbeda; pertambahan ukuran yang menetap berbeda dari perubahan sesaat seperti benda yang mengembang karena panas."
+      },
+      {
+        "subject": "Ciri Makhluk Hidup",
+        "prompt": "Daun putri malu mengatup setelah disentuh. Peristiwa tersebut menunjukkan bahwa tumbuhan mampu …",
+        "options": [
+          "menanggapi rangsangan",
+          "berpindah tempat seperti hewan",
+          "mengubah daun menjadi akar",
+          "menghasilkan bunyi"
+        ],
+        "answer": 0,
+        "explanation": "Sentuhan adalah rangsangan, dan gerak mengatup merupakan tanggapan tumbuhan terhadap rangsangan tersebut.",
+        "check": "Ulangi pengamatan dengan membandingkan daun yang disentuh dan daun yang tidak disentuh; perbedaan reaksinya menunjukkan hubungan dengan rangsangan."
+      },
+      {
+        "subject": "Ciri Makhluk Hidup",
+        "prompt": "Di dalam sel tubuh kucing, proses untuk melepaskan energi dari zat makanan disebut …",
+        "options": [
+          "pernapasan",
+          "penguapan",
+          "pembekuan",
+          "pelapukan"
+        ],
+        "answer": 0,
+        "explanation": "Makhluk hidup melakukan respirasi untuk melepaskan energi dari zat makanan. Terengah-engah adalah peningkatan gerakan bernapas, bukan proses penguapan atau perubahan wujud.",
+        "check": "Bedakan bernapas dari sekadar bergerak: sel tetap memerlukan proses respirasi untuk memperoleh energi bahkan saat tubuh sedang beristirahat."
+      },
+      {
+        "subject": "Ciri Makhluk Hidup",
+        "prompt": "Sisa metabolisme dikeluarkan dari tubuh manusia melalui urine dan keringat. Pengeluaran zat sisa ini disebut …",
+        "options": [
+          "ekskresi",
+          "reproduksi",
+          "pertumbuhan",
+          "adaptasi"
+        ],
+        "answer": 0,
+        "explanation": "Ekskresi adalah proses mengeluarkan zat sisa metabolisme dari tubuh, misalnya melalui ginjal dan kulit.",
+        "check": "Perhatikan asal zatnya: urine dan keringat membawa zat sisa dari proses tubuh, bukan menghasilkan individu baru seperti reproduksi."
+      },
+      {
+        "subject": "Ciri Makhluk Hidup",
+        "prompt": "Sepasang burung merawat telur hingga menetas menjadi anak burung. Peristiwa ini berkaitan dengan kemampuan makhluk hidup untuk …",
+        "options": [
+          "berkembang biak",
+          "mengubah massa",
+          "menghilangkan gaya",
+          "mengalami pemantulan"
+        ],
+        "answer": 0,
+        "explanation": "Berkembang biak adalah kemampuan menghasilkan keturunan. Telur yang menetas menjadi anak burung merupakan bagian dari proses reproduksi.",
+        "check": "Bedakan reproduksi dari pertumbuhan: reproduksi menghasilkan individu baru, sedangkan pertumbuhan menambah ukuran individu yang sudah ada."
+      },
+      {
+        "subject": "Ciri Makhluk Hidup",
+        "prompt": "Tanaman hijau membuat zat makanan dengan bantuan cahaya, air, dan karbon dioksida. Kegiatan ini menunjukkan bahwa makhluk hidup …",
+        "options": [
+          "memerlukan dan mengolah nutrisi",
+          "tidak memerlukan energi",
+          "selalu berpindah tempat",
+          "tidak mengalami perubahan"
+        ],
+        "answer": 0,
+        "explanation": "Tumbuhan menyusun makanan melalui fotosintesis untuk memenuhi kebutuhan energi dan bahan bagi pertumbuhannya.",
+        "check": "Tanaman yang kekurangan cahaya dapat tumbuh kurang baik; hal ini menunjukkan bahwa sumber energi dan bahan baku penting bagi kehidupannya."
+      },
+      {
+        "subject": "Gaya dan Gerak",
+        "prompt": "Sebuah bola diam lalu ditendang hingga bergerak. Perubahan keadaan bola itu terjadi karena tendangan memberikan …",
+        "options": [
+          "gaya yang mengubah gerak bola",
+          "massa tambahan tanpa gaya",
+          "warna baru pada bola",
+          "gaya yang menghapus gravitasi"
+        ],
+        "answer": 0,
+        "explanation": "Tendangan adalah gaya yang menyebabkan bola berubah dari diam menjadi bergerak.",
+        "check": "Bandingkan sebelum dan sesudah tendangan: bola tidak berpindah sebelum diberi gaya dan mulai bergerak setelahnya."
+      },
+      {
+        "subject": "Resultan Gaya",
+        "prompt": "Dua gaya bekerja pada sebuah benda: 35 N ke utara dan 35 N ke selatan. Apa yang dapat disimpulkan?",
+        "options": [
+          "Resultannya 70 N ke utara",
+          "Resultannya 35 N ke selatan",
+          "Resultannya nol karena kedua gaya seimbang",
+          "Benda pasti bergerak ke timur"
+        ],
+        "answer": 2,
+        "explanation": "Kedua gaya sama besar dan berlawanan arah, sehingga resultannya nol.",
+        "check": "Kurangkan besar gaya berlawanan arah: 35 N − 35 N = 0 N."
+      },
+      {
+        "subject": "Hukum Newton",
+        "prompt": "Sebuah troli bermassa 8 kg bergerak dengan percepatan 2 m/s². Berapakah resultan gaya yang bekerja padanya?",
+        "options": [
+          "4 N",
+          "10 N",
+          "16 N",
+          "64 N"
+        ],
+        "answer": 2,
+        "explanation": "Hukum II Newton menyatakan F = m × a. Jadi resultan gaya = 8 kg × 2 m/s² = 16 N.",
+        "check": "Periksa satuannya: kg × m/s² setara dengan newton, sehingga 16 N adalah satuan gaya yang tepat."
+      },
+      {
+        "subject": "Ciri Makhluk Hidup",
+        "prompt": "Manakah pengamatan yang paling kuat menunjukkan bahwa seekor hewan merupakan makhluk hidup?",
+        "options": [
+          "Tubuhnya dapat memantulkan cahaya",
+          "Ia tumbuh, membutuhkan makanan, dan menghasilkan keturunan",
+          "Bayangannya berubah saat lampu dipindahkan",
+          "Permukaannya terasa hangat setelah terkena matahari"
+        ],
+        "answer": 1,
+        "explanation": "Pertumbuhan, kebutuhan nutrisi, dan reproduksi merupakan beberapa ciri kehidupan yang muncul bersama pada hewan.",
+        "check": "Satu ciri benda tak hidup seperti memantulkan cahaya atau menjadi hangat tidak cukup untuk menyatakan benda itu hidup; amati proses kehidupannya."
+      }
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

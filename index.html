@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Kumpulan latihan soal interaktif untuk anak sekolah SD dan SMP: Matematika, Bahasa Indonesia, IPA, IPS, dan Bahasa Inggris.">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Soal SD–SMP | Kumpulan Latihan Soal Interaktif</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">📚</div>
+          <div>
+            <h1 class="brand-title">Latihan Soal SD–SMP</h1>
+            <p class="brand-subtitle">Kumpulan latihan soal buat anak sekolah SD-SMP</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="btn btn-ghost btn-icon"
+          aria-label="Ubah tema tampilan"
+          title="Ubah tema terang/gelap"
+        >
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-label" id="theme-label">Gelap</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- TAMPILAN BERANDA -->
+      <section id="home-view" class="view" aria-labelledby="home-heading">
+        <div class="hero-card card">
+          <div class="hero-text">
+            <span class="pill pill-primary">Belajar Mandiri • Gratis • Offline-Ready</span>
+            <h2 id="home-heading">Siap berlatih hari ini?</h2>
+            <p>Pilih jenjang sekolah, mata pelajaran, lalu buka nama soal yang ingin dikerjakan. Setiap paket dapat dikerjakan langsung di browser, lengkap dengan pembahasan.</p>
+          </div>
+
+          <div class="level-filter" role="group" aria-label="Pilih jenjang sekolah">
+            <button type="button" class="filter-btn is-active" data-level="sd-2" aria-pressed="true">SD Kelas 2</button>
+            <button type="button" class="filter-btn" data-level="sd-5" aria-pressed="false">SD Kelas 5</button>
+            <button type="button" class="filter-btn" data-level="smp-7" aria-pressed="false">SMP Kelas 7</button>
+            <button type="button" class="filter-btn" data-level="smp-8" aria-pressed="false">SMP Kelas 8</button>
+            <button type="button" class="filter-btn" data-level="masuk-sma" aria-pressed="false">Masuk SMA</button>
+          </div>
+        </div>
+
+        <section id="subject-section" class="section-block" aria-labelledby="subject-heading">
+          <div class="section-header">
+            <h3 id="subject-heading">Pilih Mata Pelajaran</h3>
+            <span id="total-available-badge" class="muted-text">0 soal tersedia</span>
+          </div>
+
+          <div id="subject-grid" class="subject-grid" role="group" aria-label="Daftar mata pelajaran">
+            <!-- Diisi secara dinamis oleh app.js -->
+          </div>
+          <p id="empty-subjects-msg" class="empty-state-msg" hidden>Belum ada mata pelajaran dengan paket latihan untuk jenjang ini.</p>
+        </section>
+
+        <section id="quiz-section" class="section-block" aria-labelledby="quiz-list-heading">
+          <div class="section-header">
+            <h3 id="quiz-list-heading">Daftar Nama Soal</h3>
+            <span id="quiz-count-badge" class="muted-text">Pilih mata pelajaran</span>
+          </div>
+
+          <div id="quiz-grid" class="subject-grid quiz-grid" role="list" aria-label="Daftar nama soal">
+            <!-- Diisi secara dinamis oleh app.js -->
+          </div>
+          <p id="empty-quizzes-msg" class="empty-state-msg" hidden>Belum ada nama soal untuk mata pelajaran ini.</p>
+        </section>
+
+        <section class="card history-card" aria-labelledby="history-heading">
+          <div class="section-header">
+            <h3 id="history-heading">Catatan Belajar</h3>
+            <div class="history-actions">
+              <a class="btn btn-ghost btn-sm" href="history.html">Riwayat Kunjungan</a>
+              <button type="button" id="clear-history-btn" class="btn btn-ghost btn-sm" hidden>
+                Hapus Riwayat
+              </button>
+            </div>
+          </div>
+          <p class="muted-text">Ringkasan dihitung dari latihan yang sudah diperiksa dan tersimpan selama 1 bulan.</p>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <span class="stat-value" id="stat-attempts">0</span>
+              <span class="stat-label">Latihan Selesai</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value" id="stat-avg">0%</span>
+              <span class="stat-label">Rata-rata Nilai</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value" id="stat-best">0%</span>
+              <span class="stat-label">Nilai Terbaik</span>
+            </div>
+          </div>
+
+          <ul id="history-list" class="history-list">
+            <li class="empty-history">Belum ada riwayat latihan. Yuk mulai latihan pertamamu!</li>
+          </ul>
+        </section>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Latihan Soal SD–SMP • Dapat diakses di Laptop, iPad/Tablet, dan Browser HP</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="questions.js?v=2612181323"></script>
+  <script src="app.js?v=2612181323"></script>
+</body>
+</html>

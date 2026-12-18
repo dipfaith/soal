@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Latihan orisinal numerasi, matematika, dan logika persiapan masuk SMA bagian B (22 soal).">
+  <title>Latihan Tes Masuk SMA — latihan-02b</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body class="sma-quiz">
+  <main class="page page--sma">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-topline">
+        <div class="eyebrow">Masuk SMA • Penalaran • latihan-02b (Bagian B)</div>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan Tes Masuk SMA — Paket 02 (Bagian B)</h1>
+      <p class="intro">Bagian B berisi 22 soal pilihan ganda orisinal untuk melatih numerasi, aljabar, logika, geometri, dan pemecahan masalah. Setiap soal disusun mandiri dari tujuan belajar tingkat SMA.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Numerasi</span><span class="chip">Aljabar</span><span class="chip">Logika</span><span class="chip">Geometri</span><span class="chip">Peluang</span>
+      </div>
+      <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban untuk setiap soal, lalu tekan <strong>Periksa Jawaban</strong>. Setelah dinilai, pembahasan jawaban benar bisa dibuka; pembahasan jawaban yang salah akan langsung terlihat.</p>
+    </header>
+
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>22 soal &middot; Pilih satu jawaban tiap nomor</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+<footer>
+      <p>Kerjakan dengan teliti, lalu gunakan pembahasan untuk memeriksa cara berpikirmu.</p>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [{"q":"Urutan 5, 11, 19, 29, 41, ... memiliki selisih 6, 8, 10, 12. Nilai berikutnya adalah ...","o":["51","53","55","57"],"a":2,"e":"Selisih berikutnya adalah 14, jadi 41 + 14 = 55.","p":"Selisih membentuk bilangan genap 6, 8, 10, 12, 14."},{"q":"Anton mengumpulkan 48 keping, 12 keping diberikan kepada adiknya. Pecahan keping yang tersisa adalah ...","o":["1/4","1/2","2/3","3/4"],"a":3,"e":"Sisa 48 - 12 = 36. Pecahan 36/48 disederhanakan menjadi 3/4.","p":"3/4 dari 48 adalah 36, maka sisa 12 keping sama dengan 1/4 yang diberikan."},{"q":"Tentukan x pada 5x - 8 = 27.","o":["5","6","7","8"],"a":2,"e":"5x = 35, sehingga x = 7.","p":"5 x 7 - 8 = 27."},{"q":"Semua kartu anggota Klub Sains berwarna biru. Semua kartu biru disimpan di lemari arsip. Kartu Raka adalah kartu anggota Klub Sains. Kesimpulannya ...","o":["Kartu Raka disimpan di lemari arsip","Semua kartu arsip milik Raka","Kartu Raka bukan kartu biru","Hanya kartu Klub Sains yang disimpan"],"a":0,"e":"Kartu Raka biru karena milik Klub Sains, sehingga disimpan di lemari arsip.","p":"Ikuti rantai: anggota sains -\u003e biru -\u003e lemari arsip."},{"q":"Enam botol berharga Rp54.000. Sembilan botol dengan harga satuan sama berharga ...","o":["Rp72.000","Rp78.000","Rp81.000","Rp84.000"],"a":2,"e":"Harga satu botol Rp9.000. Sembilan botol berharga Rp81.000.","p":"9 adalah 1,5 kali 6; 1,5 x Rp54.000 = Rp81.000."},{"q":"Hari ini Jumat. Tanggal 45 hari kemudian jatuh pada hari ...","o":["Minggu","Senin","Selasa","Rabu"],"a":1,"e":"45 hari = 6 minggu + 3 hari. Tiga hari setelah Jumat adalah Senin.","p":"Setelah 42 hari kembali Jumat, lalu Sabtu, Minggu, Senin."},{"q":"Tiga perempat dari suatu bilangan adalah 42. Bilangan itu adalah ...","o":["54","56","60","64"],"a":1,"e":"42 / 3 x 4 = 56.","p":"1/4 dari 56 adalah 14, dan 3 x 14 = 42."},{"q":"Bus menempuh 210 km dalam 3,5 jam. Kecepatan rata-ratanya adalah ...","o":["50 km/jam","55 km/jam","60 km/jam","65 km/jam"],"a":2,"e":"210 / 3,5 = 60 km/jam.","p":"60 x 3,5 = 210 km."},{"q":"Jika 5x + 2y = 22 dan x = 2, nilai y adalah ...","o":["3","5","6","7"],"a":2,"e":"10 + 2y = 22, jadi y = 6.","p":"5 x 2 + 2 x 6 = 22."},{"q":"Hitung 18 - 2 x 5.","o":["8","10","16","80"],"a":0,"e":"Perkalian dikerjakan dahulu: 18 - 10 = 8.","p":"Tulis sebagai 18 - (2 x 5) = 8."},{"q":"Lingkaran berjari-jari 14 cm dengan pi = 22/7 memiliki keliling ...","o":["84 cm","86 cm","88 cm","92 cm"],"a":2,"e":"Keliling = 2 x 22/7 x 14 = 88 cm.","p":"Diameter 28 cm dan 22/7 x 28 = 88 cm."},{"q":"Hasil 9 x 6 adalah ...","o":["45","54","56","63"],"a":1,"e":"Sembilan kelompok berisi enam menghasilkan 54.","p":"6 dijumlahkan sembilan kali menghasilkan 54."},{"q":"Jika 6x = 42, nilai x adalah ...","o":["5","6","7","8"],"a":2,"e":"42 dibagi 6 = 7.","p":"6 x 7 = 42."},{"q":"Hasil 125 - 68 adalah ...","o":["47","57","67","77"],"a":1,"e":"125 - 60 = 65, lalu 65 - 8 = 57.","p":"57 + 68 = 125."},{"q":"Nilai 2/5 dari 85 adalah ...","o":["30","32","34","36"],"a":2,"e":"85 / 5 = 17, lalu 17 x 2 = 34.","p":"34 / 2 = 17, dan 17 x 5 = 85."},{"q":"Pola 5, 10, 15, 20, ... nilai berikutnya adalah ...","o":["22","24","25","30"],"a":2,"e":"Setiap suku bertambah 5; setelah 20 adalah 25.","p":"Selisih setiap pasangan berurutan adalah 5."},{"q":"Segitiga sama sisi memiliki sisi 8 cm. Kelilingnya adalah ...","o":["16 cm","20 cm","24 cm","32 cm"],"a":2,"e":"Tiga sisi sama panjang, jadi 3 x 8 = 24 cm.","p":"8 + 8 + 8 = 24 cm."},{"q":"Jika 4x + 9 = 33, nilai x adalah ...","o":["4","5","6","7"],"a":2,"e":"4x = 24, sehingga x = 6.","p":"4 x 6 + 9 = 33."},{"q":"Peserta lokakarya mendapat lencana biru. Beberapa pemegang lencana biru adalah tamu undangan. Hubungan peserta dan tamu ...","o":["Semua peserta pasti tamu","Tidak ada peserta yang tamu","Semua tamu pasti peserta","Tidak dapat dipastikan keduanya beririsan"],"a":3,"e":"Informasi beberapa pemegang lencana biru adalah tamu tidak memastikan bahwa pemegang itu peserta.","p":"Buat dua diagram: tamu bisa seluruhnya berada di luar peserta atau sebagian peserta juga tamu."},{"q":"Kantong berisi 6 kelereng hijau dan 9 kuning. Peluang mengambil hijau adalah ...","o":["1/3","2/5","3/5","2/3"],"a":1,"e":"Ada 15 kelereng dan 6 hijau, jadi peluang 6/15 = 2/5.","p":"Sederhanakan 6/15 dengan membagi pembilang dan penyebut oleh 3."},{"q":"Luas persegi bertambah 44 persen. Panjang sisi berubah menjadi berapa kali panjang awal?","o":["1,2 kali","1,21 kali","1,44 kali","sqrt 2 kali"],"a":0,"e":"Luas baru adalah 1,44 kali. Faktor sisi adalah akar 1,44 = 1,2.","p":"Kuadratkan 1,2: 1,2 pangkat dua = 1,44, sesuai kenaikan 44 persen."},{"q":"Dari 40 siswa, 25 menyukai sains dan 18 menyukai seni. Jika 10 menyukai keduanya, banyak siswa yang tidak menyukai keduanya adalah ...","o":["7","8","9","10"],"a":0,"e":"Paling sedikit satu = 25 + 18 - 10 = 33. Tidak menyukai keduanya = 40 - 33 = 7.","p":"Diagram gabungan: 15 + 10 + 8 = 33, sisanya 7 dari 40."}];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

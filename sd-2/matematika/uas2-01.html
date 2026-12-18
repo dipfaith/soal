@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan interaktif berisi 25 soal Matematika semester 2 untuk siswa kelas 2 SD.">
+  <title>Matematika UAS 2 (uas2-01) — SD Kelas 2</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+
+    <header class="hero card">
+      <div class="hero-topline">
+        <p><strong>SD Kelas 2 • Matematika • uas2-01</strong></p>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan Matematika Kelas 2 SD — UAS 2</h1>
+      <p class="intro">Paket 25 soal pilihan ganda. Kerjakan semua soal, lalu pilih <strong>Periksa Jawaban</strong>.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Perkalian dan pembagian</span><span class="chip">Jam dan kalender</span><span class="chip">Pecahan sederhana</span><span class="chip">Bangun datar</span><span class="chip">Panjang dan kapasitas</span>
+      </div>
+    </header>
+
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>25 soal &middot; Pilih satu jawaban tiap nomor</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+<footer>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [
+  {
+    "q": "Enam meja masing-masing memiliki 4 kaki. Berapa kaki meja semuanya?",
+    "o": ["24", "20", "28"],
+    "a": 0,
+    "e": "Ada 6 kelompok berisi 4, jadi 6 × 4 = 24 kaki.",
+    "p": "Bagi 24 kaki menjadi 6 kelompok: tiap meja mendapat 4 kaki."
+  },
+  {
+    "q": "Tiga puluh lima keping mozaik dibagi rata ke dalam 5 baris. Banyak keping di setiap baris adalah …",
+    "o": ["7", "6", "8"],
+    "a": 0,
+    "e": "35 dibagi rata ke 5 baris berarti 35 : 5 = 7.",
+    "p": "5 baris dengan 7 keping per baris menghasilkan 35 keping."
+  },
+  {
+    "q": "Ada 4 keranjang dengan 9 buah pir di setiap keranjang. Jumlah pir adalah …",
+    "o": ["36", "32", "45"],
+    "a": 0,
+    "e": "Empat kelompok berisi 9 dihitung dengan 4 × 9 = 36.",
+    "p": "9 + 9 + 9 + 9 = 36."
+  },
+  {
+    "q": "8 × … = 56. Angka yang tepat untuk mengisi kotak adalah …",
+    "o": ["7", "6", "8"],
+    "a": 0,
+    "e": "56 dibagi 8 sama dengan 7.",
+    "p": "Periksa dengan 7 × 8 = 56."
+  },
+  {
+    "q": "Susunan ubin memiliki 3 baris dengan 7 ubin di setiap baris. Banyak ubin seluruhnya …",
+    "o": ["21", "10", "24"],
+    "a": 0,
+    "e": "Tiga baris berisi 7 ubin berarti 3 × 7 = 21.",
+    "p": "Hitung per baris: 7 + 7 + 7 = 21."
+  },
+  {
+    "q": "Hasil 48 : 6 adalah …",
+    "o": ["8", "7", "9"],
+    "a": 0,
+    "e": "Enam kelompok berisi 8 membentuk 48, jadi 48 : 6 = 8.",
+    "p": "8 × 6 = 48."
+  },
+  {
+    "q": "Dua puluh empat kue dibagikan sama banyak kepada 3 anak. Setiap anak mendapat …",
+    "o": ["8 kue", "7 kue", "9 kue"],
+    "a": 0,
+    "e": "24 : 3 = 8 kue untuk setiap anak.",
+    "p": "Jika setiap anak mendapat 8, maka 3 × 8 = 24 kue."
+  },
+  {
+    "q": "Film mulai pukul 14.35 dan berlangsung selama 25 menit. Film selesai pukul …",
+    "o": ["15.00", "14.50", "15.10"],
+    "a": 0,
+    "e": "Dari 14.35 ke 14.60 adalah 25 menit; 14.60 sama dengan 15.00.",
+    "p": "Selisih antara 14.35 dan 15.00 adalah 25 menit."
+  },
+  {
+    "q": "Latihan dimulai pukul 10.10 dan berakhir pukul 10.50. Lama latihan adalah …",
+    "o": ["40 menit", "30 menit", "50 menit"],
+    "a": 0,
+    "e": "Dari menit ke-10 ke menit ke-50 ada selisih 40 menit.",
+    "p": "10.10 + 40 menit = 10.50."
+  },
+  {
+    "q": "Satu jam dua puluh menit sama dengan … menit.",
+    "o": ["80", "120", "60"],
+    "a": 0,
+    "e": "Satu jam adalah 60 menit; 60 + 20 = 80 menit.",
+    "p": "80 menit dapat dipecah menjadi 60 menit dan 20 menit."
+  },
+  {
+    "q": "Sebuah acara berlangsung dari pukul 14.15 sampai 15.00. Berapa lama acara itu?",
+    "o": ["45 menit", "35 menit", "55 menit"],
+    "a": 0,
+    "e": "Dari 14.15 ke 15.00 ada 45 menit.",
+    "p": "15 menit menuju 14.30, lalu 30 menit menuju 15.00; total 45 menit."
+  },
+  {
+    "q": "Mana yang lebih lama: 1 jam atau 55 menit?",
+    "o": ["1 jam", "55 menit", "Keduanya sama lama"],
+    "a": 0,
+    "e": "Satu jam sama dengan 60 menit, lebih lama daripada 55 menit.",
+    "p": "60 - 55 = 5, jadi satu jam lebih lama 5 menit."
+  },
+  {
+    "q": "Jika hari ini Rabu, sepuluh hari lagi adalah hari …",
+    "o": ["Sabtu", "Jumat", "Minggu"],
+    "a": 0,
+    "e": "Tujuh hari setelah Rabu adalah Rabu lagi; tiga hari berikutnya adalah Sabtu.",
+    "p": "Maju tiga hari dari Rabu: Kamis, Jumat, Sabtu."
+  },
+  {
+    "q": "Bangun datar yang mempunyai lima sisi disebut …",
+    "o": ["Segi lima", "Segi empat", "Segitiga"],
+    "a": 0,
+    "e": "Awalan 'segi lima' menunjukkan bangun dengan lima sisi.",
+    "p": "Hitung sisi bangun itu: jumlahnya lima."
+  },
+  {
+    "q": "Pada persegi panjang, sisi yang saling berhadapan …",
+    "o": ["Sama panjang", "Selalu berbeda panjang", "Tidak memiliki panjang"],
+    "a": 0,
+    "e": "Persegi panjang memiliki dua pasang sisi berhadapan yang sama panjang.",
+    "p": "Jika satu sisi panjangnya 8 cm dan sisi di depannya 8 cm, pasangan sisi lainnya juga sama."
+  },
+  {
+    "q": "Bangun datar dengan empat sisi sama panjang dan empat sudut siku-siku adalah …",
+    "o": ["Persegi", "Segitiga", "Lingkaran"],
+    "a": 0,
+    "e": "Persegi mempunyai empat sisi sama panjang serta empat sudut siku-siku.",
+    "p": "Periksa sifatnya: ada empat sisi dan tiap sisinya sama panjang."
+  },
+  {
+    "q": "Segitiga mempunyai … titik sudut.",
+    "o": ["3", "4", "2"],
+    "a": 0,
+    "e": "Tiga sisi segitiga bertemu pada tiga titik sudut.",
+    "p": "Tandai setiap pojok segitiga; jumlahnya tiga."
+  },
+  {
+    "q": "Empat belas kancing dibagi menjadi dua kelompok sama banyak. Setiap kelompok berisi … kancing.",
+    "o": ["7", "6", "8"],
+    "a": 0,
+    "e": "Setengah dari 14 adalah 14 : 2 = 7.",
+    "p": "Dua kelompok berisi 7 kancing menghasilkan 14 kancing."
+  },
+  {
+    "q": "Seperempat dari 12 balok adalah … balok.",
+    "o": ["3", "4", "6"],
+    "a": 0,
+    "e": "Seperempat berarti membagi menjadi 4 kelompok sama banyak; 12 : 4 = 3.",
+    "p": "Empat kelompok yang masing-masing berisi 3 berjumlah 12."
+  },
+  {
+    "q": "Persegi panjang yang bukan persegi memiliki berapa garis simetri?",
+    "o": ["2", "1", "4"],
+    "a": 0,
+    "e": "Persegi panjang dapat dilipat tepat sama pada garis tengah mendatar dan tegak.",
+    "p": "Lipatan diagonal tidak membuat kedua bagian berimpit jika bangunnya bukan persegi."
+  },
+  {
+    "q": "Lantai berbentuk susunan 4 baris dan 3 kolom ubin. Banyak ubinnya …",
+    "o": ["12", "7", "14"],
+    "a": 0,
+    "e": "Empat baris dengan 3 ubin per baris berarti 4 × 3 = 12.",
+    "p": "Hitung 3 + 3 + 3 + 3 = 12 ubin."
+  },
+  {
+    "q": "Empat gelas masing-masing berisi 500 mL air. Jumlah air seluruhnya sama dengan …",
+    "o": ["2 liter", "1 liter", "4 liter"],
+    "a": 0,
+    "e": "4 × 500 mL = 2.000 mL, dan 1.000 mL = 1 liter, jadi 2.000 mL = 2 liter.",
+    "p": "Dua gelas berisi 1 liter; empat gelas berarti 2 liter."
+  },
+  {
+    "q": "Mana yang lebih berat: 1 kg atau 900 gram?",
+    "o": ["1 kg", "900 gram", "Keduanya sama berat"],
+    "a": 0,
+    "e": "1 kg sama dengan 1.000 gram, lebih berat daripada 900 gram.",
+    "p": "1.000 - 900 = 100 gram, jadi 1 kg lebih berat."
+  },
+  {
+    "q": "Panjang pensil 18 cm. Panjang meja 1 meter. Pernyataan yang benar adalah …",
+    "o": ["Pensil lebih pendek daripada meja", "Pensil lebih panjang daripada meja", "Keduanya sama panjang"],
+    "a": 0,
+    "e": "1 meter adalah 100 cm, dan 18 cm lebih pendek daripada 100 cm.",
+    "p": "Selisih panjangnya 100 - 18 = 82 cm."
+  },
+  {
+    "q": "Satu bentuk dibagi menjadi 8 bagian sama besar. Jika 3 bagian diwarnai, bagian yang diwarnai ditulis …",
+    "o": ["3/8", "8/3", "3/5"],
+    "a": 0,
+    "e": "Angka 3 menunjukkan bagian yang diwarnai dan 8 menunjukkan seluruh bagian yang sama besar.",
+    "p": "Ada 5 bagian yang tidak diwarnai; 3 + 5 = 8 bagian seluruhnya."
+  }
+];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

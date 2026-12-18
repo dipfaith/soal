@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan interaktif berisi 25 soal Matematika (Bagian A) untuk siswa kelas 5 SD.">
+  <title>Matematika UAS 1 (uas1-01a) — SD Kelas 5</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+
+    <header class="hero card">
+      <div class="hero-topline">
+        <p><strong>SD Kelas 5 • Matematika • uas1-01a (Bagian A)</strong></p>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan Matematika Kelas 5 SD — UAS 1 (Bagian A)</h1>
+      <p class="intro">Bagian A (25 dari 100 soal pilihan ganda). Kerjakan semua soal, lalu pilih <strong>Periksa Jawaban</strong>.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Nilai tempat</span><span class="chip">Penjumlahan</span><span class="chip">Pengurangan</span><span class="chip">KPK dan FPB</span>
+      </div>
+    </header>
+
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>25 soal &middot; Pilih satu jawaban tiap nomor</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+<footer>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [
+  {
+    "q": "Nilai dari 68.425 + 21.375 adalah …",
+    "o": [
+      "89.800",
+      "89.900",
+      "90.800"
+    ],
+    "a": 0,
+    "e": "68.425 + 21.375 = 89.800.",
+    "p": "Jumlahkan puluhan ribu, ribuan, ratusan, puluhan, dan satuan secara terpisah."
+  },
+  {
+    "q": "Hasil 92.600 - 47.250 adalah …",
+    "o": [
+      "45.350",
+      "45.450",
+      "46.350"
+    ],
+    "a": 0,
+    "e": "92.600 - 47.250 = 45.350.",
+    "p": "Periksa dengan 45.350 + 47.250 = 92.600."
+  },
+  {
+    "q": "Jumlah 53.280 dan 46.720 adalah …",
+    "o": [
+      "99.000",
+      "100.000",
+      "101.000"
+    ],
+    "a": 1,
+    "e": "53.280 + 46.720 = 100.000.",
+    "p": "Gunakan bentuk panjang untuk menjumlahkan kedua bilangan."
+  },
+  {
+    "q": "Cara membaca bilangan 76.438 adalah …",
+    "o": [
+      "Tujuh puluh enam ribu empat ratus tiga puluh delapan",
+      "Tujuh enam ribu empat ratus tiga puluh delapan",
+      "Tujuh puluh ribu empat ratus tiga puluh delapan"
+    ],
+    "a": 0,
+    "e": "Bilangan 76.438 dibaca tujuh puluh enam ribu empat ratus tiga puluh delapan.",
+    "p": "Pisahkan 76.000 dan 438."
+  },
+  {
+    "q": "Urutan bilangan 81.204, 48.709, 67.320, 54.900 dari terbesar adalah …",
+    "o": [
+      "81.204, 67.320, 54.900, 48.709",
+      "48.709, 54.900, 67.320, 81.204",
+      "81.204, 54.900, 67.320, 48.709"
+    ],
+    "a": 0,
+    "e": "Bandingkan puluh ribuannya: 81, 67, 54, lalu 48.",
+    "p": "Letakkan bilangan pada tabel nilai tempat dan bandingkan dari kiri."
+  },
+  {
+    "q": "Hasil 84.506 - 29.180 adalah …",
+    "o": [
+      "55.326",
+      "55.426",
+      "55.526"
+    ],
+    "a": 0,
+    "e": "84.506 - 29.180 = 55.326.",
+    "p": "Periksa penjumlahan 55.326 + 29.180."
+  },
+  {
+    "q": "Angka 6 pada bilangan 62.945 menempati nilai …",
+    "o": [
+      "Puluhan ribu",
+      "Ribuan",
+      "Ratusan"
+    ],
+    "a": 0,
+    "e": "Angka 6 adalah angka kedua dari kanan pada kelompok puluh ribuan.",
+    "p": "Uraikan bilangan menjadi 60.000 + 2.945."
+  },
+  {
+    "q": "Cara membaca 93.072 adalah …",
+    "o": [
+      "Sembilan puluh tiga ribu tujuh puluh dua",
+      "Sembilan puluh tiga ribu tujuh ratus dua",
+      "Sembilan tiga ribu tujuh puluh dua"
+    ],
+    "a": 0,
+    "e": "93.072 dibaca sembilan puluh tiga ribu tujuh puluh dua.",
+    "p": "Pisahkan menjadi 93.000 dan 72."
+  },
+  {
+    "q": "Hasil 36.725 + 41.275 adalah …",
+    "o": [
+      "77.000",
+      "78.000",
+      "78.100"
+    ],
+    "a": 1,
+    "e": "36.725 + 41.275 = 78.000.",
+    "p": "Cek hasil dengan mengurangkan salah satu suku dari jumlah."
+  },
+  {
+    "q": "Urutan 72.410, 27.410, 62.410, 52.410 dari terkecil adalah …",
+    "o": [
+      "27.410, 52.410, 62.410, 72.410",
+      "72.410, 62.410, 52.410, 27.410",
+      "52.410, 27.410, 72.410, 62.410"
+    ],
+    "a": 0,
+    "e": "Angka puluh ribuan menentukan urutan: 27, 52, 62, 72.",
+    "p": "Bandingkan angka pada puluhan ribu."
+  },
+  {
+    "q": "Bilangan 58.903 jika dibaca adalah …",
+    "o": [
+      "Lima puluh delapan ribu sembilan ratus tiga",
+      "Lima ratus delapan ribu sembilan ratus tiga",
+      "Lima puluh delapan ribu sembilan ratus"
+    ],
+    "a": 0,
+    "e": "58.903 dibaca lima puluh delapan ribu sembilan ratus tiga.",
+    "p": "Pisahkan nilai ribuan dan sisanya."
+  },
+  {
+    "q": "Nilai tempat angka 4 pada 74.281 adalah …",
+    "o": [
+      "Puluhan ribu",
+      "Ribuan",
+      "Ratusan"
+    ],
+    "a": 1,
+    "e": "Angka 4 berada pada posisi keempat dari kanan, yaitu ribuan.",
+    "p": "Uraikan 74.281 menjadi 70.000 + 4.000 + 281."
+  },
+  {
+    "q": "Hasil 70.000 - 38.625 adalah …",
+    "o": [
+      "31.375",
+      "32.375",
+      "31.625"
+    ],
+    "a": 0,
+    "e": "70.000 - 38.625 = 31.375.",
+    "p": "Periksa dengan menjumlahkan 31.375 dan 38.625."
+  },
+  {
+    "q": "Hasil 48.320 + 36.680 adalah …",
+    "o": [
+      "84.000",
+      "85.000",
+      "85.100"
+    ],
+    "a": 1,
+    "e": "48.320 + 36.680 = 85.000.",
+    "p": "Jumlahkan puluhan ribu dulu, lalu ratusan dan sisanya."
+  },
+  {
+    "q": "Bilangan 64.215 dibaca …",
+    "o": [
+      "Enam puluh empat ribu dua ratus lima belas",
+      "Enam ratus empat ribu dua ratus lima belas",
+      "Enam puluh empat ribu dua ratus lima puluh"
+    ],
+    "a": 0,
+    "e": "64.215 dibaca enam puluh empat ribu dua ratus lima belas.",
+    "p": "Pisahkan 64.000 dan 215."
+  },
+  {
+    "q": "Urutan dari terkecil: 91.200, 29.100, 72.300, 45.600 adalah …",
+    "o": [
+      "29.100, 45.600, 72.300, 91.200",
+      "91.200, 72.300, 45.600, 29.100",
+      "45.600, 29.100, 91.200, 72.300"
+    ],
+    "a": 0,
+    "e": "Urutkan puluh ribuannya dari 29, 45, 72, lalu 91.",
+    "p": "Bandingkan digit puluh ribuan terlebih dahulu."
+  },
+  {
+    "q": "Nilai dari 56.748 - 20.348 adalah …",
+    "o": [
+      "36.400",
+      "36.500",
+      "37.400"
+    ],
+    "a": 0,
+    "e": "56.748 - 20.348 = 36.400.",
+    "p": "Tambahkan kembali 20.348 pada 36.400."
+  },
+  {
+    "q": "Hasil 39.450 + 42.550 adalah …",
+    "o": [
+      "82.000",
+      "81.000",
+      "83.000"
+    ],
+    "a": 0,
+    "e": "39.450 + 42.550 = 82.000.",
+    "p": "Jumlahkan 39.000 + 42.000 dan 450 + 550."
+  },
+  {
+    "q": "Bilangan 85.604 dibaca …",
+    "o": [
+      "Delapan puluh lima ribu enam ratus empat",
+      "Delapan puluh lima ribu enam puluh empat",
+      "Delapan lima ribu enam ratus empat"
+    ],
+    "a": 0,
+    "e": "85.604 dibaca delapan puluh lima ribu enam ratus empat.",
+    "p": "Angka 0 menunjukkan tidak ada puluhan."
+  },
+  {
+    "q": "Nilai tempat angka 9 pada 95.321 adalah …",
+    "o": [
+      "Puluhan ribu",
+      "Ribuan",
+      "Ratusan"
+    ],
+    "a": 0,
+    "e": "Angka 9 berada pada tempat puluhan ribu.",
+    "p": "Uraikan menjadi 90.000 + 5.321."
+  },
+  {
+    "q": "KPK dari 12 dan 18 adalah …",
+    "o": [
+      "36",
+      "54",
+      "72"
+    ],
+    "a": 0,
+    "e": "Kelipatan bersama terkecil dari 12 dan 18 adalah 36.",
+    "p": "Kelipatan 12: 12,24,36; kelipatan 18: 18,36."
+  },
+  {
+    "q": "FPB dari 24 dan 36 adalah …",
+    "o": [
+      "6",
+      "12",
+      "18"
+    ],
+    "a": 1,
+    "e": "Faktor bersama terbesar dari 24 dan 36 adalah 12.",
+    "p": "Keduanya habis dibagi 12 dan tidak ada faktor bersama yang lebih besar."
+  },
+  {
+    "q": "KPK dari 15 dan 20 adalah …",
+    "o": [
+      "30",
+      "60",
+      "75"
+    ],
+    "a": 1,
+    "e": "Kelipatan bersama terkecil dari 15 dan 20 adalah 60.",
+    "p": "60 habis dibagi 15 dan 20."
+  },
+  {
+    "q": "FPB dari 40 dan 50 adalah …",
+    "o": [
+      "5",
+      "10",
+      "20"
+    ],
+    "a": 1,
+    "e": "Faktor bersama terbesar dari 40 dan 50 adalah 10.",
+    "p": "Cek pembagian 40 dan 50 oleh 10."
+  },
+  {
+    "q": "KPK dan FPB dari 30 dan 45 berturut-turut adalah …",
+    "o": [
+      "90 dan 15",
+      "45 dan 15",
+      "90 dan 30"
+    ],
+    "a": 0,
+    "e": "KPK 30 dan 45 adalah 90, sedangkan FPB-nya 15.",
+    "p": "Uji 90 sebagai kelipatan dan 15 sebagai faktor bersama."
+  }
+];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

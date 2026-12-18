@@ -1,0 +1,69 @@
+<!-- Copy this scaffold into <Level>/<Mata pelajaran>/<nama soal>.html and replace every bracketed placeholder. -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="[DESKRIPSI SINGKAT PAKET]">
+  <title>[JUDUL PAKET]</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body class="[KELAS BODY OPSIONAL, misalnya sma-quiz]">
+  <main class="page [KELAS MAIN OPSIONAL, misalnya page--sma]">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+
+    <header class="hero [KELAS HERO OPSIONAL, misalnya card]">
+      <div class="hero-topline">
+        <p><strong>[JENJANG • MATA PELAJARAN / KETERANGAN PAKET]</strong></p>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>[JUDUL YANG DITAMPILKAN]</h1>
+      <p class="intro">[PETUNJUK SINGKAT DAN DESKRIPSI PAKET]</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        [GANTI DENGAN DAFTAR CHIP TOPIK]
+      </div>
+      <p class="instructions">[PETUNJUK PENGERJAAN]</p>
+    </header>
+
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>[JUMLAH SOAL] soal · [PETUNJUK SINGKAT BENTUK SOAL]</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+
+    <footer>
+      <p>[PESAN PENUTUP OPSIONAL]</p>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    const questions = [
+      /* GANTI DENGAN ARRAY SOAL YANG DITULIS MANDIRI, BUKAN SALINAN/PARAFRASA SUMBER */
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

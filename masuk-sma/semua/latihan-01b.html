@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Latihan persiapan tes masuk SMA bagian B (30 soal lintas mata pelajaran).">
+  <title>Latihan Tes Masuk SMA — latihan-01b</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body class="sma-quiz">
+  <main class="page page--sma">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-topline">
+        <div class="eyebrow">Masuk SMA • Semua Mata Pelajaran • latihan-01b (Bagian B)</div>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan Tes Masuk SMA — Paket 01 (Bagian B)</h1>
+      <p class="intro">Bagian B berisi 30 soal pilihan ganda lintas mata pelajaran untuk melatih numerasi, literasi, penalaran, sains, dan pengetahuan sosial.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Literasi</span><span class="chip">Matematika</span><span class="chip">Sains</span><span class="chip">IPS</span><span class="chip">Bahasa Inggris</span><span class="chip">Penalaran</span>
+      </div>
+      <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban untuk setiap soal, lalu tekan <strong>Periksa Jawaban</strong>. Setelah dinilai, pembahasan jawaban benar bisa dibuka; pembahasan jawaban yang salah akan langsung terlihat.</p>
+    </header>
+
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>30 soal &middot; Pilih satu jawaban tiap nomor</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+<footer>
+      <p>Kerjakan dengan teliti, lalu gunakan pembahasan untuk memeriksa cara berpikirmu.</p>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [
+  {
+    "subject": "Bahasa Indonesia · Gagasan utama",
+    "prompt": "Perpustakaan sekolah mengubah satu sudut ruang menjadi tempat membaca santai. Buku populer ditempatkan di rak rendah, sedangkan kursi dipindah agar kelompok kecil dapat berdiskusi. Gagasan utama paragraf adalah ...",
+    "options": [
+      "Perpustakaan menata ruang agar membaca dan diskusi lebih nyaman.",
+      "Semua buku dipindahkan ke luar gedung.",
+      "Jalur masuk sengaja dibuat sempit.",
+      "Kursi hanya digunakan menyimpan buku."
+    ],
+    "answer": 0,
+    "explanation": "Rincian paragraf menjelaskan penataan ruang untuk mendukung membaca dan diskusi.",
+    "check": "Rak dan kursi adalah rincian pendukung dari perubahan ruang perpustakaan."
+  },
+  {
+    "subject": "Bahasa Indonesia · Tanda baca",
+    "prompt": "Penulisan kalimat langsung yang tepat adalah ...",
+    "options": [
+      "Ibu berkata, “Besok kita berangkat lebih pagi.”",
+      "Ibu berkata “Besok kita berangkat lebih pagi”.",
+      "Ibu berkata: besok kita berangkat lebih pagi.",
+      "Ibu berkata, Besok kita berangkat lebih pagi.”"
+    ],
+    "answer": 0,
+    "explanation": "Petikan langsung diapit tanda petik, diawali huruf kapital, dan tanda titik berada di dalam petikan.",
+    "check": "Periksa tanda petik pembuka dan penutup serta posisi titik di akhir kutipan."
+  },
+  {
+    "subject": "Bahasa Indonesia · Fakta dan opini",
+    "prompt": "Pernyataan manakah yang berupa opini?",
+    "options": [
+      "Perpustakaan membuka layanan pada hari Senin.",
+      "Suhu ruang penyimpanan tercatat 24 °C.",
+      "Menurut saya, taman sekolah adalah tempat paling nyaman untuk membaca.",
+      "Gedung itu memiliki tiga lantai."
+    ],
+    "answer": 2,
+    "explanation": "Penilaian 'paling nyaman' bergantung pada pendapat seseorang.",
+    "check": "Data suhu, hari buka, dan jumlah lantai dapat diverifikasi; kenyamanan bersifat subjektif."
+  },
+  {
+    "subject": "Bahasa Indonesia · Ejaan",
+    "prompt": "Kata baku yang tepat untuk melengkapi 'Panitia menyusun ... kegiatan agar semua tahapan teratur' adalah ...",
+    "options": [
+      "jadual",
+      "jadwal",
+      "jadualisasi",
+      "jadualnya"
+    ],
+    "answer": 1,
+    "explanation": "Bentuk baku yang digunakan adalah 'jadwal'.",
+    "check": "Periksa bentuk lema dalam kamus bahasa Indonesia: penulisannya 'jadwal'."
+  },
+  {
+    "subject": "Bahasa Indonesia · Hubungan antarkalimat",
+    "prompt": "'Persediaan air waduk menurun, ... warga diminta menghemat pemakaian air.' Kata penghubung yang tepat adalah ...",
+    "options": [
+      "sehingga",
+      "meskipun",
+      "sedangkan",
+      "sebelum"
+    ],
+    "answer": 0,
+    "explanation": "Klausa kedua menyatakan akibat dari persediaan air yang menurun.",
+    "check": "Tanyakan akibat dari persediaan menurun; imbauan menghemat air adalah tindak lanjutnya."
+  },
+  {
+    "subject": "Matematika · Sistem persamaan",
+    "prompt": "Tiket dewasa Rp18.000 dan tiket pelajar Rp12.000. Terjual 5 tiket dengan total Rp78.000. Berapa tiket dewasa terjual?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "Tiga tiket dewasa dan dua pelajar berjumlah Rp54.000 + Rp24.000 = Rp78.000.",
+    "check": "Substitusi jumlah dewasa 3: tersisa 2 tiket pelajar dan total tepat Rp78.000."
+  },
+  {
+    "subject": "Matematika · Perbandingan",
+    "prompt": "Resep memakai 240 gram tepung untuk 6 porsi. Berapa gram untuk 9 porsi dengan takaran sebanding?",
+    "options": [
+      "300",
+      "320",
+      "360",
+      "420"
+    ],
+    "answer": 2,
+    "explanation": "Satu porsi memerlukan 240÷6=40 gram; sembilan porsi memerlukan 360 gram.",
+    "check": "Faktor pengali porsi ialah 9/6=1,5; 240×1,5=360."
+  },
+  {
+    "subject": "Matematika · Volume tabung",
+    "prompt": "Tabung berjari-jari 3 cm dan tinggi 10 cm. Berapa volumenya? Gunakan π=3,14.",
+    "options": [
+      "94,2 cm³",
+      "188,4 cm³",
+      "282,6 cm³",
+      "314 cm³"
+    ],
+    "answer": 2,
+    "explanation": "V=πr²t=3,14×9×10=282,6 cm³.",
+    "check": "Luas alas 3,14×9=28,26 cm²; dikali tinggi 10 cm menjadi 282,6 cm³."
+  },
+  {
+    "subject": "Matematika · Bunga sederhana",
+    "prompt": "Tabungan Rp1.500.000 mendapat bunga sederhana 4% per tahun. Berapa bunga selama 9 bulan?",
+    "options": [
+      "Rp36.000",
+      "Rp45.000",
+      "Rp54.000",
+      "Rp60.000"
+    ],
+    "answer": 1,
+    "explanation": "Bunga setahun Rp60.000; untuk 9/12 tahun jumlahnya Rp45.000.",
+    "check": "Hitung P×r×t: 1.500.000×0,04×0,75=45.000."
+  },
+  {
+    "subject": "Matematika · Peluang",
+    "prompt": "Kantong berisi 4 kelereng merah dan 3 biru. Dua diambil tanpa pengembalian. Peluang keduanya merah adalah ...",
+    "options": [
+      "1/7",
+      "2/7",
+      "3/7",
+      "4/7"
+    ],
+    "answer": 1,
+    "explanation": "Peluang = 4/7×3/6=2/7.",
+    "check": "Dari 21 pasangan dua kelereng, ada 6 pasangan merah; 6/21=2/7."
+  },
+  {
+    "subject": "IPA · Perubahan energi",
+    "prompt": "Pada senter berbaterai, urutan perubahan energi utama saat lampu menyala adalah ...",
+    "options": [
+      "kimia → listrik → cahaya",
+      "cahaya → kimia → bunyi",
+      "panas → gerak → listrik",
+      "listrik → kimia → gerak"
+    ],
+    "answer": 0,
+    "explanation": "Baterai mengubah energi kimia menjadi listrik, lalu lampu mengubahnya menjadi cahaya.",
+    "check": "Ikuti aliran energi dari sumber (baterai) ke keluaran (lampu)."
+  },
+  {
+    "subject": "IPA · Fisiologi tumbuhan",
+    "prompt": "Pada siang panas dan kering, sebagian tumbuhan menutup stomata. Dampak langsung yang mungkin adalah ...",
+    "options": [
+      "penguapan air dari daun berkurang",
+      "akar berhenti menyerap semua mineral",
+      "fotosintesis selalu meningkat tanpa batas",
+      "daun menghasilkan oksigen tanpa cahaya"
+    ],
+    "answer": 0,
+    "explanation": "Stomata adalah jalur keluarnya uap air; penutupan membantu mengurangi transpirasi.",
+    "check": "Celah stomata yang tertutup memberi lebih sedikit jalan bagi uap air untuk keluar."
+  },
+  {
+    "subject": "IPA · Jaring-jaring makanan",
+    "prompt": "Di padang rumput, belalang memakan tumbuhan dan katak memakan belalang. Jika tumbuhan berkurang drastis, akibat berantai yang paling masuk akal ...",
+    "options": [
+      "belalang berkurang, lalu katak dapat kekurangan makanan",
+      "belalang bertambah tanpa batas",
+      "katak berubah menjadi tumbuhan",
+      "jumlah semua organisme pasti tetap"
+    ],
+    "answer": 0,
+    "explanation": "Berkurangnya tumbuhan dapat mengurangi belalang, sehingga makanan katak juga berkurang.",
+    "check": "Telusuri energi berurutan: tumbuhan → belalang → katak."
+  },
+  {
+    "subject": "IPA · Tektonik lempeng",
+    "prompt": "Dua lempeng kerak bumi bergerak saling menjauh di dasar samudra. Proses yang dapat terjadi adalah ...",
+    "options": [
+      "pembentukan kerak baru di punggung tengah samudra",
+      "penumpukan kerak menjadi palung akibat tumbukan",
+      "air laut berubah menjadi batuan",
+      "seluruh aktivitas vulkanik berhenti"
+    ],
+    "answer": 0,
+    "explanation": "Pada batas divergen, material dari bawah naik dan membeku membentuk kerak baru.",
+    "check": "Gerakan saling menjauh menyediakan ruang bagi material panas untuk naik."
+  },
+  {
+    "subject": "IPA · Pewarisan sifat",
+    "prompt": "A dominan terhadap a. Persilangan Aa dengan aa menghasilkan peluang keturunan berfenotipe resesif sebesar ...",
+    "options": [
+      "0%",
+      "25%",
+      "50%",
+      "100%"
+    ],
+    "answer": 2,
+    "explanation": "Keturunannya berpeluang sama Aa atau aa; genotipe aa menunjukkan sifat resesif.",
+    "check": "Kotak persilangan menghasilkan Aa dan aa, jadi satu dari dua kemungkinan bersifat resesif."
+  },
+  {
+    "subject": "IPS · Ekonomi",
+    "prompt": "Jumlah pembeli suatu barang meningkat sementara jumlah barang tersedia tetap. Jika faktor lain sama, harga pasar cenderung ...",
+    "options": [
+      "turun karena permintaan bertambah",
+      "naik karena pembeli bersaing untuk persediaan yang sama",
+      "tetap nol",
+      "tidak memiliki harga"
+    ],
+    "answer": 1,
+    "explanation": "Permintaan lebih tinggi dengan penawaran tetap cenderung menekan harga ke atas.",
+    "check": "Lebih banyak peminat berhadapan dengan jumlah barang yang sama."
+  },
+  {
+    "subject": "IPS · Pajak",
+    "prompt": "Penerimaan pajak dapat digunakan pemerintah untuk membiayai ...",
+    "options": [
+      "layanan dan fasilitas umum",
+      "keuntungan pribadi setiap pembayar saja",
+      "penghapusan seluruh kegiatan ekonomi",
+      "penjualan barang warga tanpa aturan"
+    ],
+    "answer": 0,
+    "explanation": "Pajak menjadi salah satu sumber anggaran bagi layanan dan fasilitas masyarakat.",
+    "check": "Contohnya jalan dan sekolah negeri merupakan layanan yang dapat dibiayai dari anggaran publik."
+  },
+  {
+    "subject": "IPS · Geografi",
+    "prompt": "Kota A terletak lebih ke timur daripada Kota B. Waktu matahari lokal di A cenderung ...",
+    "options": [
+      "lebih awal",
+      "lebih siang",
+      "selalu sama setiap tanggal",
+      "tidak dipengaruhi bujur"
+    ],
+    "answer": 1,
+    "explanation": "Karena Bumi berotasi dari barat ke timur, lokasi timur menghadap Matahari lebih dahulu.",
+    "check": "Bayangkan rotasi ke arah timur: wilayah timur mencapai posisi menghadap Matahari lebih cepat."
+  },
+  {
+    "subject": "IPS · Sejarah",
+    "prompt": "Peneliti menggunakan surat harian yang ditulis saksi pada tahun terjadinya peristiwa. Surat tersebut tergolong ...",
+    "options": [
+      "sumber primer",
+      "sumber sekunder",
+      "cerita fiksi",
+      "ringkasan ensiklopedia"
+    ],
+    "answer": 0,
+    "explanation": "Sumber primer berasal langsung dari masa atau pelaku peristiwa.",
+    "check": "Surat dibuat langsung oleh saksi pada masa kejadian, bukan rangkuman kemudian."
+  },
+  {
+    "subject": "IPS · Perdagangan",
+    "prompt": "Negara A memiliki biaya peluang lebih rendah untuk menghasilkan kopi, sedangkan Negara B memiliki biaya peluang lebih rendah untuk membuat mesin. Keuntungan perdagangan yang mungkin adalah ...",
+    "options": [
+      "keduanya berspesialisasi lalu bertukar barang",
+      "keduanya berhenti berdagang",
+      "Negara A membuat semua barang",
+      "biaya peluang otomatis sama"
+    ],
+    "answer": 0,
+    "explanation": "Spesialisasi menurut keunggulan komparatif dapat membuat pertukaran menguntungkan kedua negara.",
+    "check": "Bandingkan biaya peluang relatif tiap barang; fokus pada barang dengan pengorbanan relatif lebih rendah."
+  },
+  {
+    "subject": "Bahasa Inggris · Conditional",
+    "prompt": "Choose the correct completion: “If the weather stays clear tomorrow, our team ___ the outdoor survey.”",
+    "options": [
+      "conducted",
+      "will conduct",
+      "would have conducted",
+      "conducting"
+    ],
+    "answer": 1,
+    "explanation": "A real future condition uses present simple after 'if' and 'will' plus base verb in the result.",
+    "check": "Pattern: If + present simple, will + base verb."
+  },
+  {
+    "subject": "Bahasa Inggris · Passive voice",
+    "prompt": "Choose the correct passive form: “The student council organized the science fair.”",
+    "options": [
+      "The science fair organized the student council.",
+      "The science fair was organized by the student council.",
+      "The student council was organized by the science fair.",
+      "The science fair is organizing by the student council."
+    ],
+    "answer": 1,
+    "explanation": "The object becomes the subject; past simple passive uses 'was' plus past participle.",
+    "check": "Keep the past tense of 'organized': use 'was organized', with the doer after 'by'."
+  },
+  {
+    "subject": "Bahasa Inggris · Reading",
+    "prompt": "Read: “The robotics club divided its project into small jobs. Groups tested sensors, checked the frame, and recorded results. They shared updates before combining their work.” What helped the club?",
+    "options": [
+      "Members worked without communicating.",
+      "Tasks were shared and progress coordinated.",
+      "Only one member tested everything.",
+      "The club avoided recording results."
+    ],
+    "answer": 1,
+    "explanation": "The teams had separate tasks and shared updates before combining their work.",
+    "check": "The passage explicitly connects assigned jobs with exchanged updates."
+  },
+  {
+    "subject": "Bahasa Inggris · Adjective",
+    "prompt": "Choose the best word: “Although the hike was tiring, the view from the ridge was ___.”",
+    "options": [
+      "reward",
+      "rewarding",
+      "rewarded",
+      "rewards"
+    ],
+    "answer": 1,
+    "explanation": "'Rewarding' is the adjective describing the worthwhile experience.",
+    "check": "After 'was', the sentence needs a descriptive adjective; 'rewarding' fits."
+  },
+  {
+    "subject": "Bahasa Inggris · Kosakata",
+    "prompt": "In “The instructions are reliable, so the experiment can be repeated safely,” what does “reliable” mean?",
+    "options": [
+      "likely to be trusted",
+      "difficult to read",
+      "recently printed",
+      "very expensive"
+    ],
+    "answer": 0,
+    "explanation": "'Reliable' means dependable or trustworthy.",
+    "check": "Replace it with 'dependable'; the sentence keeps its intended meaning."
+  },
+  {
+    "subject": "Penalaran · Data",
+    "prompt": "Empat kelompok mengumpulkan 18, 24, 21, dan 17 botol. Berapa lagi diperlukan agar jumlahnya mencapai 100?",
+    "options": [
+      "10",
+      "18",
+      "20",
+      "24"
+    ],
+    "answer": 2,
+    "explanation": "Jumlahnya 80 botol; 100−80=20 botol lagi.",
+    "check": "18+17=35 dan 24+21=45; total 80, jadi selisihnya 20."
+  },
+  {
+    "subject": "Penalaran · Penjadwalan",
+    "prompt": "A, B, dan C berlangsung masing-masing pada Senin, Rabu, dan Jumat. A bukan Senin; B sebelum C; C pada Jumat. Kapan A berlangsung?",
+    "options": [
+      "Senin",
+      "Rabu",
+      "Jumat",
+      "tidak ada susunan yang memenuhi"
+    ],
+    "answer": 1,
+    "explanation": "B harus Senin agar sebelum C pada Jumat; A tidak boleh Senin, jadi A berlangsung Rabu.",
+    "check": "Jika B Rabu, A harus Senin tetapi dilarang. Maka B Senin dan A Rabu."
+  },
+  {
+    "subject": "Penalaran · Transformasi simbol",
+    "prompt": "Dalam kode, setiap lingkaran diganti segitiga dan setiap segitiga diganti persegi. Susunan lingkaran–segitiga–lingkaran menjadi ...",
+    "options": [
+      "segitiga–persegi–segitiga",
+      "persegi–segitiga–persegi",
+      "segitiga–lingkaran–segitiga",
+      "lingkaran–persegi–lingkaran"
+    ],
+    "answer": 0,
+    "explanation": "Terapkan aturan di setiap posisi: lingkaran menjadi segitiga dan segitiga menjadi persegi.",
+    "check": "Ubah simbol satu per satu tanpa mengubah urutan."
+  },
+  {
+    "subject": "Penalaran · Kategori",
+    "prompt": "Semua anggota tim debat membaca berita harian. Sebagian pembaca berita mengikuti klub fotografi. Kesimpulan yang pasti benar adalah ...",
+    "options": [
+      "Semua anggota tim debat ikut klub fotografi.",
+      "Sebagian anggota klub fotografi anggota tim debat.",
+      "Semua anggota tim debat membaca berita harian.",
+      "Tidak ada anggota tim debat membaca berita."
+    ],
+    "answer": 2,
+    "explanation": "Pernyataan pertama secara langsung menjamin bahwa seluruh tim debat membaca berita.",
+    "check": "Informasi klub fotografi tidak menentukan irisan dengan tim debat; hanya klaim pertama yang pasti."
+  },
+  {
+    "subject": "Penalaran · Kritik simpulan",
+    "prompt": "Sekolah memasang dispenser isi ulang di dua koridor. Sebulan kemudian pembelian botol plastik di kantin berkurang. Simpulan paling hati-hati adalah ...",
+    "options": [
+      "Dispenser pasti satu-satunya penyebab.",
+      "Penurunan terjadi setelah pemasangan, tetapi sebab tunggal belum terbukti.",
+      "Semua siswa berhenti memakai plastik.",
+      "Tidak mungkin ada hubungan antara dispenser dan pembelian."
+    ],
+    "answer": 1,
+    "explanation": "Pengamatan menunjukkan perubahan yang berdekatan waktunya, tetapi belum membuktikan penyebab tunggal.",
+    "check": "Pertimbangkan kemungkinan perubahan lain yang juga dapat memengaruhi pembelian."
+  }
+];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>
