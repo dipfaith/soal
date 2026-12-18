@@ -23,39 +23,20 @@ Semua halaman latihan menggunakan gaya bersama di `assets/quiz.css`. Halaman lat
 
 ## Menambahkan paket latihan
 
-Semua penambahan paket latihan **wajib** dilakukan melalui skill yang tersedia di folder `.cline/skills/` (bukan dibuat secara manual).
+Semua penambahan paket latihan **wajib** dilakukan melalui skill [`.cline/skills/buat-soal/SKILL.md`](.cline/skills/buat-soal/SKILL.md), bukan dibuat secara manual.
 
-Pilih skill sesuai sumber materi yang digunakan, lalu berikan input yang diminta saat memanggil skill tersebut di asisten pengkodean:
-
-### 1. Dari halaman web publik: `soal-url`
-
-Panduan: [`.cline/skills/soal-url/SKILL.md`](.cline/skills/soal-url/SKILL.md)
-
-Gunakan saat sumber berupa URL publik (`http`/`https`) yang berisi contoh soal atau materi ujian. Berikan input berikut:
-
-1. **URL** halaman sumber.
-2. **Level**: `sd-1`–`sd-6`, `smp-7`–`smp-9`, atau `masuk-sma`.
-3. **Mata pelajaran**: misalnya `Matematika`, `Bahasa Indonesia`, `IPA`, `IPS`, atau `Bahasa Inggris`.
-4. **Nama soal**: akhiran `-` diikuti 2 digit angka (contoh: `latihan-01`; otomatis ditambah `-01` atau dinaikkan jika sudah ada).
-5. **Jumlah soal** *(opsional)*: default `10`; tentukan jumlah soal baru yang diinginkan.
-6. **Tingkat kesulitan** *(opsional)*: `30`–`200` (default `100` = standar untuk jenjang dan kompetensi yang dipelajari; `200` = setara olimpiade internasional).
-
-Contoh prompt:
-> Gunakan skill `soal-url` untuk URL `https://contoh.id/latihan-pecahan`, level `sd-4`, mata pelajaran `Matematika`, nama soal `pecahan-01`, jumlah soal `10`, tingkat kesulitan `100`.
-
-### 2. Dari file lampiran: `soal-file`
-
-Panduan: [`.cline/skills/soal-file/SKILL.md`](.cline/skills/soal-file/SKILL.md)
-
-Gunakan saat sumber berupa file lampiran langsung di percakapan (dokumen soal, modul, catatan, PDF, gambar, atau file teks/Markdown). Lampirkan file tersebut lalu berikan input berikut:
+Skill gabungan menerima input:
 
 1. **Level**: `sd-1`–`sd-6`, `smp-7`–`smp-9`, atau `masuk-sma`.
-2. **Mata pelajaran**: misalnya `Matematika`, `Bahasa Indonesia`, `IPA`, `IPS`, `Bahasa Inggris`, `Penalaran`, atau `Semua`.
-3. **Nama soal**: akhiran `-` diikuti 2 digit angka (contoh: `latihan-01`).
-4. **Jumlah soal** *(opsional)*: default `10`; berlaku untuk contoh soal maupun materi.
+2. **Mata pelajaran**.
+3. **Nama soal**.
+4. **URL** *(opsional)*; jika ada, diprioritaskan untuk dibaca.
 5. **Tingkat kesulitan** *(opsional)*: `30`–`200` (default `100`).
+6. **Jumlah soal** *(opsional)*.
+
+Jika URL tidak disediakan atau tidak memadai, skill membaca file/gambar yang dilampirkan. Jika URL berisi latihan soal, komposisi format dan topiknya dipertahankan secara orisinal; jika URL atau lampiran berisi materi pembelajaran, soal diprioritaskan berdasarkan probabilitas kemunculannya pada ujian akhir/nasional.
 
 Contoh prompt:
-> Gunakan skill `soal-file` dengan file terlampir untuk level `smp-7`, mata pelajaran `IPA`, nama soal `kalor-01`, tingkat kesulitan `110`, jumlah soal `15`.
+> Gunakan skill `buat-soal` untuk level `smp-7`, mata pelajaran `IPA`, nama soal `kalor-01`, URL `https://contoh.id/materi-kalor`, tingkat kesulitan `110`, dan jumlah soal `15`.
 
 Skill akan membuat soal baru berdasarkan tujuan pembelajaran, membagi paket secara merata jika lebih dari 30 soal per halaman, membuat file HTML dari `assets/template.html`, mendaftarkan paket ke `questions.js`, dan memeriksa akurasi serta kemiripan dengan sumber yang dapat diakses.
