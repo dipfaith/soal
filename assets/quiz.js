@@ -153,6 +153,13 @@
             label.innerHTML='<input type="radio" name="q'+i+'" value="'+j+'" required aria-label="Pilihan '+String.fromCharCode(65+j)+'"> <span><strong>'+String.fromCharCode(65+j)+'.</strong> '+text+'</span>';
             field.appendChild(label);
           });
+        }else if(type==='mc-multi'||type==='multiple-answer'||type==='multi-select'){
+          options.forEach(function(text,j){
+            var label=document.createElement('label');
+            label.className='option';
+            label.innerHTML='<input type="checkbox" name="q'+i+'" value="'+j+'" aria-label="Pilihan '+String.fromCharCode(65+j)+'"> <span><strong>'+String.fromCharCode(65+j)+'.</strong> '+text+'</span>';
+            field.appendChild(label);
+          });
         }else{
           var input=document.createElement('input');
           input.className='answer-input';
@@ -170,9 +177,11 @@
         var missing=[];
         questions.forEach(function(item,i){
           var type=item.type||((item.o||item.options||[]).length?'mc':'text');
-          var unanswered=type==='mc'||type==='multiple-choice'
+          var unanswered=(type==='mc'||type==='multiple-choice')
             ?!document.querySelector('input[name="q'+i+'"]:checked')
-            :!String(document.querySelector('[name="q'+i+'"]')?.value||'').trim();
+            :(type==='mc-multi'||type==='multiple-answer'||type==='multi-select')
+              ?!document.querySelector('input[name="q'+i+'"]:checked')
+              :!String(document.querySelector('[name="q'+i+'"]')?.value||'').trim();
           if(unanswered)missing.push(i+1);
         });
         if(missing.length){
@@ -198,6 +207,15 @@
             var user=Number(selected.value);
             ok=user===answer;
             userText=String.fromCharCode(65+user)+'. '+options[user];
+          }else if(type==='mc-multi'||type==='multiple-answer'||type==='multi-select'){
+            var selectedOptions=Array.from(document.querySelectorAll('input[name="q'+i+'"]:checked')).map(function(input){
+              return Number(input.value);
+            }).sort(function(a,b){return a-b;});
+            var expectedAnswers=(Array.isArray(answer)?answer:[]).map(Number).sort(function(a,b){return a-b;});
+            ok=selectedOptions.length===expectedAnswers.length&&selectedOptions.every(function(value,index){
+              return value===expectedAnswers[index];
+            });
+            userText=selectedOptions.map(function(value){return String.fromCharCode(65+value)+'. '+options[value];}).join('; ');
           }else{
             var input=document.querySelector('[name="q'+i+'"]');
             userText=input.value.trim();
@@ -205,7 +223,16 @@
             ok=accepted.includes(normalize(userText));
           }
           if(ok)correct++;
-          var expected=type==='mc'||type==='multiple-choice'?String.fromCharCode(65+answer)+'. '+options[answer]:String(answer);
+          var expected;
+          if(type==='mc'||type==='multiple-choice'){
+            expected=String.fromCharCode(65+answer)+'. '+options[answer];
+          }else if(type==='mc-multi'||type==='multiple-answer'||type==='multi-select'){
+            expected=(Array.isArray(answer)?answer:[]).map(function(value){
+              return String.fromCharCode(65+value)+'. '+options[value];
+            }).join('; ');
+          }else{
+            expected=String(answer);
+          }
           html+='<details class="review '+(ok?'correct':'incorrect')+'" '+(ok?'':'open')+'><summary>'+ (i+1)+'. '+(ok?'Benar':'Salah')+(item.subject?' · '+item.subject:'')+'</summary><div class="review-body"><p><strong>Jawabanmu:</strong> '+userText+'</p><p><strong>Jawaban yang tepat:</strong> '+expected+'</p><p>'+explanation+'</p><p><strong>Cara memeriksa:</strong> '+check+'</p></div></details>';
         });
         score.textContent=correct+' / '+questions.length+' benar ('+Math.round(correct/questions.length*100)+'%)';
