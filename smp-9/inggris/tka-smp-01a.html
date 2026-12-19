@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TKA-SMP Bahasa Inggris SMP kelas 9 Bagian A">
+  <title>TKA-SMP - Bahasa Inggris (Bagian A)</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero card">
+      <div class="hero-topline"><p><strong>SMP Kelas 9 • Bahasa Inggris • Bagian A</strong></p><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div>
+      <h1>TKA-SMP - Bahasa Inggris</h1>
+      <p class="intro">Paket orisinal 50 soal pilihan ganda berbasis kompetensi Bahasa Inggris yang tampak dalam dokumen sumber. Bagian ini berisi soal 1–25; pertanyaan dan konteks ditulis baru.</p>
+      <div class="chips" aria-label="Topik yang dilatih"><span class="chip">Reading</span><span class="chip">Vocabulary</span><span class="chip">Grammar</span><span class="chip">Procedures</span></div>
+      <p class="instructions">Pilih satu jawaban yang paling tepat.</p>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan - Bagian A</h2><p>25 soal pilihan ganda · tingkat kesulitan 120</p></div>
+      <div id="questions"></div>
+      <div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><p>Baca instruksi dan konteks secara utuh sebelum memilih jawaban.</p><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      {"subject":"Notices","q":"A sign says, “Switch off all engines before entering the loading area.” What should drivers do?","o":["Keep engines running","Turn off engines before entering","Use the area only with engines on","Wait outside without turning off engines"],"a":1,"e":"The imperative “switch off” clearly requires engines to be turned off before entry.","p":"Match the action in the sign to the option that uses the same condition."},
+      {"subject":"Notices","q":"A library sign says “Do not leave bags at desks. Use the lockers provided.” What is prohibited?","o":["Using lockers","Studying at desks","Leaving bags at desks","Reading near the lockers"],"a":2,"e":"The sign prohibits leaving bags at desks and directs users to lockers.","p":"Find the action immediately forbidden after “do not.”"},
+      {"subject":"Vocabulary","q":"The underlined word is closest in meaning to “urgent” in “The notice requires immediate action.”","o":["delayed","necessary now","secret","optional"],"a":1,"e":"“Immediate” means requiring action now, closest to urgent.","p":"Use the context of required action."},
+      {"subject":"Vocabulary","q":"Which word means “a person who travels on public transport”?","o":["commuter","owner","customer","neighbor"],"a":0,"e":"A commuter regularly travels to and from work or school, often by public transport.","p":"The word describes routine travel rather than ownership or purchase."},
+      {"subject":"Reading","q":"A café review says: “The meals arrive quickly, but the tables are too close together.” What can we infer?","o":["The café is always empty.","Service is fast but space is limited.","The food is never served.","The tables are far apart."],"a":1,"e":"Fast arrival describes service; close tables describe limited space.","p":"Separate the two pieces of information in the sentence."},
+      {"subject":"Reading","q":"Nadia missed the morning bus and arrived after the museum group had entered. Which statement is true?","o":["Nadia entered before the group.","Nadia arrived after the group entered.","The bus arrived after lunch.","The group waited for Nadia."],"a":1,"e":"The statement says the group had already entered when Nadia arrived.","p":"Compare arrival and entry times."},
+      {"subject":"Reading","q":"A postcard says, “We reached the waterfall at noon and left for the campsite after lunch.” What happened first?","o":["They reached the waterfall.","They left the campsite.","They arrived in town.","They started dinner."],"a":0,"e":"Reaching the waterfall is stated before leaving after lunch.","p":"Look for chronological markers."},
+      {"subject":"Reading","q":"A brochure advertises “hotel pickup, local guide, lunch, and a sunset cruise.” Which item is included?","o":["Breakfast","Sunset cruise","Museum fee","Personal taxi"],"a":1,"e":"The sunset cruise is explicitly listed.","p":"Only choose an item stated in the advertisement."},
+      {"subject":"Reading","q":"A notice says “Lost glasses found in the hall; claim them at the office.” Where should the owner go?","o":["The hall","The office","The street","The cafeteria"],"a":1,"e":"The notice directs the owner to claim the glasses at the office.","p":"Follow the place named after “claim them.”"},
+      {"subject":"Reading","q":"Which statement is NOT true according to: “The 8 a.m. ferry is full, but seats remain on the 10 a.m. ferry”?","o":["The 8 a.m. ferry is full.","The 10 a.m. ferry has seats.","Both ferries are full.","One ferry has no seats left."],"a":2,"e":"Only the 8 a.m. ferry is full; the 10 a.m. ferry still has seats.","p":"Identify the statement that contradicts the text."},
+      {"subject":"Invitations","q":"An invitation reads, “Please join us for dinner at 7 p.m. on Saturday.” What is the purpose?","o":["To cancel a meeting","To invite guests to dinner","To advertise a restaurant","To request a recipe"],"a":1,"e":"The phrase “please join us” and the dinner details show an invitation.","p":"Notice both the request and event details."},
+      {"subject":"Invitations","q":"Where can guests usually find the address and contact number on an invitation?","o":["In the event details","In a separate weather forecast","In the menu only","In a school timetable"],"a":0,"e":"Addresses and contacts are normally included in event details.","p":"Look for practical information accompanying the invitation."},
+      {"subject":"Procedures","q":"Which sequence is correct for washing a reusable bottle?","o":["Fill it, drink, wash it","Rinse it, add soap, scrub, rinse again","Scrub before rinsing, then add soap","Drink, seal, and store dirt"],"a":1,"e":"Rinse, apply soap, scrub, and rinse again is a logical cleaning procedure.","p":"Each step should make the next step effective."},
+      {"subject":"Procedures","q":"Before using a blender, which step should come first?","o":["Press the highest speed","Place ingredients and secure the lid","Unplug the base","Remove the blades"],"a":1,"e":"Ingredients should be placed in the container and the lid secured before blending.","p":"Check safety and preparation order."},
+      {"subject":"Recount","q":"Which sentence best completes a recount: “We arrived at the harbor at 7 a.m. _____”?","o":["The boat leaves tomorrow.","We boarded and began exploring the bay.","The harbor is popular.","Can you visit us?"],"a":1,"e":"The sentence continues the past events chronologically.","p":"Choose a past action that follows arrival."},
+      {"subject":"Recount","q":"Which sentence should NOT be included in a recount of a school trip?","o":["We met at the gate.","The bus departed at eight.","We hope to travel next year.","We returned before sunset."],"a":2,"e":"A future hope is not part of the past trip recount.","p":"Recounts mainly describe events that already happened."},
+      {"subject":"Letters","q":"In a friendly letter, why might the writer include “I hope you feel better soon”?","o":["To show empathy","To give a map","To end an argument","To sell a product"],"a":0,"e":"This expression expresses concern and wishes for recovery.","p":"Identify the social function of the closing remark."},
+      {"subject":"Letters","q":"Which closing best suits a formal complaint letter?","o":["Love, Mia","Best wishes","Yours faithfully","See you soon"],"a":2,"e":"“Yours faithfully” is an appropriate formal closing.","p":"Match the closing to the level of formality."},
+      {"subject":"Synonyms","q":"Which word is closest in meaning to “crowded”?","o":["empty","packed","quiet","narrow"],"a":1,"e":"“Packed” means full of people or things, close to crowded.","p":"Consider the degree of fullness."},
+      {"subject":"Information","q":"An advertisement states “One-bedroom apartment: central location, elevator, monthly rent $600.” Which detail is given?","o":["Free internet","Monthly rent","Size of bedroom","Parking garage"],"a":1,"e":"Monthly rent is explicitly stated as $600.","p":"Choose only information present in the advertisement."},
+      {"subject":"Vocabulary","q":"The word “excellent” is closest in meaning to . . .","o":["ordinary","outstanding","dangerous","unfinished"],"a":1,"e":"Outstanding expresses very good quality, close to excellent.","p":"Choose the option with the strongest positive meaning."},
+      {"subject":"Grammar","q":"Choose the sentence with correct passive voice.","o":["The bridge built by engineers.","The bridge was built by engineers.","Engineers are build the bridge.","The bridge is build last year."],"a":1,"e":"“Was built” uses past passive: be + past participle.","p":"Check both the correct form of be and the past participle."},
+      {"subject":"Reported Speech","q":"Dina says, “I am packing my bag.” Dina said that she ____ her bag.","o":["packs","is packing","was packing","will pack yesterday"],"a":2,"e":"In reported speech, present continuous commonly shifts to past continuous.","p":"Apply tense shift and third-person pronoun change."},
+      {"subject":"Present Perfect","q":"Choose the correct sentence.","o":["They have finished the project since Monday.","They finished the project for Monday.","They have finished the project.","They finish the project already."],"a":2,"e":"The present-perfect form “have finished” is complete and grammatical.","p":"Use have/has + past participle for an appropriate present result."},
+      {"subject":"Inference","q":"Rafi brings a raincoat and checks the weather app before cycling. What is the best inference?","o":["He expects rain.","He dislikes bicycles.","He is attending a wedding.","The weather app is broken."],"a":0,"e":"Bringing rain protection and checking weather suggests Rafi expects possible rain.","p":"Base the inference on both actions."}
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>
