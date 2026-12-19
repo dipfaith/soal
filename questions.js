@@ -155,6 +155,18 @@
       questionCount: 30
     },
     {
+      id: 'smp-9-inggris-tka-smp-01a',
+      quizName: 'tka-smp-01a',
+      name: 'TKA-SMP (Bagian A)',
+      icon: '🗣️',
+      description: 'Bagian A: soal 1–25 Bahasa Inggris SMP kelas 9 (reading, grammar, vocabulary & text structure)',
+      subject: 'inggris',
+      href: 'smp-9/inggris/tka-smp-01a.html',
+      difficulty: 120,
+      level: 'smp-9',
+      questionCount: 25
+    },
+    {
       id: 'smp-7-ipa-uas2-01a',
       quizName: 'uas2-01a',
       name: 'UAS Semester 2 (Bagian A)',
