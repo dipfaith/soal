@@ -167,6 +167,18 @@
       questionCount: 25
     },
     {
+      id: 'smp-9-inggris-tka-smp-01b',
+      quizName: 'tka-smp-01b',
+      name: 'TKA-SMP (Bagian B)',
+      icon: '🗣️',
+      description: 'Bagian B: soal 26–50 Bahasa Inggris SMP kelas 9 (narrative, procedure, cloze & text structure)',
+      subject: 'inggris',
+      href: 'smp-9/inggris/tka-smp-01b.html',
+      difficulty: 120,
+      level: 'smp-9',
+      questionCount: 25
+    },
+    {
       id: 'smp-7-ipa-uas2-01a',
       quizName: 'uas2-01a',
       name: 'UAS Semester 2 (Bagian A)',
