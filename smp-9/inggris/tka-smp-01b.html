@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TKA-SMP Bahasa Inggris SMP kelas 9 Bagian B">
+  <title>TKA-SMP - Bahasa Inggris (Bagian B)</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero card">
+      <div class="hero-topline"><p><strong>SMP Kelas 9 • Bahasa Inggris • Bagian B</strong></p><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div>
+      <h1>TKA-SMP - Bahasa Inggris</h1>
+      <p class="intro">Paket orisinal 50 soal pilihan ganda berbasis kompetensi Bahasa Inggris yang tampak dalam dokumen sumber. Bagian ini berisi soal 26–50; pertanyaan dan konteks ditulis baru.</p>
+      <div class="chips" aria-label="Topik yang dilatih"><span class="chip">Narrative</span><span class="chip">Cloze</span><span class="chip">Vocabulary</span><span class="chip">Text structure</span></div>
+      <p class="instructions">Pilih satu jawaban yang paling tepat.</p>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan - Bagian B</h2><p>25 soal pilihan ganda · tingkat kesulitan 120</p></div>
+      <div id="questions"></div>
+      <div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><p>Baca teks narasi dan petunjuk secara utuh.</p><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      {"subject":"Profiles","q":"A profile says Maya is 14, plays badminton, and collects postcards. Which statement can be inferred?","o":["Maya dislikes sports.","Maya has hobbies.","Maya is a professional chef.","Maya lives in a postcard."],"a":1,"e":"Playing badminton and collecting postcards are hobbies mentioned in the profile.","p":"Facts in a profile can be grouped as interests or hobbies."},
+      {"subject":"Profiles","q":"From a profile stating “Reno was born in Malang and moved to Surabaya in 2022,” where was Reno born?","o":["Surabaya","Malang","Jakarta","Semarang"],"a":1,"e":"The text directly states that Reno was born in Malang.","p":"Identify the birthplace mentioned in the profile."},
+      {"subject":"Narrative","q":"A village story says a farmer helped a traveler during a storm. Later, the traveler gave him seeds of rare flowers. What is the likely theme?","o":["Kindness can bring reward.","Storms destroy seeds.","Travelers dislike villages.","Flowers cannot grow."],"a":0,"e":"The traveler rewards the farmer's kindness, supporting a theme that kindness can bring reward.","p":"Connect the problem, action, and later result."},
+      {"subject":"Narrative","q":"In a story, Mira finds a key under a tree and searches for its lock. This is mainly the . . .","o":["ending","conflict","orientation","resolution"],"a":1,"e":"Finding an unexplained key introduces a problem or mystery that begins the conflict.","p":"Distinguish the setup, complication, and ending."},
+      {"subject":"Vocabulary","q":"What does “splendid” most nearly mean in “The dancers wore splendid costumes”?","o":["ugly","magnificent","ordinary","fragile"],"a":1,"e":"Magnificent is the closest positive synonym of splendid.","p":"Look at the approving context."},
+      {"subject":"Sentence Structure","q":"Arrange: 1 at dawn / 2 the birds / 3 began / 4 singing / 5 in the garden. The best order is . . .","o":["2-3-4-5-1","1-2-3-4-5","5-4-3-2-1","2-5-1-3-4"],"a":0,"e":"“The birds began singing in the garden at dawn” follows 2-3-4-5-1.","p":"Place subject, verb, complement, and time expression logically."},
+      {"subject":"Narrative","q":"Long ago, a dragon guarded a spring. Tomas used a bridge to reach the spring and rescue the villagers. What role did Tomas play?","o":["He guarded the dragon.","He challenged the danger.","He closed the spring.","He was a villager."],"a":1,"e":"Tomas confronts the danger represented by the dragon to help others.","p":"Identify the character's main action."},
+      {"subject":"Narrative","q":"The villagers prepared arrows, but Tomas negotiated with the dragon. The closest meaning of “negotiated” is . . .","o":["fought","discussed terms","escaped","watched"],"a":1,"e":"Negotiated means discussed terms to reach agreement.","p":"Use the contrast with preparing for fighting."},
+      {"subject":"Narrative","q":"What is the purpose of the dragon story?","o":["To explain dragon biology","To entertain with events","To advertise a bridge","To give a cooking recipe"],"a":1,"e":"A fictional narrative with characters and events primarily entertains.","p":"Identify the social purpose of a narrative."},
+      {"subject":"Vocabulary","q":"In “The storm vanished,” the word “vanished” means . . .","o":["became invisible or disappeared","became louder","moved closer","was repaired"],"a":0,"e":"Vanished means disappeared or could no longer be seen.","p":"Use the context of the storm ending."},
+      {"subject":"Procedure","q":"Which sentence is the best first step in making a banana smoothie?","o":["Serve it immediately.","Peel and slice the bananas.","Wash the glasses.","Drink the smoothie."],"a":1,"e":"Peeling and slicing bananas prepares ingredients for blending.","p":"A procedure begins with preparation, not serving."},
+      {"subject":"Procedure","q":"To send a message, choose the correct sequence: select recipient, write text, press send, check result.","o":["recipient - write - send - check","send - recipient - check - write","write - check - recipient - send","check - send - write - recipient"],"a":0,"e":"The logical sequence is recipient, content, send, then confirm.","p":"Follow the purpose of each step."},
+      {"subject":"Reading","q":"Dolphins breathe air, live in groups, and eat fish. They are mammals. Which statement is NOT true?","o":["Dolphins live in groups.","Dolphins are mammals.","Dolphins breathe underwater permanently.","Dolphins eat fish."],"a":2,"e":"Dolphins breathe air and must surface; they do not breathe underwater permanently.","p":"Contrast the false statement with the text."},
+      {"subject":"Reading","q":"The word “smooth” in “a smooth, bare back” is closest in meaning to . . .","o":["rough","even","sticky","striped"],"a":1,"e":"Smooth and even both describe a surface without bumps.","p":"Look for a synonym that fits the physical description."},
+      {"subject":"Reading","q":"What is the main idea of a paragraph about dolphins hunting as a pod?","o":["Dolphins avoid all fish.","Dolphins cooperate while hunting.","Dolphins sleep during hunting.","Dolphins live on land."],"a":1,"e":"A pod hunting together illustrates cooperation.","p":"The main idea is broader than one detail."},
+      {"subject":"Cloze","q":"“People listen to radio, watch TV, or read newspapers to _____ news.”","o":["receive","sell","hide","repair"],"a":0,"e":"Receive is appropriate for obtaining news through media.","p":"Choose the verb that collocates with news."},
+      {"subject":"Cloze","q":"Complete: “The message was sent to my friend by phone.” The word “sent” is . . .","o":["a present verb","a past participle","an adjective","an adverb"],"a":1,"e":"In “was sent,” sent is the past participle in passive voice.","p":"Identify the verb form after was."},
+      {"subject":"Cloze","q":"Complete: “My brother _____ a bicycle to school every day.”","o":["ride","rides","riding","rode today"],"a":1,"e":"Third-person singular rides agrees with present-habitual “every day.”","p":"Match subject and time expression."},
+      {"subject":"Notices","q":"A no-entry sign with “authorized personnel only” means . . .","o":["Everyone may enter.","Only approved staff may enter.","The area is a park.","Entry is free tomorrow."],"a":1,"e":"Authorized personnel are approved staff allowed to enter.","p":"Translate the key phrase rather than guessing."},
+      {"subject":"Sequencing","q":"Arrange pictures of cooking noodles: boil water, add noodles, add sauce, serve. The correct sequence is . . .","o":["boil - add noodles - add sauce - serve","serve - boil - add sauce - add noodles","add sauce - serve - boil - add noodles","boil - serve - add noodles - add sauce"],"a":0,"e":"Water is boiled, noodles are added, sauce may be mixed, and the dish is served last.","p":"Check cause and preparation order."},
+      {"subject":"Narrative","q":"An ugly worm learns she will become a butterfly. What lesson could the story convey?","o":["Appearance cannot change.","Patience and change can reveal beauty.","Worms should never grow.","Crickets must avoid others."],"a":1,"e":"The transformation from worm to butterfly supports a lesson about change and patience.","p":"Connect character transformation to the moral."},
+      {"subject":"Narrative","q":"Where did the caterpillar meet the mother caterpillar in a fable-style story?","o":["At the lake","Near a river","At the caterpillar's house","In a train"],"a":2,"e":"The source-style story places the meeting at the caterpillar's house.","p":"This is an explicit text-detail question."},
+      {"subject":"Pronouns","q":"In “Mira told Sita that Mira would help,” which revision avoids repetition?","o":["Mira told Sita that she would help.","Mira told Sita that I would help.","Mira told Sita that him would help.","Mira told Sita Mira would he help."],"a":0,"e":"She can replace Mira's repeated name if context makes the reference clear.","p":"Check whether the pronoun clearly refers to Mira."},
+      {"subject":"Cloze","q":"Complete: “The engine converts fuel _____ motion.”","o":["to","from","between","without"],"a":0,"e":"“Convert fuel to motion” expresses transformation from one form to another.","p":"Look for the natural verb-preposition pattern."},
+      {"subject":"Cloze","q":"Complete: “The parcel was _____ to the wrong address.”","o":["sold","sent","read","made"],"a":1,"e":"Sent is appropriate for a parcel delivered to an address.","p":"Use a passive verb matching parcels and delivery."}
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>
