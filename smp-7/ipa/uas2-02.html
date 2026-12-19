@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket orisinal 20 soal IPA SMP kelas 7 tentang klasifikasi makhluk hidup, ciri kehidupan, Tata Surya, dan fenomena astronomi.">
+  <title>IPA UAS Semester 2 (uas2-02) - SMP Kelas 7</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero">
+      <div class="hero-topline">
+        <p><strong>SMP Kelas 7 • IPA • Paket 2</strong></p>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan IPA — UAS Semester 2</h1>
+      <p class="intro">Paket 20 soal pilihan ganda dengan tingkat kesulitan 110%. Topik meliputi klasifikasi makhluk hidup, ciri kehidupan, Tata Surya, serta fenomena astronomi.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Makhluk Hidup</span><span class="chip">Taksonomi</span><span class="chip">Tata Surya</span><span class="chip">Fenomena Astronomi</span>
+      </div>
+      <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban paling tepat untuk setiap nomor, lalu klik <strong>Periksa Jawaban</strong>. Pembahasan jawaban salah terbuka otomatis setelah penilaian.</p>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>20 soal · Pilihan ganda</p></div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><p>Paket ini disusun untuk menalar hubungan ciri hidup, klasifikasi, dan fenomena benda langit.</p><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      {"subject":"Ciri Makhluk Hidup","prompt":"Seekor hewan bernapas lebih cepat dan mencari tempat teduh saat lingkungan panas. Respons tersebut terutama menunjukkan kemampuan untuk?","options":["bereproduksi","menyesuaikan kondisi tubuh terhadap lingkungan","menghasilkan cahaya","mengubah zat anorganik menjadi organik"],"answer":1,"explanation":"Respons terhadap perubahan lingkungan membantu organisme menjaga kondisi tubuh dan bertahan.","check":"Cari ciri yang berkaitan dengan respons terhadap rangsang lingkungan."},
+      {"subject":"Ciri Makhluk Hidup","prompt":"Tumbuhan yang ujungnya membelok ke arah cahaya menunjukkan respons berupa?","options":["fototropisme","hibernasi","metamorfosis","adaptasi morfologi"],"answer":0,"explanation":"Fototropisme adalah pertumbuhan atau gerak tumbuhan sebagai respons terhadap cahaya.","check":"Rangsangnya adalah cahaya dan responsnya berupa pertumbuhan arah."},
+      {"subject":"Ciri Makhluk Hidup","prompt":"Hewan melahirkan anak yang tumbuh dari embrio dalam tubuh induknya. Kegiatan tersebut terutama termasuk ciri?","options":["nutrisi","reproduksi","ekskresi","iritabilitas"],"answer":1,"explanation":"Melahirkan dan menghasilkan keturunan merupakan proses reproduksi.","check":"Tanyakan apakah proses tersebut menghasilkan individu baru."},
+      {"subject":"Ciri Makhluk Hidup","prompt":"Organisme mengeluarkan urea dan karbon dioksida dari tubuhnya. Proses tersebut merupakan bagian dari?","options":["adaptasi","ekskresi","irritabilitas","reproduksi"],"answer":1,"explanation":"Ekskresi adalah pengeluaran zat sisa metabolisme dari tubuh.","check":"Bedakan zat sisa metabolisme dari zat yang dikeluarkan saat proses pencernaan."},
+      {"subject":"Ciri Makhluk Hidup","prompt":"Meskipun sedang tidak berkeringat dan tidak aktif bergerak, manusia tetap bernapas dan jantungnya memompa darah. Hal ini menunjukkan?","options":["organisme pasif","metabolisme tetap berlangsung","organisme tidak membutuhkan nutrisi","adaptasi telah berhenti"],"answer":1,"explanation":"Aktivitas metabolisme dan kerja organ dapat berlangsung meskipun organisme tampak istirahat.","check":"Fungsi dasar mempertahankan kehidupan tetap berjalan."},
+      {"subject":"Taksonomi","prompt":"Urutan takson dari tingkat paling luas ke paling spesifik adalah?","options":["spesies, genus, famili, ordo","kingdom, filum/divisi, kelas, ordo, famili, genus, spesies","kelas, kingdom, ordo, spesies","filum, spesies, kingdom, genus"],"answer":1,"explanation":"Urutan takson biologis adalah kingdom, filum/divisi, kelas, ordo, famili, genus, dan spesies.","check":"Susun ordo-famili-genus-spesies di bagian bawah kingdom."},
+      {"subject":"Taksonomi","prompt":"Kedekatan organisme paling dapat diduga jika keduanya memiliki kesamaan pada tingkat takson yang?","options":["paling umum","paling tinggi","paling spesifik","hanya kingdom"],"answer":2,"explanation":"Semakin rendah dan spesifik tingkat takson yang sama, semakin banyak ciri yang umumnya dimiliki bersama.","check":"Bandingkan dua organisme yang sama spesiesnya dengan yang hanya sama kingdom-nya."},
+      {"subject":"Taksonomi","prompt":"Organisme dengan nama ilmiah menunjukkan bagian pertama sebagai genus dan bagian kedua sebagai petunjuk spesies. Nama ilmiah ditulis dengan aturan?","options":["kedua kata diawali huruf kapital","genus kapital, epitet spesies huruf kecil, dan dicetak miring","kedua kata huruf kecil dan digarisbawahi tebal","genus dua kata dan spesies satu kata kapital"],"answer":1,"explanation":"Dalam tata nama binomial, genus diawali huruf kapital dan epitet spesies huruf kecil; nama ilmiah lazim dicetak miring.","check":"Periksa penggunaan kapital pada genus dan spesies."},
+      {"subject":"Taksonomi","prompt":"Dua organisme berada dalam famili yang sama tetapi genus berbeda. Pernyataan yang paling tepat adalah?","options":["pasti satu spesies","tidak mungkin memiliki nenek moyang bersama","berada dalam kelompok famili yang sama tetapi dapat berbeda genus","pastinya memiliki habitat identik"],"answer":2,"explanation":"Famili dapat mencakup beberapa genus, sehingga organisme dapat satu famili tetapi berbeda genus.","check":"Perhatikan hubungan takson: genus berada di bawah famili."},
+      {"subject":"Taksonomi","prompt":"Urutan takson manusia yang benar dari kingdom hingga spesies adalah?","options":["Animalia—Chordata—Mamalia—Primata—Hominidae—Homo—sapiens","Plantae—Chordata—Mamalia—Primata—Hominidae—Homo—sapiens","Animalia—Chordata—Mamalia—Carnivora—Hominidae—Homo—sapiens","Animalia—Mamalia—Chordata—Primata—Hominidae—Homo—sapiens"],"answer":0,"explanation":"Takson manusia: Animalia, Chordata, Mammalia, Primata, Hominidae, Homo, dan sapiens.","check":"Pastikan filum Chordata muncul sebelum kelas Mammalia."},
+      {"subject":"Tata Surya","prompt":"Planet yang memiliki orbit paling luar dan periode mengelilingi Matahari paling lama di antara delapan planet adalah?","options":["Saturnus","Uranus","Neptunus","Jupiter"],"answer":2,"explanation":"Neptunus adalah planet kedelapan dari Matahari dan memiliki periode orbit terpanjang di antara delapan planet.","check":"Susun planet dari Merkurius hingga Neptunus."},
+      {"subject":"Tata Surya","prompt":"Suatu benda mengorbit Matahari dan sebagian besar tersusun es, serta dapat membentuk ekor saat mendekati Matahari. Benda itu adalah?","options":["asteroid","komet","planet dalam","meteorit"],"answer":1,"explanation":"Komet kaya es dan dapat menghasilkan koma serta ekor saat mendekati Matahari.","check":"Hubungkan komposisi es dengan pembentukan ekor."},
+      {"subject":"Tata Surya","prompt":"Cincin utama yang terletak antara orbit Mars dan Jupiter sebagian besar terdiri atas?","options":["awan gas","benda-benda kecil berbatu dan logam","butiran es yang mengelilingi Bumi","kabut debu Matahari"],"answer":1,"explanation":"Sabuk asteroid terletak di antara Mars dan Jupiter dan terdiri terutama dari benda-benda batuan/logam dengan ukuran beragam.","check":"Identifikasi lokasi sabuk asteroid dalam urutan orbit."},
+      {"subject":"Tata Surya","prompt":"Planet mana yang paling tepat digolongkan sebagai planet dalam?","options":["Jupiter","Saturnus","Mars","Neptunus"],"answer":2,"explanation":"Mars termasuk empat planet dalam: Merkurius, Venus, Bumi, dan Mars.","check":"Pisahkan planet dalam dan luar berdasarkan posisi terhadap sabuk asteroid."},
+      {"subject":"Tata Surya","prompt":"Pada model berskala, jarak Bumi-Matahari digambarkan 10 cm dan jarak Mars-Matahari sekitar 1,5 kali jarak Bumi. Jarak Mars pada model adalah?","options":["5 cm","10 cm","15 cm","25 cm"],"answer":2,"explanation":"Jarak Mars pada model adalah 1,5 × 10 cm = 15 cm.","check":"Periksa rasio 15/10 = 1,5."},
+      {"subject":"Fenomena Astronomi","prompt":"Gerhana Matahari total hanya terlihat pada wilayah sempit permukaan Bumi karena?","options":["bayangan umbra Bulan relatif kecil","Matahari berhenti memancarkan cahaya","Bumi tepat di antara Matahari dan Bulan","seluruh Bumi berada dalam umbra Bulan"],"answer":0,"explanation":"Umbra Bulan yang mengenai permukaan Bumi relatif kecil sehingga wilayah totalitas terbatas.","check":"Bedakan umbra sempit dari penumbra yang lebih luas."},
+      {"subject":"Fenomena Astronomi","prompt":"Urutan Matahari, Bumi, dan Bulan pada gerhana Bulan adalah?","options":["Matahari—Bulan—Bumi","Matahari—Bumi—Bulan","Bumi—Matahari—Bulan","Bulan—Matahari—Bumi"],"answer":1,"explanation":"Pada gerhana Bulan, Bumi berada di antara Matahari dan Bulan.","check":"Bumi harus berada di tengah agar bayangannya mengenai Bulan."},
+      {"subject":"Fenomena Astronomi","prompt":"Fenomena pasang surut laut dipengaruhi paling kuat oleh gaya gravitasi?","options":["Bulan","Jupiter","Venus","bintang terdekat"],"answer":0,"explanation":"Gravitasi Bulan memiliki pengaruh utama pada pasang surut, dengan Matahari sebagai pengaruh tambahan.","check":"Bandingkan jarak dan massa benda yang memengaruhi pasang."},
+      {"subject":"Fenomena Astronomi","prompt":"Gerhana Matahari terjadi ketika?","options":["Bumi berada di antara Matahari dan Bulan","Bulan berada di antara Matahari dan Bumi","Matahari berada di antara Bumi dan Bulan","Bulan berada di bayangan asteroid"],"answer":1,"explanation":"Pada gerhana Matahari, Bulan berada di antara Matahari dan Bumi dan menghalangi sebagian atau seluruh cahaya Matahari.","check":"Objek yang menghalangi Matahari bagi pengamat di Bumi adalah Bulan."},
+      {"subject":"Fenomena Astronomi","prompt":"Jika Bulan masuk ke penumbra Bumi bukan umbra Bumi, bagian Bulan yang tampak dari Bumi lebih mungkin mengalami?","options":["gerhana Bulan sebagian yang redup","gerhana Matahari total","bulan baru permanen","rotasi Bumi berhenti"],"answer":0,"explanation":"Masuknya Bulan ke penumbra dapat menyebabkan penggelapan sebagian atau redup pada tampilan Bulan.","check":"Umbra menghasilkan bagian gelap lebih kuat; penumbra menghasilkan penggelapan lebih lemah."}
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

@@ -179,6 +179,18 @@
       questionCount: 30
     },
     {
+      id: 'smp-7-ipa-uas2-02',
+      quizName: 'uas2-02',
+      name: 'UAS Semester 2 (Paket 2)',
+      icon: '🔬',
+      description: '20 soal orisinal pilihan ganda IPA SMP kelas 7 tentang makhluk hidup, taksonomi, Tata Surya, dan fenomena astronomi',
+      subject: 'ipa',
+      href: 'smp-7/ipa/uas2-02.html',
+      difficulty: 110,
+      level: 'smp-7',
+      questionCount: 20
+    },
+    {
       id: 'masuk-sma-semua-latihan-01a',
       quizName: 'latihan-01a',
       name: 'Latihan 01 (Bagian A)',
