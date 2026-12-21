@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Set 2 dari 5: 10 soal orisinal IPA SD Kelas 5 tentang cahaya, bunyi, dan ekosistem.">
+  <title>IPA UAS Semester 1 Set 2 (uas1-02) - SD Kelas 5</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero card">
+      <div class="hero-topline">
+        <p><strong>SD Kelas 5 • IPA • uas1-02 (Set 2 dari 5)</strong></p>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan IPA Kelas 5 SD — UAS Semester 1 (Set 2)</h1>
+      <p class="intro">Sepuluh soal orisinal tentang mata, bunyi, dan hubungan antarmakhluk hidup.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Cahaya &amp; Bunyi</span><span class="chip">Ekosistem</span>
+      </div>
+      <p class="instructions">Pilih satu jawaban pada setiap soal, lalu tekan <strong>Periksa Jawaban</strong>.</p>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>10 soal · Pilihan ganda tunggal</p></div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><p>Gunakan bukti dan hubungan antar-materi untuk memilih jawaban.</p><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      { subject: "Cahaya", prompt: "Saat berada di tempat terang, bukaan hitam di tengah mata tampak mengecil. Bagian yang ukurannya berubah untuk mengatur cahaya masuk adalah …", options: ["Pupil", "Retina", "Saraf optik", "Kornea"], answer: 0, explanation: "Ukuran pupil berubah; iris mengatur besar-kecilnya bukaan agar cahaya yang masuk sesuai.", check: "Pupil adalah lubang tempat cahaya masuk ke dalam mata." },
+      { subject: "Cahaya", prompt: "Bagian mata yang menerima bayangan sebelum informasi diteruskan ke otak adalah …", options: ["Retina", "Alis", "Kelopak mata", "Bulu mata"], answer: 0, explanation: "Retina menangkap bayangan dan mengubahnya menjadi sinyal yang diteruskan melalui saraf optik.", check: "Cahaya yang masuk ke mata akhirnya membentuk bayangan pada retina." },
+      { subject: "Cahaya", prompt: "Kaca spion kendaraan dibuat cembung agar pengemudi dapat …", options: ["Melihat bidang di belakang lebih luas", "Memperbesar benda sampai memenuhi kaca", "Mengubah cahaya menjadi bunyi", "Melihat benda tanpa cahaya"], answer: 0, explanation: "Cermin cembung memberi bidang pandang lebih luas dengan bayangan tegak yang tampak lebih kecil.", check: "Bandingkan area yang terlihat pada cermin datar dan cermin cembung." },
+      { subject: "Bunyi", prompt: "Astronaut di ruang hampa tidak dapat saling mendengar tanpa alat komunikasi karena …", options: ["Bunyi memerlukan medium untuk merambat", "Bunyi hanya merambat di air", "Cahaya menghalangi bunyi", "Ruang hampa menghasilkan terlalu banyak bunyi"], answer: 0, explanation: "Di ruang hampa tidak ada partikel medium yang meneruskan getaran bunyi.", check: "Bunyi dapat merambat melalui zat padat, cair, dan gas, bukan ruang hampa." },
+      { subject: "Ekosistem", prompt: "Lebah mengunjungi bunga untuk memperoleh nektar dan membantu bunga melalui …", options: ["Penyerbukan", "Penguraian", "Pembentukan batu", "Penguapan"], answer: 0, explanation: "Saat berpindah bunga, lebah dapat memindahkan serbuk sari dan membantu penyerbukan.", check: "Hubungan lebah dan bunga memberi manfaat bagi keduanya." },
+      { subject: "Ekosistem", prompt: "Di kebun, tumbuhan cabai membuat makanannya sendiri dengan bantuan cahaya. Peran tumbuhan cabai adalah …", options: ["Produsen", "Konsumen", "Pemangsa", "Pengurai"], answer: 0, explanation: "Tumbuhan hijau membuat makanan sendiri melalui fotosintesis sehingga berperan sebagai produsen.", check: "Produsen menjadi sumber energi awal bagi banyak rantai makanan." },
+      { subject: "Ekosistem", prompt: "Urutan aliran energi yang tepat pada hubungan padi, belalang, katak, dan ular adalah …", options: ["Padi → belalang → katak → ular", "Ular → padi → katak → belalang", "Katak → ular → padi → belalang", "Belalang → padi → ular → katak"], answer: 0, explanation: "Belalang memakan padi, katak memangsa belalang, lalu ular dapat memangsa katak.", check: "Panah menunjukkan perpindahan energi dari organisme yang dimakan ke pemakannya." },
+      { subject: "Ekosistem", prompt: "Seekor kelinci yang memakan daun termasuk konsumen tingkat pertama sebab …", options: ["Kelinci memakan produsen", "Kelinci membuat makanan sendiri", "Kelinci menguraikan batu", "Kelinci memangsa konsumen tingkat dua"], answer: 0, explanation: "Konsumen tingkat pertama memperoleh makanan langsung dari produsen seperti tumbuhan.", check: "Lacak sumber makanan kelinci pada rantai makanan." },
+      { subject: "Ekosistem", prompt: "Energi dari makanan membantu hewan untuk …", options: ["Bergerak dan tumbuh", "Menghasilkan cahaya Matahari", "Menghentikan pernapasan", "Mengubah air menjadi tanah"], answer: 0, explanation: "Makhluk hidup menggunakan energi makanan untuk bergerak, tumbuh, dan menjalankan proses hidup.", check: "Semua aktivitas tubuh membutuhkan energi." },
+      { subject: "Ekosistem", prompt: "Jika satu jenis serangga berkurang, burung pemakan serangga masih dapat bertahan karena memiliki beberapa sumber makanan. Keadaan ini menunjukkan manfaat …", options: ["Jaring-jaring makanan", "Satu rantai makanan terputus", "Tidak adanya produsen", "Ruang hampa"], answer: 0, explanation: "Jaring-jaring makanan menyediakan beberapa jalur aliran energi yang saling terhubung.", check: "Semakin banyak hubungan makan yang sesuai, semakin banyak pilihan makanan bagi organisme." }
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

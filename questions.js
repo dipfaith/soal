@@ -143,6 +143,66 @@
       questionCount: 20
     },
     {
+      id: 'sd-5-ipa-uas1-01',
+      quizName: 'uas1-01',
+      name: 'UAS Semester 1 (Set 1)',
+      icon: '🔬',
+      description: 'Set 1 dari 5: 10 soal orisinal IPA SD Kelas 5',
+      subject: 'ipa',
+      href: 'sd-5/ipa/uas1-01.html',
+      difficulty: 100,
+      level: 'sd-5',
+      questionCount: 10
+    },
+    {
+      id: 'sd-5-ipa-uas1-02',
+      quizName: 'uas1-02',
+      name: 'UAS Semester 1 (Set 2)',
+      icon: '🔬',
+      description: 'Set 2 dari 5: 10 soal orisinal IPA SD Kelas 5',
+      subject: 'ipa',
+      href: 'sd-5/ipa/uas1-02.html',
+      difficulty: 100,
+      level: 'sd-5',
+      questionCount: 10
+    },
+    {
+      id: 'sd-5-ipa-uas1-03',
+      quizName: 'uas1-03',
+      name: 'UAS Semester 1 (Set 3)',
+      icon: '🔬',
+      description: 'Set 3 dari 5: 10 soal orisinal IPA SD Kelas 5',
+      subject: 'ipa',
+      href: 'sd-5/ipa/uas1-03.html',
+      difficulty: 100,
+      level: 'sd-5',
+      questionCount: 10
+    },
+    {
+      id: 'sd-5-ipa-uas1-04',
+      quizName: 'uas1-04',
+      name: 'UAS Semester 1 (Set 4)',
+      icon: '🔬',
+      description: 'Set 4 dari 5: 10 soal orisinal IPA SD Kelas 5',
+      subject: 'ipa',
+      href: 'sd-5/ipa/uas1-04.html',
+      difficulty: 100,
+      level: 'sd-5',
+      questionCount: 10
+    },
+    {
+      id: 'sd-5-ipa-uas1-05',
+      quizName: 'uas1-05',
+      name: 'UAS Semester 1 (Set 5)',
+      icon: '🔬',
+      description: 'Set 5 dari 5: 10 soal orisinal IPA SD Kelas 5',
+      subject: 'ipa',
+      href: 'sd-5/ipa/uas1-05.html',
+      difficulty: 100,
+      level: 'sd-5',
+      questionCount: 10
+    },
+    {
       id: 'smp-7-ipa-uas1-01',
       quizName: 'uas1-01',
       name: 'UAS Semester 1',
