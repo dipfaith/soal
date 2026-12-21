@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Set 3 dari 5: 10 soal orisinal IPA SD Kelas 5 tentang ekosistem, magnet, dan listrik.">
+  <title>IPA UAS Semester 1 Set 3 (uas1-03) - SD Kelas 5</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero card">
+      <div class="hero-topline">
+        <p><strong>SD Kelas 5 • IPA • uas1-03 (Set 3 dari 5)</strong></p>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan IPA Kelas 5 SD — UAS Semester 1 (Set 3)</h1>
+      <p class="intro">Sepuluh soal orisinal tentang keseimbangan ekosistem serta sifat magnet.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Ekosistem</span><span class="chip">Magnet</span>
+      </div>
+      <p class="instructions">Pilih satu jawaban pada setiap soal, lalu tekan <strong>Periksa Jawaban</strong>.</p>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>10 soal · Pilihan ganda tunggal</p></div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><p>Gunakan bukti dan hubungan antar-materi untuk memilih jawaban.</p><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      { subject: "Ekosistem", prompt: "Jumlah ulat di kebun meningkat tajam dan banyak daun muda habis dimakan. Perubahan yang mungkin terjadi pada ekosistem itu adalah …", options: ["Tumbuhan berkurang dan hewan pemakan ulat dapat bertambah", "Semua organisme langsung bertambah", "Aliran energi berhenti di Matahari", "Ulat berubah menjadi produsen"], answer: 0, explanation: "Pertambahan ulat dapat mengurangi tumbuhan, sekaligus menyediakan lebih banyak makanan bagi pemangsanya.", check: "Perubahan jumlah satu organisme dapat memengaruhi organisme lain yang berhubungan dengannya." },
+      { subject: "Ekosistem", prompt: "Setelah banjir besar, beberapa hewan kehilangan tempat berlindung dan sumber makanan. Peristiwa itu dapat mengganggu keseimbangan karena …", options: ["Habitat dan hubungan antarorganisme berubah", "Semua hewan otomatis menjadi produsen", "Banjir menghentikan gravitasi", "Makanan tidak dibutuhkan lagi"], answer: 0, explanation: "Bencana dapat mengubah habitat sehingga ketersediaan makanan dan tempat hidup organisme ikut berubah.", check: "Amati dampak perubahan lingkungan terhadap tempat tinggal dan sumber makanan makhluk hidup." },
+      { subject: "Ekosistem", prompt: "Jamur dan bakteri membantu ekosistem ketika menguraikan daun gugur. Peran keduanya adalah …", options: ["Pengurai", "Produsen utama", "Konsumen tingkat pertama", "Pemangsa puncak"], answer: 0, explanation: "Pengurai memecah sisa makhluk hidup menjadi zat yang dapat kembali ke lingkungan.", check: "Tanpa pengurai, sisa organisme akan menumpuk dan unsur hara sulit kembali ke tanah." },
+      { subject: "Ekosistem", prompt: "Hewan yang memakan biji-bijian dan juga serangga digolongkan sebagai …", options: ["Omnivora", "Herbivora", "Karnivora", "Produsen"], answer: 0, explanation: "Omnivora memakan bahan makanan dari tumbuhan maupun hewan.", check: "Perhatikan apakah sumber makanannya hanya tumbuhan, hanya hewan, atau keduanya." },
+      { subject: "Ekosistem", prompt: "Tanaman yang tumbuh subur setelah sisa daun membusuk memperoleh sebagian unsur hara dari …", options: ["Bahan organik yang diuraikan", "Cahaya yang berubah menjadi tanah", "Suara hewan", "Batu yang menjadi makanan"], answer: 0, explanation: "Penguraian mengembalikan unsur hara ke tanah, yang dapat digunakan tumbuhan.", check: "Materi dari sisa makhluk hidup dapat didaur ulang di dalam ekosistem." },
+      { subject: "Ekosistem", prompt: "Jika jumlah burung pemangsa di sawah menurun, jumlah tikus dapat meningkat karena …", options: ["Lebih sedikit tikus dimangsa", "Tikus berubah menjadi tumbuhan", "Padi tidak lagi tumbuh", "Burung membuat tikus"], answer: 0, explanation: "Berkurangnya pemangsa dapat mengurangi tekanan pemangsaan terhadap tikus.", check: "Dalam hubungan makan-dimakan, perubahan jumlah pemangsa dapat memengaruhi jumlah mangsa." },
+      { subject: "Magnet", prompt: "Serbuk besi menempel pada sebuah batang magnet, sedangkan biji plastik tidak. Kesimpulan yang tepat adalah magnet …", options: ["Menarik bahan tertentu seperti besi", "Menarik semua benda tanpa kecuali", "Hanya menarik benda yang bening", "Mengubah semua benda menjadi besi"], answer: 0, explanation: "Magnet menarik bahan tertentu, terutama bahan feromagnetik seperti besi.", check: "Coba bandingkan benda dari besi dengan benda plastik atau kayu." },
+      { subject: "Magnet", prompt: "Benda yang paling mungkin tidak tertarik kuat oleh magnet adalah …", options: ["Penggaris kayu", "Paku besi", "Klip baja", "Jarum besi"], answer: 0, explanation: "Kayu bukan bahan magnetik seperti besi atau baja.", check: "Bahan penyusun benda menentukan apakah benda itu tertarik magnet." },
+      { subject: "Magnet", prompt: "Ujung utara sebuah magnet didekatkan ke ujung selatan magnet lain. Kedua magnet akan …", options: ["Tarik-menarik", "Tolak-menolak", "Tidak saling memengaruhi", "Kehilangan semua kutub"], answer: 0, explanation: "Kutub magnet yang berbeda jenis saling tarik-menarik.", check: "Kutub berbeda menarik, sedangkan kutub sejenis menolak." },
+      { subject: "Magnet", prompt: "Jika sebuah magnet digantung bebas dan dibiarkan diam, ujung yang menunjuk ke arah utara geografis disebut kutub …", options: ["Utara magnet", "Selatan magnet", "Barat magnet", "Tengah magnet"], answer: 0, explanation: "Ujung magnet yang menunjuk ke arah utara disebut kutub utara magnet.", check: "Kompas bekerja karena jarum magnetnya dapat menunjuk arah utara-selatan." }
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

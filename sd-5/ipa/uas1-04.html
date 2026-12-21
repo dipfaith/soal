@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Set 4 dari 5: 10 soal orisinal IPA SD Kelas 5 tentang listrik, teknologi, dan Bumi.">
+  <title>IPA UAS Semester 1 Set 4 (uas1-04) - SD Kelas 5</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero card">
+      <div class="hero-topline">
+        <p><strong>SD Kelas 5 • IPA • uas1-04 (Set 4 dari 5)</strong></p>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan IPA Kelas 5 SD — UAS Semester 1 (Set 4)</h1>
+      <p class="intro">Sepuluh soal orisinal tentang listrik, teknologi, serta gambaran permukaan Bumi.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Listrik &amp; Teknologi</span><span class="chip">Bumi</span>
+      </div>
+      <p class="instructions">Pilih satu jawaban pada setiap soal, lalu tekan <strong>Periksa Jawaban</strong>.</p>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>10 soal · Pilihan ganda tunggal</p></div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><p>Gunakan bukti dan hubungan antar-materi untuk memilih jawaban.</p><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      { subject: "Listrik", prompt: "Pada rangkaian sederhana, aliran muatan listrik melalui kawat penghantar disebut …", options: ["Arus listrik", "Gelombang air", "Getaran bunyi", "Bayangan"], answer: 0, explanation: "Arus listrik adalah aliran muatan listrik pada suatu penghantar.", check: "Arus listrik diukur dalam satuan ampere." },
+      { subject: "Listrik", prompt: "Di dalam kawat logam, partikel bermuatan yang bergerak dan berperan dalam arus listrik adalah …", options: ["Elektron", "Neutron", "Sel darah", "Butir pasir"], answer: 0, explanation: "Elektron dapat bergerak melalui penghantar logam dan membentuk arus listrik.", check: "Atom logam memiliki elektron yang dapat bergerak di antara atom-atomnya." },
+      { subject: "Listrik", prompt: "Perangkat yang menyimpan energi kimia dan dapat memasok energi listrik ke senter adalah …", options: ["Baterai", "Cermin", "Termometer", "Kaca pembesar"], answer: 0, explanation: "Baterai mengubah energi kimia menjadi energi listrik saat digunakan.", check: "Senter dapat menyala ketika baterainya terpasang dan rangkaiannya tertutup." },
+      { subject: "Listrik", prompt: "Manakah sumber energi yang dapat diperbarui secara alami dan digunakan untuk menghasilkan listrik?", options: ["Angin", "Batu bara", "Minyak bumi", "Gas alam"], answer: 0, explanation: "Angin tersedia kembali secara alami dan dapat dimanfaatkan turbin untuk menghasilkan listrik.", check: "Sumber terbarukan tidak habis dalam waktu singkat jika dikelola dengan baik." },
+      { subject: "Listrik", prompt: "Pada kipas angin, energi listrik terutama berubah menjadi energi …", options: ["Gerak", "Cahaya saja", "Bunyi saja", "Kimia"], answer: 0, explanation: "Motor listrik memutar baling-baling sehingga energi listrik berubah terutama menjadi energi gerak.", check: "Amati bagian kipas yang bergerak ketika alat dinyalakan." },
+      { subject: "Teknologi", prompt: "Petani menggunakan alat penyiram otomatis agar tanaman mendapat air secara teratur. Alat itu menunjukkan teknologi sebagai …", options: ["Penerapan pengetahuan untuk membantu pekerjaan", "Benda yang hanya digunakan sebagai hiasan", "Peristiwa alam tanpa campur tangan manusia", "Sumber makanan bagi tanaman"], answer: 0, explanation: "Teknologi menerapkan pengetahuan untuk membantu manusia menyelesaikan kebutuhan atau pekerjaan.", check: "Pikirkan masalah yang dibantu oleh alat tersebut." },
+      { subject: "Teknologi", prompt: "Panel surya dapat menghasilkan listrik ketika menerima …", options: ["Cahaya Matahari", "Getaran tanah", "Bunyi lonceng", "Bayangan malam"], answer: 0, explanation: "Sel surya mengubah energi cahaya menjadi energi listrik.", check: "Panel surya biasanya dipasang di tempat terbuka agar menerima banyak cahaya." },
+      { subject: "Listrik", prompt: "Alat ukur yang digunakan untuk mengetahui besar arus pada rangkaian adalah …", options: ["Amperemeter", "Termometer", "Barometer", "Penggaris"], answer: 0, explanation: "Amperemeter digunakan untuk mengukur kuat arus listrik.", check: "Besaran yang diukur alat ini memiliki satuan ampere." },
+      { subject: "Bumi", prompt: "Untuk menggambar peta wilayah yang luas pada selembar kertas, permukaan yang digunakan adalah …", options: ["Bidang datar", "Permukaan bola", "Tabung tertutup", "Ruang hampa"], answer: 0, explanation: "Peta menggambarkan permukaan Bumi pada bidang datar dengan skala tertentu.", check: "Globe berbentuk bola, sedangkan peta dicetak pada media datar." },
+      { subject: "Bumi", prompt: "Laut, daratan, dan udara merupakan bagian lingkungan Bumi yang masing-masing termasuk …", options: ["Perairan, daratan, dan udara", "Inti, mantel, dan kerak", "Bulan, bintang, dan Matahari", "Awan, hujan, dan petir"], answer: 0, explanation: "Lingkungan Bumi mencakup wilayah daratan, perairan, dan lapisan udara.", check: "Kelompokkan contoh lingkungan ke dalam air, tanah/batuan, atau udara." }
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

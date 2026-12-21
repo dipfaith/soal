@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Set 5 dari 5: 10 soal orisinal IPA SD Kelas 5 tentang Bumi dan lingkungan.">
+  <title>IPA UAS Semester 1 Set 5 (uas1-05) - SD Kelas 5</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero card">
+      <div class="hero-topline">
+        <p><strong>SD Kelas 5 • IPA • uas1-05 (Set 5 dari 5)</strong></p>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan IPA Kelas 5 SD — UAS Semester 1 (Set 5)</h1>
+      <p class="intro">Sepuluh soal orisinal tentang peta, perubahan permukaan Bumi, atmosfer, dan daur air.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Peta &amp; Permukaan Bumi</span><span class="chip">Atmosfer &amp; Air</span>
+      </div>
+      <p class="instructions">Pilih satu jawaban pada setiap soal, lalu tekan <strong>Periksa Jawaban</strong>.</p>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>10 soal · Pilihan ganda tunggal</p></div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><p>Gunakan bukti dan hubungan antar-materi untuk memilih jawaban.</p><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      { subject: "Bumi", prompt: "Garis khayal yang menjadi batas persebaran fauna berciri Asia dengan wilayah peralihan di Indonesia adalah garis …", options: ["Wallace", "Khatulistiwa", "Bujur nol", "Tanggal internasional"], answer: 0, explanation: "Garis Wallace menandai batas persebaran fauna Asia dan wilayah peralihan di kepulauan Indonesia.", check: "Garis Wallace melintas di antara wilayah barat Indonesia dan wilayah peralihan." },
+      { subject: "Bumi", prompt: "Bumi tidak berbentuk bola sempurna karena sedikit pepat di kutub dan menggembung di sekitar khatulistiwa. Bentuk ini disebut …", options: ["Oblat", "Kerucut", "Kubus", "Silinder"], answer: 0, explanation: "Bumi menyerupai bola pepat atau sferoid oblat.", check: "Perputaran Bumi membuat bagian khatulistiwa sedikit lebih lebar daripada jarak antarkutub." },
+      { subject: "Bumi", prompt: "Peristiwa yang dapat mengubah permukaan tanah secara tiba-tiba adalah …", options: ["Gempa bumi", "Pelapukan sangat lambat", "Pembentukan humus", "Pertumbuhan rumput"], answer: 0, explanation: "Gempa bumi dapat menyebabkan retakan, pergeseran, dan longsoran dalam waktu singkat.", check: "Bedakan perubahan cepat dari proses yang berlangsung perlahan." },
+      { subject: "Bumi", prompt: "Batuan cair panas di bagian dalam Bumi bergerak dan membawa panas ke bagian lain. Perpindahan panas yang disertai aliran zat disebut …", options: ["Konveksi", "Pemantulan", "Pembekuan", "Pengembunan"], answer: 0, explanation: "Konveksi memindahkan panas melalui gerakan zat, seperti aliran material panas di bagian dalam Bumi.", check: "Pada konveksi, zat yang lebih panas bergerak dan membawa energi panas." },
+      { subject: "Bumi", prompt: "Banyak lahan di sekitar gunung api dapat menjadi subur setelah material vulkanik melapuk karena material tersebut …", options: ["Menambah mineral pada tanah", "Menghilangkan seluruh unsur hara", "Mengubah tanah menjadi air", "Menghentikan pertumbuhan tanaman"], answer: 0, explanation: "Material vulkanik yang melapuk dapat menambah mineral yang dibutuhkan tumbuhan.", check: "Tanah di sejumlah kawasan gunung api kaya bahan mineral." },
+      { subject: "Bumi", prompt: "Lapisan atmosfer paling bawah, tempat sebagian besar awan dan cuaca berlangsung, adalah …", options: ["Troposfer", "Mesosfer", "Termosfer", "Eksosfer"], answer: 0, explanation: "Troposfer merupakan lapisan atmosfer terdekat dengan permukaan Bumi dan tempat terjadinya cuaca.", check: "Hujan dan awan yang kita amati sehari-hari berada di lapisan atmosfer terbawah." },
+      { subject: "Bumi", prompt: "Pembangunan yang menghilangkan banyak pohon di hutan dapat mengubah ekosistem terutama karena …", options: ["Habitat dan sumber makanan organisme berkurang", "Semua hewan langsung menjadi produsen", "Udara berhenti bergerak", "Air tidak lagi menguap"], answer: 0, explanation: "Perubahan habitat dapat mengurangi tempat berlindung dan sumber makanan sehingga hubungan dalam ekosistem terganggu.", check: "Pertimbangkan kebutuhan makhluk hidup terhadap tempat tinggal dan makanan." },
+      { subject: "Bumi", prompt: "Genangan air di halaman berkurang setelah terkena panas Matahari karena sebagian air mengalami …", options: ["Penguapan", "Pembekuan", "Pengendapan", "Pemantulan"], answer: 0, explanation: "Panas Matahari mengubah sebagian air cair menjadi uap air yang naik ke udara.", check: "Penguapan merupakan salah satu tahap dalam daur air." },
+      { subject: "Bumi", prompt: "Uap air di udara mendingin dan berubah menjadi butir-butir air kecil yang berkumpul membentuk awan. Proses itu disebut …", options: ["Pengembunan", "Pencairan", "Pembakaran", "Pelapukan"], answer: 0, explanation: "Pengembunan terjadi ketika uap air mendingin dan berubah menjadi titik-titik air.", check: "Awan terbentuk dari kumpulan butir air kecil atau kristal es di atmosfer." },
+      { subject: "Bumi", prompt: "Air hujan yang mengalir dari tempat tinggi menuju sungai lalu ke laut merupakan contoh …", options: ["Aliran air permukaan", "Pemantulan cahaya", "Perambatan bunyi", "Pembentukan magnet"], answer: 0, explanation: "Sebagian air hujan mengalir di permukaan tanah menuju aliran air yang lebih besar.", check: "Daur air mencakup penguapan, pembentukan awan, hujan, dan aliran air kembali." }
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>
