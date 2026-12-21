@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan interaktif Matematika kelas 2 SD dengan tingkat kesulitan 100.">
+  <title>Matematika UAS 2 Set 1 (uas2-02) — SD Kelas 2</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero card">
+      <div class="hero-topline"><p><strong>SD Kelas 2 • Matematika • uas2-02</strong></p><div class="quiz-timer">⏱ <span id="quiz-timer">00:00</span></div></div>
+      <h1>Latihan Matematika Kelas 2 SD — UAS 2 Set 1</h1>
+      <p class="intro">Paket 10 soal pilihan ganda tingkat kesulitan 100. Kerjakan semua soal, lalu pilih <strong>Periksa Jawaban</strong>.</p>
+      <div class="chips"><span class="chip">Perkalian dan pembagian</span><span class="chip">Jam dan kalender</span><span class="chip">Pecahan sederhana</span><span class="chip">Bangun datar</span><span class="chip">Ukuran panjang dan kapasitas</span></div>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>10 soal · Pilih satu jawaban tiap nomor</p></div>
+      <div id="questions"></div>
+      <div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" hidden>
+      <h2>Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div><p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      {"subject":"Perkalian dan pembagian","q":"Ada 7 kotak pensil. Tiap kotak berisi 5 pensil. Banyak pensil seluruhnya adalah …","o":["35","30","25"],"a":0,"e":"7 kotak dengan 5 pensil sama dengan 7 × 5 = 35.","p":"Tambahkan 5 sebanyak 7 kali."},
+      {"subject":"Perkalian dan pembagian","q":"Empat puluh dua jeruk dimasukkan sama banyak ke 6 keranjang. Setiap keranjang berisi … jeruk.","o":["7","6","8"],"a":0,"e":"42 : 6 = 7.","p":"Enam keranjang berisi 7 jeruk menghasilkan 42 jeruk."},
+      {"subject":"Jam dan kalender","q":"Pelajaran selesai pukul 11.20 dan dimulai pukul 10.50. Lama pelajaran adalah …","o":["30 menit","20 menit","40 menit"],"a":0,"e":"Selisih 11.20 dengan 10.50 adalah 30 menit.","p":"10.50 menuju 11.00 adalah 10 menit, lalu menuju 11.20 adalah 20 menit."},
+      {"subject":"Jam dan kalender","q":"Sekarang hari Minggu. Lima hari kemudian adalah hari …","o":["Jumat","Kamis","Sabtu"],"a":0,"e":"Maju lima hari dari Minggu: Senin, Selasa, Rabu, Kamis, Jumat.","p":"Hitung satu hari demi satu hari setelah Minggu."},
+      {"subject":"Pecahan sederhana","q":"Setengah dari 18 kelereng adalah … kelereng.","o":["9","8","6"],"a":0,"e":"Setengah berarti dibagi 2, jadi 18 : 2 = 9.","p":"Dua kelompok berisi 9 kelereng membentuk 18 kelereng."},
+      {"subject":"Pecahan sederhana","q":"Seperempat dari 16 roti adalah … roti.","o":["4","3","8"],"a":0,"e":"16 : 4 = 4.","p":"Empat kelompok berisi 4 roti berjumlah 16 roti."},
+      {"subject":"Bangun datar","q":"Bangun datar yang memiliki 4 sisi sama panjang dan 4 sudut siku-siku adalah …","o":["persegi","segitiga","lingkaran"],"a":0,"e":"Persegi memiliki empat sisi sama panjang dan empat sudut siku-siku.","p":"Cocokkan semua sifat bangun pada pilihan jawaban."},
+      {"subject":"Bangun datar","q":"Segitiga memiliki berapa titik sudut?","o":["3","2","4"],"a":0,"e":"Segitiga dibentuk oleh 3 sisi yang bertemu pada 3 titik sudut.","p":"Hitung setiap pojok segitiga."},
+      {"subject":"Ukuran panjang dan kapasitas","q":"Dua botol masing-masing berisi 1 liter air. Jumlahnya sama dengan …","o":["2.000 mL","200 mL","20 mL"],"a":0,"e":"1 liter = 1.000 mL, sehingga 2 liter = 2.000 mL.","p":"Jumlahkan 1.000 mL dan 1.000 mL."},
+      {"subject":"Ukuran panjang dan kapasitas","q":"Pita merah panjangnya 2 meter. Pita biru panjangnya 150 cm. Pita merah … pita biru.","o":["lebih panjang","lebih pendek","sama panjang"],"a":0,"e":"2 meter = 200 cm, sehingga pita merah lebih panjang 50 cm.","p":"Bandingkan setelah kedua panjang diubah ke satuan cm."}
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>
