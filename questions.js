@@ -155,6 +155,18 @@
       questionCount: 30
     },
     {
+      id: 'smp-8-inggris-uas2-01',
+      quizName: 'uas2-01',
+      name: 'UAS Semester 2',
+      icon: '🗣️',
+      description: '30 soal Bahasa Inggris SMP Kelas 8 dengan teks bacaan panjang dan tingkat kesulitan 120',
+      subject: 'inggris',
+      href: 'smp-8/inggris/uas2-01.html',
+      difficulty: 120,
+      level: 'smp-8',
+      questionCount: 30
+    },
+    {
       id: 'smp-9-inggris-tka-smp-01a',
       quizName: 'tka-smp-01a',
       name: 'TKA-SMP (Bagian A)',

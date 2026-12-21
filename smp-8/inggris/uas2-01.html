@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket 30 soal Bahasa Inggris SMP kelas 8 untuk UAS Semester 2 tingkat kesulitan 120.">
+  <title>Bahasa Inggris UAS Semester 2 (uas2-01) — SMP Kelas 8</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body class="sma-quiz">
+  <main class="page page--sma">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+    <header class="hero">
+      <div class="hero-topline">
+        <div class="eyebrow">SMP Kelas 8 • Bahasa Inggris • uas2-01</div>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan Bahasa Inggris Kelas 8 SMP — UAS Semester 2</h1>
+      <p class="intro">Paket latihan 30 soal pilihan ganda (tingkat kesulitan 120), dengan teks bacaan panjang yang disusun ulang dalam paragraf baru. Pertanyaan dan konteks dibuat mandiri berdasarkan topik yang terlihat pada sumber; teks sumber yang berbayar tidak disalin.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Reading Comprehension</span><span class="chip">Narrative Text</span><span class="chip">Recount Text</span><span class="chip">Vocabulary</span><span class="chip">Grammar &amp; Inference</span>
+      </div>
+      <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban paling tepat untuk setiap nomor. Untuk soal bacaan, baca seluruh paragraf sebelum memilih.</p>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>30 soal · Pilih satu jawaban tiap nomor</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+    <footer>
+      <p>Bacalah konteks secara utuh; jangan hanya mencocokkan kata kunci.</p>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      {
+        "subject": "Recount Text",
+        "prompt": "Read the text carefully.<br><br>Last year, my school arranged a community celebration for Indonesia's Independence Day. We were assigned to arrive at the city square before sunrise because the ceremony and the parade would begin early. My friends and I wore traditional clothes, while several students carried small flags and banners with the names of the groups taking part.<br><br>After the opening ceremony, we moved in a long procession toward the old town. We stopped several times to observe historical buildings and to listen to our teachers explain how the area had changed. The journey was tiring, especially when the sun became hotter, but the guide encouraged us to keep observing rather than rushing. We reached the museum shortly after noon and ate lunch under a shady tent.<br><br>In the afternoon, we joined a game competition with younger visitors. I nearly lost my chance in the final round because I misunderstood one instruction, yet a teammate helped me review the rules. We finished the event with a group photograph. On the bus home, I realized that celebrating history can involve both respect and active learning.",
+        "options": ["A school sports tournament", "A community Independence Day activity", "A museum renovation project", "A family holiday to the old town"],
+        "answer": 1,
+        "explanation": "The text describes an Independence Day ceremony, procession, museum visit, and community games.",
+        "check": "Look for the main event in the opening and closing paragraphs."
+      },
+      {
+        "subject": "Recount Text",
+        "prompt": "Why did the students need to arrive early?",
+        "options": ["The ceremony and parade were scheduled for the morning.", "They wanted to prepare lunch for all visitors.", "The museum opened only for a short time.", "They had to finish their homework at the square."],
+        "answer": 0,
+        "explanation": "The writer says the ceremony and parade would begin early.",
+        "check": "Check the reason given in the first paragraph."
+      },
+      {
+        "subject": "Recount Text",
+        "prompt": "What happened when the writer nearly lost in the final round?",
+        "options": ["The game was cancelled.", "A teammate helped review the rules.", "The younger visitors left.", "The writer asked for a new partner."],
+        "answer": 1,
+        "explanation": "The writer states that a teammate helped review the rules.",
+        "check": "Locate the final-round incident in the last paragraph."
+      },
+      {
+        "subject": "Recount Text",
+        "prompt": "Which statement is most accurate about the writer's feeling at the end?",
+        "options": ["The writer regretted joining.", "The writer thought history could be both respectful and educational.", "The writer felt the museum was unnecessary.", "The writer wanted to skip future ceremonies."],
+        "answer": 1,
+        "explanation": "The closing sentence shows reflection on respectful and active learning.",
+        "check": "Use the writer's conclusion, not the difficult middle of the trip."
+      },
+      {
+        "subject": "Vocabulary",
+        "prompt": "In the sentence 'The guide encouraged us to keep observing rather than rushing,' the word 'rushing' is closest in meaning to...",
+        "options": ["moving slowly", "moving in a great hurry", "taking careful notes", "waiting patiently"],
+        "answer": 1,
+        "explanation": "Rushing means moving or acting in a hurry.",
+        "check": "Contrast rushing with observing carefully."
+      },
+      {
+        "subject": "Narrative Text",
+        "prompt": "Read the text carefully.<br><br>At the edge of a large pond stood a group of birds that had very different habits. Among them was a young duckling whose feathers were darker and whose body was less balanced than the others'. For most of the day, the duckling tried to copy the movements of the group, but some birds mocked the way it walked and ate. Even a few animals on the shore joined the laughter, so the young bird became frightened whenever the flock approached.<br><br>One evening, after hearing several harsh comments, the duckling left the pond. It crossed wet fields and hid near a narrow stream. A farmer later found it sheltering behind a fence and took it into a barn for the night. The duckling was grateful for the warmth, yet it was uneasy because the farmer's children wanted to catch it for a game. Before dawn, it slipped away and continued searching for a place where it would not be judged first and understood later.<br><br>During the coldest week of winter, the duckling sheltered among reeds and learned to survive on limited food. When spring arrived, it saw its reflection in a clear part of the pond. The reflection belonged to a graceful swan, and the other swans greeted it warmly. The bird finally understood that being different had not made it defective; it had simply been growing toward the wrong kind of group.",
+        "options": ["A story about a duckling discovering its identity", "A guide to caring for a farm", "A report about pond pollution", "A biography of a farmer"],
+        "answer": 0,
+        "explanation": "The narrative follows a rejected young bird that discovers it is a swan.",
+        "check": "Identify the central character and the change in its understanding."
+      },
+      {
+        "subject": "Narrative Text",
+        "prompt": "Why did the duckling leave the pond?",
+        "options": ["It wanted to join a farmers' game.", "It was repeatedly mocked and felt unsafe.", "It was hungry and knew there was no food.", "It wanted to migrate with the swans."],
+        "answer": 1,
+        "explanation": "Mocking and exclusion made the duckling frightened and prompted it to leave.",
+        "check": "Connect the group's behavior to the duckling's decision."
+      },
+      {
+        "subject": "Narrative Text",
+        "prompt": "The farmer's barn offered shelter, but the duckling still left. What can you infer?",
+        "options": ["The duckling preferred cold weather.", "The children frightened the duckling.", "The barn had no food.", "The duckling did not know the way back."],
+        "answer": 1,
+        "explanation": "The duckling was uneasy because the children wanted to catch it for a game.",
+        "check": "Look for the reason for its continued discomfort."
+      },
+      {
+        "subject": "Narrative Text",
+        "prompt": "What is the main lesson of the story?",
+        "options": ["People should avoid difficult journeys.", "Appearance and belonging can change as we grow.", "Barns are safer than ponds.", "Only swans can survive winter."],
+        "answer": 1,
+        "explanation": "The story shows that difference and delayed belonging can be part of growth.",
+        "check": "The lesson is in the final reflection."
+      },
+      {
+        "subject": "Narrative Text",
+        "prompt": "Which phrase best describes the duckling's development?",
+        "options": ["From frightened isolation to confident identity", "From wealth to poverty", "From leadership to defeat", "From laziness to hard work"],
+        "answer": 0,
+        "explanation": "The character moves from rejection and fear toward recognition and identity.",
+        "check": "Compare the opening and ending."
+      },
+      {
+        "subject": "Recount Text",
+        "prompt": "Read the text carefully.<br><br>A few years ago, Nara traveled with her family to a region near Mount Fuji. They took an early train, hoping to reach the viewing area before the clouds gathered around the summit. Although the mountain remained partly hidden for the first hour, Nara used the time to study the small fishing town and the fields beside the railway. Local residents were setting up stalls near the station, and a cool wind carried the smell of fresh bread and tea.<br><br>At eleven o'clock, sunlight broke through the lower clouds. Her father called everyone to the viewing deck, where Mount Fuji appeared above a silver lake. The scene was much larger and quieter than Nara had expected. She took several photographs, but then put away the camera because a guide reminded the group that observation was the first purpose of the visit.<br><br>Later, they hiked a marked trail that passed a grove of cedar trees and a small shrine. The trail became steeper, so Nara and her brother took turns carrying a shared backpack. Near the shrine, they met hikers who had started even earlier. One traveler explained that weather changes quickly in the area and advised everyone to check the forecast before choosing a route. By the time Nara's family returned to the station, the summit was hidden again, but the morning had already become an important memory.",
+        "options": ["A hiking route in a city", "A family trip to Mount Fuji", "A train company advertisement", "A guide to local fishing"],
+        "answer": 1,
+        "explanation": "The passage recounts Nara's family journey and observation near Mount Fuji.",
+        "check": "The trip, location, and family are stated directly."
+      },
+      {
+        "subject": "Recount Text",
+        "prompt": "Why did the family hope to arrive early?",
+        "options": ["They wanted to avoid the local residents.", "They hoped to view the mountain before clouds gathered.", "They needed to open the viewing deck.", "They were attending a station ceremony."],
+        "answer": 1,
+        "explanation": "They took an early train hoping to reach the viewing area before clouds gathered.",
+        "check": "Find the family's purpose in the first paragraph."
+      },
+      {
+        "subject": "Recount Text",
+        "prompt": "What does the guide's reminder suggest?",
+        "options": ["Photography was forbidden.", "Visitors should pay attention rather than only take photographs.", "The route was closed.", "Observation was less important than hiking."],
+        "answer": 1,
+        "explanation": "The guide said observation was the first purpose, implying focused attention beyond photographs.",
+        "check": "Interpret the reminder in context."
+      },
+      {
+        "subject": "Recount Text",
+        "prompt": "What warning did the traveler give near the shrine?",
+        "options": ["The route had no trees.", "The weather could change quickly.", "The train would not arrive.", "The lake was frozen."],
+        "answer": 1,
+        "explanation": "The traveler advised checking the forecast because weather changes quickly.",
+        "check": "Look at the warning in the final paragraph."
+      },
+      {
+        "subject": "Vocabulary",
+        "prompt": "The word 'summit' in the text means...",
+        "options": ["the top of a mountain", "the entrance to a station", "the shore of a lake", "the middle of a village"],
+        "answer": 0,
+        "explanation": "A summit is the highest point of a mountain.",
+        "check": "Connect summit to Mount Fuji's upper peak."
+      },
+      {
+        "subject": "Grammar",
+        "prompt": "Choose the sentence that uses the past continuous tense correctly.",
+        "options": ["We watched the sunrise while the guide explained the route.", "We were watching the sunrise while the guide was explaining the route.", "We are watch the sunrise while the guide explain.", "We watch the sunrise while the guide has explain."],
+        "answer": 1,
+        "explanation": "Were watching and was explaining are correct past continuous forms for actions in progress.",
+        "check": "Both actions are in progress, so use was/were + verb-ing."
+      },
+      {
+        "subject": "Grammar",
+        "prompt": "Complete the sentence: 'If the weather ____ good tomorrow, we will continue the hike.'",
+        "options": ["is", "was", "were", "had been"],
+        "answer": 0,
+        "explanation": "The first conditional uses a present-tense verb in the if-clause.",
+        "check": "The result clause uses will, so use present is in the condition."
+      },
+      {
+        "subject": "Vocabulary",
+        "prompt": "Which word has a meaning closest to 'graceful'?",
+        "options": ["clumsy", "elegant", "noisy", "dangerous"],
+        "answer": 1,
+        "explanation": "Graceful means displaying elegance and smooth movement.",
+        "check": "Choose the positive description of smooth movement."
+      },
+      {
+        "subject": "Vocabulary",
+        "prompt": "Choose the opposite of 'limited'.",
+        "options": ["small", "restricted", "ample", "scarce"],
+        "answer": 2,
+        "explanation": "Ample means enough or more than enough, the opposite of limited.",
+        "check": "Look for abundance rather than restriction."
+      },
+      {
+        "subject": "Grammar",
+        "prompt": "Choose the correct passive form: 'The route ____ by local authorities every month.'",
+        "options": ["checks", "is checked", "was checking", "has check"],
+        "answer": 1,
+        "explanation": "Is checked is the present passive form for a monthly routine.",
+        "check": "Use be + past participle for passive."
+      },
+      {
+        "subject": "Reading",
+        "prompt": "A notice says: 'Visitors should remain on marked trails. A ranger may close a section without notice.' What should visitors do?",
+        "options": ["Ignore closed signs if the trail looks safe.", "Stay on marked trails and follow ranger instructions.", "Walk anywhere to take shorter routes.", "Wait for every section to reopen."],
+        "answer": 1,
+        "explanation": "The notice prioritizes marked trails and ranger decisions.",
+        "check": "Follow both instructions literally."
+      },
+      {
+        "subject": "Grammar",
+        "prompt": "Which sentence is the most accurate indirect speech form?",
+        "options": ["He said that he is tired.", "He said that he was tired.", "He says that he was tired.", "He told that he was tired."],
+        "answer": 1,
+        "explanation": "After said, backshift to was is appropriate in reported speech.",
+        "check": "Check the reporting verb and tense."
+      },
+      {
+        "subject": "Reading",
+        "prompt": "A weather app says: 'Strong winds are likely after 15:00. Lightning may occur.' Which plan is safest?",
+        "options": ["Start the exposed hill climb at 15:30.", "Finish exposed activities before the warning period and prepare shelter.", "Use an umbrella while standing on the summit.", "Wait under a large isolated tree."],
+        "answer": 1,
+        "explanation": "The safest plan avoids exposed areas during expected winds and lightning.",
+        "check": "Choose the option that reduces exposure."
+      },
+      {
+        "subject": "Grammar",
+        "prompt": "Choose the correct relative pronoun: 'The visitor ____ had checked the map found the shrine.'",
+        "options": ["who", "which", "whom", "whose"],
+        "answer": 0,
+        "explanation": "Who refers to a person functioning as the subject.",
+        "check": "The visitor performs the action."
+      },
+      {
+        "subject": "Vocabulary",
+        "prompt": "Which sentence uses 'mistaken' correctly?",
+        "options": ["The mapmistaken was on the table.", "I was mistaken about the time of the train.", "She mistaken the bag yesterday.", "They are mistake the route."],
+        "answer": 1,
+        "explanation": "Was mistaken means having a wrong belief.",
+        "check": "Use the past passive/adjective form in the sentence."
+      },
+      {
+        "subject": "Reading",
+        "prompt": "Read the dialogue.<br><br>A: 'Can you explain why the performance started late?'<br>B: 'The lead performer was delayed, and the stage lights failed during setup.'<br>A: 'That explains the delay.'<br><br>What are both reasons for the delay?",
+        "options": ["A late performer and technical failure", "A canceled rehearsal and rain", "Too many visitors and traffic", "A missing microphone and audience noise"],
+        "answer": 0,
+        "explanation": "B explicitly gives two reasons: the performer was delayed and the lights failed.",
+        "check": "Do not add reasons not mentioned."
+      },
+      {
+        "subject": "Grammar",
+        "prompt": "Choose the sentence with correct comparative structure.",
+        "options": ["This route is more safer than that one.", "This route is safer than that one.", "This route is safety than that one.", "This route is most safer than that one."],
+        "answer": 1,
+        "explanation": "Safer is the comparative form of safe.",
+        "check": "Use the -er form and than, or the more/than structure."
+      },
+      {
+        "subject": "Inference",
+        "prompt": "A paragraph says a speaker gave three examples, answered questions, and ended by thanking the audience. What was the speaker's purpose?",
+        "options": ["To conduct an exam", "To present information and finish formally", "To sell tickets secretly", "To complain about the audience"],
+        "answer": 1,
+        "explanation": "Examples and questions indicate presentation, and thanks indicate a formal ending.",
+        "check": "Combine the listed actions."
+      },
+      {
+        "subject": "Reading",
+        "prompt": "Choose the statement supported by this warning: 'The trail may be slippery after rain. Wear suitable shoes and do not run.'",
+        "options": ["Running is safest after rain.", "Suitable shoes and caution are recommended.", "Rain makes the trail completely inaccessible.", "Suitable shoes guarantee no slips."],
+        "answer": 1,
+        "explanation": "The warning recommends suitable shoes and no running.",
+        "check": "Supported statements stay within the warning."
+      },
+      {
+        "subject": "Grammar",
+        "prompt": "Complete the sentence: 'By the time we reached the station, the last bus ____.'",
+        "options": ["left", "has left", "had left", "is leaving"],
+        "answer": 2,
+        "explanation": "Had left expresses an action completed before another past action.",
+        "check": "The bus left before the arrival."
+      }
+    ];
+
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>
