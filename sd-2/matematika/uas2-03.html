@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan interaktif Matematika kelas 2 SD dengan tingkat kesulitan 105.">
+  <title>Matematika UAS 2 Set 2 (uas2-03) — SD Kelas 2</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero card">
+      <div class="hero-topline"><p><strong>SD Kelas 2 • Matematika • uas2-03</strong></p><div class="quiz-timer">⏱ <span id="quiz-timer">00:00</span></div></div>
+      <h1>Latihan Matematika Kelas 2 SD — UAS 2 Set 2</h1>
+      <p class="intro">Paket 10 soal pilihan ganda tingkat kesulitan 105. Kerjakan semua soal, lalu pilih <strong>Periksa Jawaban</strong>.</p>
+      <div class="chips"><span class="chip">Perkalian dan pembagian</span><span class="chip">Jam dan kalender</span><span class="chip">Pecahan sederhana</span><span class="chip">Bangun datar</span><span class="chip">Ukuran panjang dan kapasitas</span></div>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>10 soal · Pilih satu jawaban tiap nomor</p></div>
+      <div id="questions"></div>
+      <div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" hidden>
+      <h2>Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div><p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      {"subject":"Perkalian dan pembagian","q":"Ada 6 rak. Setiap rak memuat 8 buku. Jika 14 buku dipinjam, sisa buku adalah …","o":["34","38","48"],"a":0,"e":"Mulanya ada 6 × 8 = 48 buku. Setelah 14 buku dipinjam, sisanya 48 - 14 = 34.","p":"Hitung jumlah mula-mula, lalu kurangkan buku yang dipinjam."},
+      {"subject":"Perkalian dan pembagian","q":"Nilai yang tepat untuk 8 × … = 72 adalah …","o":["9","8","7"],"a":0,"e":"72 : 8 = 9.","p":"Periksa dengan 8 × 9 = 72."},
+      {"subject":"Jam dan kalender","q":"Lomba dimulai pukul 08.35 dan berakhir pukul 10.00. Lama lomba adalah …","o":["1 jam 25 menit","1 jam 15 menit","85 jam"],"a":0,"e":"08.35 ke 09.00 adalah 25 menit; dari 09.00 ke 10.00 adalah 1 jam. Total 1 jam 25 menit.","p":"Uraikan selang waktu menjadi 25 menit dan 1 jam."},
+      {"subject":"Jam dan kalender","q":"Hari ini Selasa, dua belas hari kemudian adalah hari …","o":["Minggu","Sabtu","Senin"],"a":0,"e":"Tujuh hari dari Selasa kembali ke Selasa. Lima hari setelahnya adalah Minggu.","p":"12 = 7 + 5, lalu hitung lima hari maju dari Selasa."},
+      {"subject":"Pecahan sederhana","q":"Tiga perempat dari 20 telur adalah … telur.","o":["15","12","16"],"a":0,"e":"Seperempat dari 20 adalah 5, sehingga tiga perempat adalah 3 × 5 = 15.","p":"Bagi 20 menjadi 4 kelompok, lalu ambil 3 kelompok."},
+      {"subject":"Pecahan sederhana","q":"Pecahan mana yang paling besar: 5/8 atau 3/8?","o":["5/8","3/8","Sama besar"],"a":0,"e":"Dengan penyebut sama, pembilang 5 lebih besar daripada 3.","p":"Bandingkan pembilang 5 dan 3."},
+      {"subject":"Bangun datar","q":"Keliling persegi panjang yang panjangnya 8 cm dan lebarnya 5 cm adalah …","o":["26 cm","40 cm","13 cm"],"a":0,"e":"Keliling = 8 + 5 + 8 + 5 = 26 cm.","p":"Gunakan 2 × (8 + 5)."},
+      {"subject":"Bangun datar","q":"Suatu bangun memiliki dua pasang sisi berhadapan sama panjang dan dua pasang sudut berhadapan sama besar. Bangun itu adalah …","o":["jajar genjang","lingkaran","segitiga"],"a":0,"e":"Sifat sisi dan sudut tersebut cocok dengan jajar genjang.","p":"Periksa pasangan sisi dan sudut yang berhadapan."},
+      {"subject":"Ukuran panjang dan kapasitas","q":"Sebuah wadah berisi 1,5 liter air. Sebanyak 600 mL dituangkan. Sisa air adalah …","o":["900 mL","600 mL","1.100 mL"],"a":0,"e":"1,5 liter = 1.500 mL. Sisanya 1.500 - 600 = 900 mL.","p":"Samakan satuan ke mL sebelum mengurangkan."},
+      {"subject":"Ukuran panjang dan kapasitas","q":"Panjang tali 3 m dipotong menjadi 4 bagian sama panjang. Panjang setiap bagian adalah …","o":["75 cm","70 cm","25 cm"],"a":0,"e":"3 m = 300 cm, sehingga 300 : 4 = 75 cm.","p":"Ubah ke cm lalu bagi dengan 4."}
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

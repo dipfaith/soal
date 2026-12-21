@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan interaktif Matematika kelas 2 SD dengan tingkat kesulitan 110.">
+  <title>Matematika UAS 2 Set 3 (uas2-04) — SD Kelas 2</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero card">
+      <div class="hero-topline"><p><strong>SD Kelas 2 • Matematika • uas2-04</strong></p><div class="quiz-timer">⏱ <span id="quiz-timer">00:00</span></div></div>
+      <h1>Latihan Matematika Kelas 2 SD — UAS 2 Set 3</h1>
+      <p class="intro">Paket 10 soal pilihan ganda tingkat kesulitan 110. Kerjakan semua soal, lalu pilih <strong>Periksa Jawaban</strong>.</p>
+      <div class="chips"><span class="chip">Perkalian dan pembagian</span><span class="chip">Jam dan kalender</span><span class="chip">Pecahan sederhana</span><span class="chip">Bangun datar</span><span class="chip">Ukuran panjang dan kapasitas</span></div>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>10 soal · Pilih satu jawaban tiap nomor</p></div>
+      <div id="questions"></div>
+      <div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" hidden>
+      <h2>Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div><p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      {"subject":"Perkalian dan pembagian","q":"Ada 6 nampan kue. Setiap nampan berisi 8 kue, lalu 12 kue dimakan. Sisa kue adalah …","o":["36","40","48"],"a":0,"e":"Mulanya 6 × 8 = 48 kue. Setelah 12 dimakan, sisa 48 - 12 = 36.","p":"Cari jumlah mula-mula dahulu, baru kurangkan 12."},
+      {"subject":"Perkalian dan pembagian","q":"Sembilan puluh enam stiker dibagikan kepada 8 anak sama banyak. Setiap anak menerima … stiker.","o":["12","11","14"],"a":0,"e":"96 : 8 = 12.","p":"8 × 12 = 96."},
+      {"subject":"Jam dan kalender","q":"Film selesai pukul 15.15 dan berlangsung selama 1 jam 40 menit. Film dimulai pukul …","o":["13.35","13.25","14.35"],"a":0,"e":"15.15 dikurangi 1 jam menjadi 14.15, lalu dikurangi 40 menit menjadi 13.35.","p":"Kurangkan jam dahulu, kemudian kurangkan menit."},
+      {"subject":"Jam dan kalender","q":"Jika hari ini Kamis, dua puluh hari kemudian adalah hari …","o":["Rabu","Kamis","Jumat"],"a":0,"e":"20 hari = 14 hari + 6 hari. Enam hari setelah Kamis adalah Rabu.","p":"Dua minggu tidak mengubah hari, sehingga hitung 6 hari setelah Kamis."},
+      {"subject":"Pecahan sederhana","q":"Bentuk 3/4 dari 24 pensil sama dengan … pensil.","o":["18","16","12"],"a":0,"e":"Seperempat dari 24 adalah 6, dan 3 × 6 = 18.","p":"Bagi 24 menjadi 4 bagian, lalu ambil 3 bagian."},
+      {"subject":"Pecahan sederhana","q":"Dua bentuk dibagi sama besar: 2/6 bagian bentuk pertama diwarnai dan 4/6 bagian bentuk kedua diwarnai. Bagian yang diwarnai lebih banyak pada bentuk …","o":["kedua","pertama","keduanya sama"],"a":0,"e":"Penyebut sama, sehingga pembilang 4 lebih besar daripada 2.","p":"Bandingkan pembilang 4 dan 2."},
+      {"subject":"Bangun datar","q":"Keliling sebuah persegi dengan sisi 9 cm adalah …","o":["36 cm","18 cm","81 cm"],"a":0,"e":"Keliling persegi = 4 × 9 = 36 cm.","p":"Tambahkan 9 sebanyak empat kali."},
+      {"subject":"Bangun datar","q":"Segitiga sama sisi dengan panjang setiap sisi 6 cm memiliki keliling …","o":["18 cm","12 cm","24 cm"],"a":0,"e":"Ketiga sisi sama panjang, jadi 6 + 6 + 6 = 18 cm.","p":"Kalikan panjang satu sisi dengan 3."},
+      {"subject":"Ukuran panjang dan kapasitas","q":"Panjang meja 2,4 meter. Panjang buku 30 cm. Meja lebih panjang … cm.","o":["210","270","2.370"],"a":0,"e":"2,4 m = 240 cm. Selisihnya 240 - 30 = 210 cm.","p":"Samakan satuan ke cm sebelum menghitung selisih."},
+      {"subject":"Ukuran panjang dan kapasitas","q":"Ibu mempunyai 2 liter susu. Susu dituangkan ke 5 gelas sama banyak. Setiap gelas berisi …","o":["400 mL","250 mL","500 mL"],"a":0,"e":"2 liter = 2.000 mL. Setiap gelas mendapat 2.000 : 5 = 400 mL.","p":"Ubah liter ke mL, lalu bagi dengan 5."}
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>
