@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Set 1 dari 5: 10 soal orisinal IPA SD Kelas 5 tentang cahaya dan bunyi.">
+  <title>IPA UAS Semester 1 Set 1 (uas1-01) - SD Kelas 5</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+
+    <header class="hero card">
+      <div class="hero-topline">
+        <p><strong>SD Kelas 5 • IPA • uas1-01 (Set 1 dari 5)</strong></p>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan IPA Kelas 5 SD — UAS Semester 1 (Set 1)</h1>
+      <p class="intro">Set pertama dari lima set berisi 10 soal orisinal tentang cahaya dan bunyi.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Cahaya</span>
+        <span class="chip">Bunyi</span>
+      </div>
+      <p class="instructions">Pilih satu jawaban pada setiap soal, lalu tekan <strong>Periksa Jawaban</strong>.</p>
+    </header>
+
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>10 soal · Pilihan ganda tunggal</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+
+    <footer>
+      <p>Gunakan bukti dan hubungan antar-materi untuk memilih jawaban.</p>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [
+      { subject: "Cahaya", prompt: "Bayangan sebuah tiang tampak di sisi yang berlawanan dari arah datangnya sinar Matahari. Sifat cahaya yang menjelaskan hal ini adalah …", options: ["Cahaya merambat lurus", "Cahaya selalu melengkung", "Cahaya tidak dapat dihalangi", "Cahaya hanya bergerak di air"], answer: 0, explanation: "Cahaya merambat lurus, dan benda yang menghalanginya membentuk bayangan.", check: "Perhatikan arah sinar dan letak bayangan saat sebuah benda menghalangi cahaya." },
+      { subject: "Cahaya", prompt: "Rani melihat bayangan wajahnya pada permukaan sendok yang mengilap. Peristiwa utama yang membuat bayangan terlihat adalah …", options: ["Pemantulan cahaya", "Penguraian bunyi", "Penguapan air", "Perambatan kalor"], answer: 0, explanation: "Permukaan sendok memantulkan sebagian cahaya menuju mata Rani.", check: "Permukaan licin dan mengilap dapat mengembalikan cahaya ke arah tertentu." },
+      { subject: "Cahaya", prompt: "Cahaya putih yang melewati tetes air dapat tampak menjadi beberapa warna karena cahaya …", options: ["Diuraikan menjadi warna-warna", "Berubah menjadi bunyi", "Berhenti di dalam air", "Berubah menjadi bayangan"], answer: 0, explanation: "Tetes air membiaskan dan menguraikan cahaya putih menjadi berbagai warna.", check: "Pelangi menunjukkan bahwa cahaya putih tersusun atas beragam warna." },
+      { subject: "Cahaya", prompt: "Alat yang merekam gambar dengan menangkap cahaya melalui lensa adalah …", options: ["Kamera", "Kompas", "Termos", "Barometer"], answer: 0, explanation: "Kamera memanfaatkan cahaya dan lensa untuk membentuk gambar pada sensor.", check: "Pikirkan alat yang digunakan untuk mengambil foto." },
+      { subject: "Cahaya", prompt: "Sebuah kotak berlubang hanya menampilkan gambar lilin saat lubang kecilnya menghadap nyala lilin. Hal ini terjadi karena cahaya …", options: ["Merambat lurus", "Dihasilkan oleh lubang", "Merambat hanya di ruang gelap", "Bergerak mengikuti bentuk kotak"], answer: 0, explanation: "Sinar dari lilin mencapai lubang kecil melalui lintasan lurus.", check: "Jika lubang digeser dari jalur sinar, gambar tidak lagi terlihat jelas." },
+      { subject: "Bunyi", prompt: "Bel sekolah terdengar oleh murid yang berada di lorong karena bunyi merambat melalui …", options: ["Udara", "Ruang hampa", "Cahaya", "Bayangan"], answer: 0, explanation: "Bunyi memerlukan zat perantara; di lorong, bunyi merambat melalui udara.", check: "Bunyi dapat merambat dalam gas, cairan, dan benda padat, tetapi tidak dalam ruang hampa." },
+      { subject: "Bunyi", prompt: "Dua senar dipetik dengan jumlah getaran berbeda setiap detik. Senar yang bergetar lebih cepat menghasilkan nada yang …", options: ["Lebih tinggi", "Lebih rendah", "Selalu lebih pelan", "Tidak terdengar"], answer: 0, explanation: "Frekuensi getaran yang lebih besar menghasilkan nada yang lebih tinggi.", check: "Tinggi-rendah nada berkaitan dengan frekuensi, bukan keras-lemahnya bunyi." },
+      { subject: "Bunyi", prompt: "Saat suara radio diperbesar, perubahan yang paling langsung terdengar adalah …", options: ["Bunyi menjadi lebih keras", "Nada selalu menjadi lebih tinggi", "Bunyi merambat tanpa medium", "Sumber bunyi berhenti bergetar"], answer: 0, explanation: "Pengaturan volume mengubah kuat-lemahnya bunyi yang terdengar.", check: "Keras atau lemah bunyi berkaitan dengan intensitas bunyi." },
+      { subject: "Bunyi", prompt: "Kulit drum bergerak cepat setelah dipukul. Gerakan kulit drum itu disebut …", options: ["Getaran", "Pembiasan", "Pemuaian", "Pengembunan"], answer: 0, explanation: "Getaran pada kulit drum menjadi sumber bunyi.", check: "Sentuh perlahan kulit drum setelah dipukul untuk merasakan gerak bolak-baliknya." },
+      { subject: "Bunyi", prompt: "Agar telinga tetap sehat saat memakai penyuara telinga, sebaiknya …", options: ["Gunakan volume sedang dan batasi waktunya", "Atur volume setinggi mungkin", "Dengarkan tanpa jeda sepanjang hari", "Dekatkan pengeras suara ke telinga"], answer: 0, explanation: "Bunyi terlalu keras atau paparan terlalu lama dapat merusak pendengaran.", check: "Kurangi volume dan beri telinga waktu beristirahat." }
+    ];
+
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>
