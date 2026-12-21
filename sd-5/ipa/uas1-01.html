@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan interaktif 10 soal IPA untuk siswa SD Kelas 5 semester 1.">
+  <title>IPA UAS Semester 1 (uas1-01) - SD Kelas 5</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+
+    <header class="hero card">
+      <div class="hero-topline">
+        <p><strong>SD Kelas 5 • IPA • uas1-01</strong></p>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan IPA Kelas 5 SD — UAS Semester 1</h1>
+      <p class="intro">Paket ini berisi 10 soal pilihan ganda tentang cahaya dan bunyi, ekosistem, magnet dan listrik, serta Bumi dan lingkungan.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Cahaya &amp; Bunyi</span>
+        <span class="chip">Ekosistem</span>
+        <span class="chip">Magnet &amp; Listrik</span>
+        <span class="chip">Bumi</span>
+      </div>
+      <p class="instructions">Pilih satu jawaban pada setiap soal, lalu tekan <strong>Periksa Jawaban</strong>.</p>
+    </header>
+
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>10 soal · Pilihan ganda tunggal</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row">
+        <div id="score" class="score"></div>
+        <div id="score-note" class="score-note"></div>
+      </div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+
+    <footer>
+      <p>Gunakan bukti dan hubungan antar-materi untuk memilih jawaban.</p>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [
+      {
+        subject: "Cahaya",
+        prompt: "Sebuah sinar berpindah dari satu titik ke titik lain melalui lubang yang lurus. Pernyataan yang paling tepat adalah …",
+        options: ["Cahaya dapat merambat melengkung", "Cahaya merambat lurus", "Cahaya berhenti di semua benda", "Cahaya selalu menyerap medium"],
+        answer: 1,
+        explanation: "Dalam medium yang seragam, cahaya merambat lurus. Hal ini dapat diamati dari bayangan yang terbentuk di belakang benda yang menghalangi cahaya.",
+        check: "Bayangkan cahaya dari senter melewati lubang pada tiga karton yang sejajar. Cahaya tampak hanya jika lubang-lubang tersebut membentuk garis lurus."
+      },
+      {
+        subject: "Cahaya",
+        prompt: "Ketika cahaya mengenai permukaan cermin datar dan kembali ke arah semula, peristiwa itu disebut …",
+        options: ["Pembiasan", "Pemantulan", "Penguapan", "Penyerapan"],
+        answer: 1,
+        explanation: "Cahaya yang kembali setelah mengenai permukaan benda mengalami pemantulan.",
+        check: "Ciri utama pemantulan adalah cahaya yang datang dari satu arah berubah arah ketika mengenai permukaan."
+      },
+      {
+        subject: "Bunyi",
+        prompt: "Bunyi lonceng dapat terdengar karena lonceng yang dipukul mengalami …",
+        options: ["Pencairan", "Getaran", "Pembiasan cahaya", "Penguapan"],
+        answer: 1,
+        explanation: "Benda yang dipukul bergetar dan getaran tersebut diteruskan oleh udara sampai telinga.",
+        check: "Sentuh permukaan lonceng kecil saat dibunyikan. Getaran yang terasa menunjukkan sumber bunyi sedang bergetar."
+      },
+      {
+        subject: "Ekosistem",
+        prompt: "Pada suatu ekosistem, organisme yang mengubah energi Matahari menjadi makanan disebut …",
+        options: ["Pengurai", "Konsumen tingkat dua", "Produsen", "Karnivora"],
+        answer: 2,
+        explanation: "Tumbuhan hijau berperan sebagai produsen karena membuat makanan melalui fotosintesis.",
+        check: "Produsen biasanya berupa tumbuhan hijau. Mereka berada pada awal rantai makanan."
+      },
+      {
+        subject: "Ekosistem",
+        prompt: "Dalam rantai makanan, tikus yang memakan biji termasuk …",
+        options: ["Produsen", "Konsumen tingkat I", "Pengurai", "Benda tak hidup"],
+        answer: 1,
+        explanation: "Tikus memakan tumbuhan sebagai sumber makanan, sehingga tikus termasuk konsumen tingkat I.",
+        check: "Ikuti aliran energi: biji tumbuhan → tikus. Konsumen tingkat I memakan produsen."
+      },
+      {
+        subject: "Ekosistem",
+        prompt: "Jaring-jaring makanan lebih mampu menjaga keseimbangan ekosistem karena …",
+        options: ["Setiap hewan hanya memiliki satu makanan", "Organisme memiliki beberapa hubungan makan dan dimakan", "Tidak ada hewan pemangsa", "Tumbuhan berhenti menjadi produsen"],
+        answer: 1,
+        explanation: "Jaring-jaring makanan memiliki banyak rantai yang saling terhubung sehingga gangguan pada satu hubungan belum tentu menghentikan seluruh aliran energi.",
+        check: "Bandingkan satu rantai tunggal dengan beberapa rantai terhubung: jaring-jaring memberikan pilihan hubungan makanan yang lebih banyak."
+      },
+      {
+        subject: "Magnet",
+        prompt: "Dua kutub magnet yang berlainan didekatkan. Kedua kutub tersebut akan …",
+        options: ["Saling menjauh", "Saling tarik-menarik", "Menjadi netral", "Berubah menjadi kutub baru"],
+        answer: 1,
+        explanation: "Kutub magnet yang berbeda jenis akan saling tarik-menarik.",
+        check: "Uji pasangan utara-selatan: kutub berlawanan menarik, sedangkan kutub sejenis menolak."
+      },
+      {
+        subject: "Listrik",
+        prompt: "Aliran muatan listrik dalam rangkaian disebut …",
+        options: ["Arus listrik", "Energi bunyi", "Getaran", "Kalor benda"],
+        answer: 0,
+        explanation: "Gerak terarah muatan listrik melalui penghantar disebut arus listrik.",
+        check: "Sebutkan satuan arus, yaitu ampere, yang diukur dengan alat ampere meter."
+      },
+      {
+        subject: "Bumi",
+        prompt: "Bentuk permukaan Bumi dapat berubah lambat atau cepat. Contoh perubahan cepat adalah …",
+        options: ["Proses pelapukan batu", "Gempa bumi dan letusan gunung api", "Pembentukan tanah oleh humus", "Pertumbuhan akar tumbuhan"],
+        answer: 1,
+        explanation: "Gempa dan letusan gunung api dapat mengubah permukaan Bumi secara tiba-tiba.",
+        check: "Gempa dapat menimbulkan retakan dan runtuhan dalam waktu singkat, sedangkan pelapukan umumnya memerlukan waktu lebih lama."
+      },
+      {
+        subject: "Bumi",
+        prompt: "Lapisan udara yang paling dekat dengan permukaan Bumi dan tempat terjadinya cuaca adalah …",
+        options: ["Stratosfer", "Troposfer", "Mesosfer", "Eksosfer"],
+        answer: 1,
+        explanation: "Troposfer adalah lapisan atmosfer paling bawah tempat berlangsungnya sebagian besar fenomena cuaca.",
+        check: "Gunakan urutan lapisan: troposfer berada paling dekat, dilanjutkan stratosfer, mesosfer, termosfer, dan eksosfer."
+      }
+    ];
+
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

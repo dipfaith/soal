@@ -143,6 +143,18 @@
       questionCount: 20
     },
     {
+      id: 'sd-5-ipa-uas1-01',
+      quizName: 'uas1-01',
+      name: 'UAS Semester 1',
+      icon: '🔬',
+      description: '10 soal orisinal IPA SD Kelas 5 tentang cahaya, bunyi, ekosistem, magnet, listrik, dan Bumi',
+      subject: 'ipa',
+      href: 'sd-5/ipa/uas1-01.html',
+      difficulty: 100,
+      level: 'sd-5',
+      questionCount: 10
+    },
+    {
       id: 'smp-7-ipa-uas1-01',
       quizName: 'uas1-01',
       name: 'UAS Semester 1',
