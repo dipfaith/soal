@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan interaktif Matematika kelas 2 SD dengan 10 soal orisinal.">
+  <title>Matematika UAS 2 Set 4 (uas2-05) — SD Kelas 2</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero card">
+      <div class="hero-topline"><p><strong>SD Kelas 2 • Matematika • uas2-05</strong></p><div class="quiz-timer">⏱ <span id="quiz-timer">00:00</span></div></div>
+      <h1>Latihan Matematika Kelas 2 SD — UAS 2 Set 4</h1>
+      <p class="intro">Paket 10 soal pilihan ganda. Kerjakan semua soal, lalu pilih <strong>Periksa Jawaban</strong>.</p>
+      <div class="chips"><span class="chip">Perkalian dan pembagian</span><span class="chip">Jam dan kalender</span><span class="chip">Pecahan sederhana</span><span class="chip">Bangun datar</span><span class="chip">Ukuran panjang dan kapasitas</span></div>
+      <p class="instructions">Pilih satu jawaban pada setiap soal.</p>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>10 soal · Pilih satu jawaban tiap nomor</p></div>
+      <div id="questions"></div>
+      <div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" hidden>
+      <h2>Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div><p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      {"subject":"Perkalian dan pembagian","q":"Tujuh kantong masing-masing berisi 9 kelereng. Setelah 15 kelereng diberikan kepada teman, berapa kelereng yang tersisa?","o":["48","49","42"],"a":0,"e":"Jumlah awal adalah 7 × 9 = 63. Setelah 15 diberikan, sisanya 63 - 15 = 48.","p":"Kalikan banyak kantong dengan isi setiap kantong, lalu kurangi 15."},
+      {"subject":"Perkalian dan pembagian","q":"Sebanyak 84 kartu dibagikan sama rata kepada 7 anak. Berapa kartu yang diterima setiap anak?","o":["11","12","14"],"a":1,"e":"84 dibagi 7 sama dengan 12, karena 7 × 12 = 84.","p":"Gunakan perkalian untuk memeriksa hasil pembagian."},
+      {"subject":"Jam dan kalender","q":"Sebuah kelas mulai pukul 09.25 dan berlangsung selama 1 jam 35 menit. Pukul berapa kelas selesai?","o":["10.50","10.55","11.00"],"a":2,"e":"Dari 09.25 ditambah 35 menit menjadi 10.00, lalu ditambah 1 jam menjadi 11.00.","p":"Tambahkan menit hingga jam berikutnya, kemudian tambahkan sisa waktunya."},
+      {"subject":"Jam dan kalender","q":"Jika hari ini Senin, hari apakah 17 hari lagi?","o":["Kamis","Rabu","Jumat"],"a":0,"e":"Empat belas hari adalah dua minggu dan kembali ke Senin. Tiga hari berikutnya adalah Kamis.","p":"Pisahkan 17 hari menjadi 14 hari dan 3 hari."},
+      {"subject":"Pecahan sederhana","q":"Lima bagian sama besar membentuk satu kelompok berisi 30 kancing. Berapa kancing yang mewakili 2/5 dari kelompok itu?","o":["10","15","12"],"a":2,"e":"Satu per lima dari 30 adalah 6. Dua per lima berarti 2 × 6 = 12.","p":"Bagi 30 menjadi 5 bagian sama besar, lalu ambil 2 bagian."},
+      {"subject":"Pecahan sederhana","q":"Pita A sepanjang 3/8 meter dan pita B sepanjang 6/8 meter. Pita mana yang lebih panjang?","o":["Pita A","Pita B","Keduanya sama panjang"],"a":1,"e":"Penyebutnya sama, dan 6/8 lebih besar daripada 3/8.","p":"Jika penyebut sama, bandingkan pembilangnya."},
+      {"subject":"Bangun datar","q":"Sebuah persegi memiliki panjang sisi 7 cm. Berapa kelilingnya?","o":["21 cm","49 cm","28 cm"],"a":2,"e":"Persegi memiliki empat sisi sama panjang, jadi kelilingnya 4 × 7 = 28 cm.","p":"Jumlahkan panjang keempat sisinya."},
+      {"subject":"Bangun datar","q":"Kebun berbentuk persegi panjang memiliki panjang 9 m dan lebar 4 m. Berapa keliling kebun?","o":["26 m","13 m","36 m"],"a":0,"e":"Kelilingnya adalah 9 + 4 + 9 + 4 = 26 m.","p":"Tambahkan panjang dan lebar dua kali."},
+      {"subject":"Ukuran panjang dan kapasitas","q":"Panjang seutas tali 3 m 45 cm. Jika potongan sepanjang 280 cm digunakan, berapa sentimeter tali yang tersisa?","o":["70 cm","65 cm","55 cm"],"a":1,"e":"3 m 45 cm = 345 cm. Sisa tali adalah 345 - 280 = 65 cm.","p":"Ubah seluruh panjang menjadi sentimeter sebelum mengurangkan."},
+      {"subject":"Ukuran panjang dan kapasitas","q":"Sebanyak 3 liter jus dituangkan sama banyak ke dalam 6 gelas. Berapa mililiter jus di setiap gelas?","o":["300 mL","500 mL","600 mL"],"a":1,"e":"3 liter = 3.000 mL. Jika dibagi ke 6 gelas, setiap gelas berisi 3.000 ÷ 6 = 500 mL.","p":"Ubah liter menjadi mililiter, lalu bagi dengan jumlah gelas."}
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

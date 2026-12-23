@@ -68,7 +68,7 @@ Jika input berupa materi pembelajaran:
 1. Tentukan apakah sumber adalah latihan soal atau materi pembelajaran. Jika URL dan lampiran berbeda jenis, prioritas URL tetap utama; gunakan lampiran hanya sebagai fallback atau penambah konteks yang tidak bertentangan.
 2. Buat soal mandiri dari kompetensi yang relevan. Selalu tinjau kebenaran fakta, kunci, perhitungan, opsi, dan penjelasan.
 3. Untuk tingkat kesulitan `100`, targetkan standar jenjang. `30`–`99` lebih mudah/dasar, `101`–`199` lebih menantang, dan `200` mendekati olimpiade internasional.
-4. Maksimum 30 soal per halaman. Jika pengguna menetapkan batas yang lebih kecil per sesi/set/halaman, gunakan batas tersebut. Jika total melampaui batas efektif, hitung `k = ceil(total / batas)` dan bagi merata (selisih maksimal satu soal).
+4. Maksimum 20 soal per halaman. Jika pengguna menetapkan batas yang lebih kecil per sesi/set/halaman, gunakan batas tersebut. Jika total melampaui batas efektif, hitung `k = ceil(total / batas)` dan bagi merata (selisih maksimal satu soal).
 5. Nama file bagian: `latihan-01.html` untuk satu bagian; `latihan-01a.html`, `latihan-01b.html`, dan seterusnya jika dibagi.
 6. Folder: `<Level>/<Mata pelajaran sanitized>/<nama soal>.html`.
 7. Sanitasi segmen folder/nama; jangan gunakan `..`, path absolut, atau pemisah direktori dari input.
@@ -84,6 +84,9 @@ Jika input berupa materi pembelajaran:
 - Isian/uraian menggunakan format teks yang didukung engine; berikan kunci/rubrik dan jawaban yang dapat diterima.
 - Jika input meminta lebih dari satu pilihan, jangan mewakilinya sebagai pilihan tunggal atau menggabungkannya menjadi satu pilihan teks.
 - Jangan menganggap pencocokan teks bebas sepenuhnya otomatis untuk esai; berikan kriteria/rubrik yang jelas.
+- Acak posisi pilihan ganda saat data soal dibuat dan periksa ulang bahwa indeks `a`/`answer` mengikuti teks kunci setelah pengacakan.
+- Jangan menyimpan seluruh kunci pada posisi yang sama (misalnya selalu opsi A); distribusikan kunci secara wajar di antara semua opsi.
+- Engine bersama `assets/quiz.js` juga mengacak ulang opsi pilihan ganda saat halaman dimuat dan saat latihan diulang, sambil memperbarui indeks kunci secara otomatis.
 
 ## Audit orisinalitas
 
@@ -95,7 +98,7 @@ Jika input berupa materi pembelajaran:
 ## Verifikasi sebelum selesai
 
 - Pastikan jumlah soal, komposisi format, jumlah topik/proporsi, nama file, dan kartu katalog konsisten.
-- Maksimum 30 soal per file dan pembagian bagian merata.
+- Maksimum 20 soal per file dan pembagian bagian merata.
 - Pilihan ganda tunggal tepat satu kunci; multi-pilih memiliki semua kunci yang benar dan tidak ada kunci palsu.
 - Semua pertanyaan memiliki `subject`.
 - Hitung ulang soal, jawaban, opsi, dan pembahasan.
