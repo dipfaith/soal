@@ -71,6 +71,18 @@
       questionCount: 10
     },
     {
+      id: 'sd-2-matematika-uas2-05',
+      quizName: 'uas2-05',
+      name: 'UAS Semester 2 Set 4',
+      icon: '🧮',
+      description: '10 soal orisinal Matematika SD Kelas 2, tingkat kesulitan 100',
+      subject: 'matematika',
+      href: 'sd-2/matematika/uas2-05.html',
+      difficulty: 100,
+      level: 'sd-2',
+      questionCount: 10
+    },
+    {
       id: 'sd-5-matematika-uas1-01a',
       quizName: 'uas1-01a',
       name: 'UAS Semester 1 (Bagian A)',

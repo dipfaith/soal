@@ -39,4 +39,4 @@ Jika URL tidak disediakan atau tidak memadai, skill membaca file/gambar yang dil
 Contoh prompt:
 > Gunakan skill `buat-soal` untuk level `smp-7`, mata pelajaran `IPA`, nama soal `kalor-01`, URL `https://contoh.id/materi-kalor`, tingkat kesulitan `110`, dan jumlah soal `15`.
 
-Skill akan membuat soal baru berdasarkan tujuan pembelajaran, membagi paket secara merata jika lebih dari 30 soal per halaman, membuat file HTML dari `assets/template.html`, mendaftarkan paket ke `questions.js`, dan memeriksa akurasi serta kemiripan dengan sumber yang dapat diakses.
+Skill akan membuat soal baru berdasarkan tujuan pembelajaran, membagi paket secara merata jika lebih dari 20 soal per halaman, membuat file HTML dari `assets/template.html`, mendaftarkan paket ke `questions.js`, dan memeriksa akurasi serta kemiripan dengan sumber yang dapat diakses.

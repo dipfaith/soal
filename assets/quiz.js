@@ -18,6 +18,45 @@
       .replace(/\s+/g,' ')
       .trim();
   }
+  function randomizeChoices(items){
+    return items.map(function(item){
+      var copy=Object.assign({},item);
+      var sourceOptions=item.o||item.options;
+      var type=item.type||(sourceOptions&&sourceOptions.length?'mc':'text');
+      if(!sourceOptions||!sourceOptions.length||
+          (type!=='mc'&&type!=='multiple-choice'&&
+           type!=='mc-multi'&&type!=='multiple-answer'&&
+           type!=='multi-select')){
+        return copy;
+      }
+      var indexed=sourceOptions.map(function(text,index){return {text:text,index:index};});
+      for(var i=indexed.length-1;i>0;i--){
+        var j=Math.floor(Math.random()*(i+1));
+        var swap=indexed[i];
+        indexed[i]=indexed[j];
+        indexed[j]=swap;
+      }
+      var remap={};
+      var randomized=indexed.map(function(entry,index){
+        remap[entry.index]=index;
+        return entry.text;
+      });
+      if(item.o)copy.o=randomized;
+      if(item.options)copy.options=randomized;
+      var answer=item.a!==undefined?item.a:item.answer;
+      if(type==='mc'||type==='multiple-choice'){
+        var newAnswer=remap[answer];
+        if(item.a!==undefined)copy.a=newAnswer;
+        if(item.answer!==undefined)copy.answer=newAnswer;
+      }else{
+        var answers=Array.isArray(answer)?answer:[];
+        var newAnswers=answers.map(function(value){return remap[value];}).sort(function(a,b){return a-b;});
+        if(item.a!==undefined)copy.a=newAnswers;
+        if(item.answer!==undefined)copy.answer=newAnswers;
+      }
+      return copy;
+    });
+  }
   function formatDuration(seconds){
     return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
   }
@@ -101,7 +140,8 @@
   };
   global.SOAL_QUIZ={
     init:function(config){
-      var questions=config.questions;
+      var sourceQuestions=config.questions;
+      var questions=randomizeChoices(sourceQuestions);
       var form=document.getElementById(config.formId||'quiz');
       var container=document.getElementById(config.questionsId||'questions');
       var results=document.getElementById(config.resultsId||'results');
@@ -135,43 +175,47 @@
         return finalSeconds;
       }
       startTimer();
-      questions.forEach(function(item,i){
-        var prompt=item.q||item.prompt;
-        var options=item.o||item.options||[];
-        var type=item.type||(options.length?'mc':'text');
-        var field=document.createElement('fieldset');
-        field.className='question card';
-        var legend=document.createElement('legend');
-        legend.innerHTML='<span class="question-number">'+(i+1)+'</span>'+
-          (item.subject?'<span class="subject">'+item.subject+'</span>':'')+
-          '<span class="question-text">'+prompt+'</span>';
-        field.appendChild(legend);
-        if(type==='mc'||type==='multiple-choice'){
-          options.forEach(function(text,j){
-            var label=document.createElement('label');
-            label.className='option';
-            label.innerHTML='<input type="radio" name="q'+i+'" value="'+j+'" required aria-label="Pilihan '+String.fromCharCode(65+j)+'"> <span><strong>'+String.fromCharCode(65+j)+'.</strong> '+text+'</span>';
-            field.appendChild(label);
-          });
-        }else if(type==='mc-multi'||type==='multiple-answer'||type==='multi-select'){
-          options.forEach(function(text,j){
-            var label=document.createElement('label');
-            label.className='option';
-            label.innerHTML='<input type="checkbox" name="q'+i+'" value="'+j+'" aria-label="Pilihan '+String.fromCharCode(65+j)+'"> <span><strong>'+String.fromCharCode(65+j)+'.</strong> '+text+'</span>';
-            field.appendChild(label);
-          });
-        }else{
-          var input=document.createElement('input');
-          input.className='answer-input';
-          input.type='text';
-          input.name='q'+i;
-          input.required=true;
-          input.autocomplete='off';
-          input.setAttribute('aria-label','Jawaban soal '+(i+1));
-          field.appendChild(input);
-        }
-        container.appendChild(field);
-      });
+      function renderQuestions(){
+        container.innerHTML='';
+        questions.forEach(function(item,i){
+          var prompt=item.q||item.prompt;
+          var options=item.o||item.options||[];
+          var type=item.type||(options.length?'mc':'text');
+          var field=document.createElement('fieldset');
+          field.className='question card';
+          var legend=document.createElement('legend');
+          legend.innerHTML='<span class="question-number">'+(i+1)+'</span>'+
+            (item.subject?'<span class="subject">'+item.subject+'</span>':'')+
+            '<span class="question-text">'+prompt+'</span>';
+          field.appendChild(legend);
+          if(type==='mc'||type==='multiple-choice'){
+            options.forEach(function(text,j){
+              var label=document.createElement('label');
+              label.className='option';
+              label.innerHTML='<input type="radio" name="q'+i+'" value="'+j+'" required aria-label="Pilihan '+String.fromCharCode(65+j)+'"> <span><strong>'+String.fromCharCode(65+j)+'.</strong> '+text+'</span>';
+              field.appendChild(label);
+            });
+          }else if(type==='mc-multi'||type==='multiple-answer'||type==='multi-select'){
+            options.forEach(function(text,j){
+              var label=document.createElement('label');
+              label.className='option';
+              label.innerHTML='<input type="checkbox" name="q'+i+'" value="'+j+'" aria-label="Pilihan '+String.fromCharCode(65+j)+'"> <span><strong>'+String.fromCharCode(65+j)+'.</strong> '+text+'</span>';
+              field.appendChild(label);
+            });
+          }else{
+            var input=document.createElement('input');
+            input.className='answer-input';
+            input.type='text';
+            input.name='q'+i;
+            input.required=true;
+            input.autocomplete='off';
+            input.setAttribute('aria-label','Jawaban soal '+(i+1));
+            field.appendChild(input);
+          }
+          container.appendChild(field);
+        });
+      }
+      renderQuestions();
       form.addEventListener('submit',function(event){
         event.preventDefault();
         var missing=[];
@@ -254,6 +298,8 @@
       if(reset){
         reset.addEventListener('click',function(){
           form.reset();
+          questions=randomizeChoices(sourceQuestions);
+          renderQuestions();
           notice.textContent='';
           results.hidden=true;
           reviews.innerHTML='';
