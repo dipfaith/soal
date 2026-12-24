@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan orisinal Bahasa Inggris SD Kelas 2, UAS Semester 1, Bagian B.">
+  <title>Bahasa Inggris UAS 1 Bagian B — SD Kelas 2</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero card"><div class="hero-topline"><p><strong>SD Kelas 2 • Bahasa Inggris • uas1-01b</strong></p><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div><h1>Bahasa Inggris Kelas 2 — UAS 1 (Bagian B)</h1><p class="intro">Paket 13 soal pilihan ganda orisinal. Pilih satu jawaban untuk setiap soal.</p><div class="chips"><span class="chip">Hewan</span><span class="chip">Makanan</span><span class="chip">Minuman</span><span class="chip">Benda</span></div></header>
+    <form id="quiz" novalidate><div class="section-heading"><h2>Soal latihan</h2><p>13 soal · Pilih satu jawaban tiap nomor</p></div><div id="questions"></div><div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div></form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden><h2 id="results-heading">Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div><p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div></section>
+    <footer><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      {subject:"Animals",prompt:"An animal that says “meow” is a ...",options:["dog","cat","duck","cow"],answer:1,explanation:"A cat says meow.",check:"Think of the animal associated with meowing."},
+      {subject:"Animals",prompt:"A dog can ...",options:["bark","meow","moo","quack"],answer:0,explanation:"Dogs commonly bark.",check:"Choose the dog's sound."},
+      {subject:"Animals",prompt:"Which animal has a trunk?",options:["Elephant","Rabbit","Tiger","Chicken"],answer:0,explanation:"An elephant has a trunk.",check:"Name the animal with a long trunk."},
+      {subject:"Animals",prompt:"A bird can usually ...",options:["fly","swim underground","climb trees only","bark"],answer:0,explanation:"Many birds can fly.",check:"Choose a common ability of birds."},
+      {subject:"Food",prompt:"The English word for “nasi” is ...",options:["bread","rice","fish","cake"],answer:1,explanation:"Rice is the English word for nasi.",check:"Match the Indonesian word."},
+      {subject:"Food",prompt:"We eat a slice of bread. “Bread” is a kind of ...",options:["drink","food","color","animal"],answer:1,explanation:"Bread is food.",check:"Classify the word."},
+      {subject:"Food",prompt:"Which food is usually sweet?",options:["Candy","Salt","Pepper","Soup"],answer:0,explanation:"Candy is usually sweet.",check:"Choose the sweet food."},
+      {subject:"Drinks",prompt:"We need to drink clean ...",options:["water","rice","chair","sand"],answer:0,explanation:"We drink water.",check:"Choose something we drink."},
+      {subject:"Drinks",prompt:"Milk is a kind of ...",options:["fruit","drink","book","color"],answer:1,explanation:"Milk is a drink.",check:"Classify milk."},
+      {subject:"Objects",prompt:"We use this to write.",options:["Pencil","Table","Shoe","Ball"],answer:0,explanation:"A pencil is used for writing.",check:"Choose a writing tool."},
+      {subject:"Objects",prompt:"Which one is a school bag?",options:["Bag","Plate","Glass","Cup"],answer:0,explanation:"A bag carries school items.",check:"Choose the carrying object."},
+      {subject:"Objects",prompt:"We sit on a ...",options:["chair","pencil","window","ruler"],answer:0,explanation:"A chair is for sitting.",check:"Choose furniture used for sitting."},
+      {subject:"School",prompt:"The English word for “penggaris” is ...",options:["ruler","eraser","bag","book"],answer:0,explanation:"A ruler is penggaris.",check:"Match the school object."}
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

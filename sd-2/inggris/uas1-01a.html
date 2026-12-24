@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan orisinal Bahasa Inggris SD Kelas 2, UAS Semester 1, Bagian A.">
+  <title>Bahasa Inggris UAS 1 Bagian A — SD Kelas 2</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero card">
+      <div class="hero-topline"><p><strong>SD Kelas 2 • Bahasa Inggris • uas1-01a</strong></p><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div>
+      <h1>Bahasa Inggris Kelas 2 — UAS 1 (Bagian A)</h1>
+      <p class="intro">Paket 14 soal pilihan ganda orisinal. Pilih satu jawaban untuk setiap soal.</p>
+      <div class="chips"><span class="chip">Salam</span><span class="chip">Angka</span><span class="chip">Warna</span><span class="chip">Perkenalan</span></div>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>14 soal · Pilih satu jawaban tiap nomor</p></div>
+      <div id="questions"></div>
+      <div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden><h2 id="results-heading">Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div><p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div></section>
+    <footer><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      {subject:"Greetings",prompt:"Which phrase means “selamat pagi”?",options:["Good evening","Good morning","Good night","Goodbye"],answer:1,explanation:"“Good morning” means selamat pagi.",check:"Use the greeting for the morning."},
+      {subject:"Greetings",prompt:"A friend says “Hello” to you. The best reply is ...",options:["Hello","No","Open","Stop"],answer:0,explanation:"Hello is a common friendly greeting.",check:"Choose another greeting."},
+      {subject:"Courtesy",prompt:"Which phrase means “terima kasih”?",options:["Sorry","Please","Thank you","Welcome"],answer:2,explanation:"“Thank you” means terima kasih.",check:"Think of a phrase for gratitude."},
+      {subject:"Courtesy",prompt:"Someone asks “How are you?”. A suitable answer is ...",options:["I am fine","My name blue","Open the door","It is Tuesday"],answer:0,explanation:"“I am fine” is a suitable answer.",check:"Choose an answer about your condition."},
+      {subject:"Numbers",prompt:"The number 6 is called ...",options:["four","five","six","seven"],answer:2,explanation:"6 is written as “six” in English.",check:"Say the number aloud."},
+      {subject:"Numbers",prompt:"Which number comes after nine?",options:["Eight","Ten","Seven","Twelve"],answer:1,explanation:"The number after nine is ten.",check:"Count from eight."},
+      {subject:"Numbers",prompt:"There are 3 apples. Which number is 3?",options:["three","thirteen","thirty","tree"],answer:0,explanation:"3 is “three”.",check:"Match the digit with its word."},
+      {subject:"Colors",prompt:"The sky is usually ...",options:["yellow","blue","purple","pink"],answer:1,explanation:"The sky is usually blue.",check:"Name the usual color of the sky."},
+      {subject:"Colors",prompt:"A ripe banana is usually ...",options:["yellow","green","red","brown"],answer:0,explanation:"A ripe banana is usually yellow.",check:"Think of a banana's color."},
+      {subject:"Colors",prompt:"Grass is commonly ...",options:["white","green","orange","black"],answer:1,explanation:"Grass is commonly green.",check:"Name the common color of grass."},
+      {subject:"Introduction",prompt:"You want to ask someone's name. What do you say?",options:["How are you?","What is your name?","Where is it?","What time is it?"],answer:1,explanation:"“What is your name?” asks for someone's name.",check:"Choose the question for a name."},
+      {subject:"Introduction",prompt:"When asked “My name is Danu”, Danu is telling his ...",options:["age","name","food","house"],answer:1,explanation:"Danu is introducing his name.",check:"Identify what was introduced."},
+      {subject:"Family",prompt:"Your father's father is your ...",options:["uncle","grandfather","brother","cousin"],answer:1,explanation:"Your father's father is your grandfather.",check:"Think of the older family member."},
+      {subject:"Family",prompt:"Which word means “mother”?",options:["Sister","Mother","Father","Brother"],answer:1,explanation:"The word “mother” means ibu.",check:"Choose the English word for ibu."}
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

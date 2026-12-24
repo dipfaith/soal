@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan orisinal Bahasa Inggris SD Kelas 2, UAS Semester 1, Bagian C.">
+  <title>Bahasa Inggris UAS 1 Bagian C — SD Kelas 2</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero card"><div class="hero-topline"><p><strong>SD Kelas 2 • Bahasa Inggris • uas1-01c</strong></p><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div><h1>Bahasa Inggris Kelas 2 — UAS 1 (Bagian C)</h1><p class="intro">Paket 13 soal pilihan ganda orisinal. Pilih satu jawaban untuk setiap soal.</p><div class="chips"><span class="chip">Bagian tubuh</span><span class="chip">Kata kerja dasar</span><span class="chip">Kalimat sederhana</span></div></header>
+    <form id="quiz" novalidate><div class="section-heading"><h2>Soal latihan</h2><p>13 soal · Pilih satu jawaban tiap nomor</p></div><div id="questions"></div><div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div></form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden><h2 id="results-heading">Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div><p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div></section>
+    <footer><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      {subject:"Body parts",prompt:"We use our eyes to ...",options:["hear","see","taste","walk"],answer:1,explanation:"Eyes are used to see.",check:"Choose the action done with eyes."},
+      {subject:"Body parts",prompt:"We use our ears to ...",options:["smell","hear","eat","run"],answer:1,explanation:"Ears are used to hear.",check:"Choose the action done with ears."},
+      {subject:"Body parts",prompt:"The English word for “tangan” is ...",options:["head","hand","foot","nose"],answer:1,explanation:"Tangan is hand.",check:"Match the Indonesian word."},
+      {subject:"Body parts",prompt:"We use our legs to ...",options:["walk","read","sing","smell"],answer:0,explanation:"Legs are used for walking.",check:"Choose an action done with legs."},
+      {subject:"Actions",prompt:"What does “run” mean?",options:["berlari","menulis","makan","tidur"],answer:0,explanation:"Run means berlari.",check:"Translate the action."},
+      {subject:"Actions",prompt:"A child is eating. The action is ...",options:["sleep","eat","read","jump"],answer:1,explanation:"Eating is the action shown.",check:"Choose the action from the sentence."},
+      {subject:"Actions",prompt:"The correct word for “menulis” is ...",options:["write","sing","dance","cook"],answer:0,explanation:"Menulis is write.",check:"Translate menulis."},
+      {subject:"Simple sentences",prompt:"Complete: I ___ a book.",options:["read","reads","reading","red"],answer:0,explanation:"I read a book is a correct simple sentence.",check:"Choose the base verb after I."},
+      {subject:"Simple sentences",prompt:"Complete: She ___ in the room.",options:["is","are","am","be"],answer:0,explanation:"She uses is.",check:"Choose the correct form of be for she."},
+      {subject:"Simple sentences",prompt:"Which sentence tells an action?",options:["The boy runs.","The boy blue.","A red is.","In the she."],answer:0,explanation:"The boy runs is a complete action sentence.",check:"Look for subject and verb."},
+      {subject:"Simple sentences",prompt:"Choose the correct sentence.",options:["I am student.","I am a student.","I student am.","Student I am."],answer:1,explanation:"I am a student is grammatically complete.",check:"Check the correct word order."},
+      {subject:"Commands",prompt:"What does “Open your book” mean?",options:["Buka bukumu","Tutup bukumu","Letakkan bukumu","Baca bukumu"],answer:0,explanation:"Open means buka.",check:"Translate the command."},
+      {subject:"Commands",prompt:"The teacher says “Listen!”. You should ...",options:["pay attention","sleep","leave","draw"],answer:0,explanation:"Listen means pay attention.",check:"Choose the response to listen."}
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>
