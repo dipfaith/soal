@@ -191,6 +191,42 @@
       questionCount: 20
     },
     {
+      id: 'sd-5-inggris-uas2-01a',
+      quizName: 'uas2-01a',
+      name: 'UAS Semester 2 (Bagian A)',
+      icon: '🗣️',
+      description: '14 soal orisinal Bahasa Inggris SD Kelas 5',
+      subject: 'inggris',
+      href: 'sd-5/inggris/uas2-01a.html',
+      difficulty: 100,
+      level: 'sd-5',
+      questionCount: 14
+    },
+    {
+      id: 'sd-5-inggris-uas2-01b',
+      quizName: 'uas2-01b',
+      name: 'UAS Semester 2 (Bagian B)',
+      icon: '🗣️',
+      description: '13 soal orisinal Bahasa Inggris SD Kelas 5',
+      subject: 'inggris',
+      href: 'sd-5/inggris/uas2-01b.html',
+      difficulty: 100,
+      level: 'sd-5',
+      questionCount: 13
+    },
+    {
+      id: 'sd-5-inggris-uas2-01c',
+      quizName: 'uas2-01c',
+      name: 'UAS Semester 2 (Bagian C)',
+      icon: '🗣️',
+      description: '13 soal orisinal Bahasa Inggris SD Kelas 5',
+      subject: 'inggris',
+      href: 'sd-5/inggris/uas2-01c.html',
+      difficulty: 100,
+      level: 'sd-5',
+      questionCount: 13
+    },
+    {
       id: 'sd-5-ipa-uas1-01',
       quizName: 'uas1-01',
       name: 'UAS Semester 1 (Set 1)',

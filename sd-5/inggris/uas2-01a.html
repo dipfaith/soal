@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan orisinal Bahasa Inggris SD Kelas 5 — UAS 2 Bagian A.">
+  <title>Bahasa Inggris UAS 2 (Bagian A) — SD Kelas 5</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero card">
+      <div class="hero-topline"><p><strong>SD Kelas 5 • Bahasa Inggris • uas2-01a (Bagian A)</strong></p><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div>
+      <h1>Latihan Bahasa Inggris — UAS 2 (Bagian A)</h1>
+      <p class="intro">Bagian A berisi 14 soal pilihan ganda dan isian. Kerjakan semua soal, lalu pilih <strong>Periksa Jawaban</strong>.</p>
+      <div class="chips" aria-label="Topik yang dilatih"><span class="chip">Superlative adjectives</span><span class="chip">Days</span><span class="chip">Dates</span></div>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>14 soal · Pilihan ganda dan isian</p></div>
+      <div id="questions"></div>
+      <div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      {subject:"Superlatives",prompt:"Of three mountains, Mount Everest is the ___.",options:["high","higher","highest","most high"],answer:2,explanation:"Everest is described as the highest of the three.",check:"Use the superlative for one among more than two."},
+      {subject:"Superlatives",prompt:"This is the ___ pencil case among all our bags.",options:["cheapest","cheap","cheaper","more cheap"],answer:0,explanation:"Cheapest is the superlative of cheap.",check:"Use the -est ending for a short adjective."},
+      {subject:"Superlatives",prompt:"The blue whale is one of the ___ animals.",options:["largest","larger","large","most large"],answer:0,explanation:"Largest is the superlative form of large.",check:"A final e is kept when -st is added to large."},
+      {subject:"Superlatives",prompt:"Which form is correct for the adjective “busy”?",options:["busiest","busyest","most busy","more busy"],answer:0,explanation:"For busy, y changes to i before -est.",check:"Change y to i for a consonant + y adjective."},
+      {subject:"Superlatives",prompt:"The cheetah is the ___ land animal.",options:["fastest","fastestly","more fast","most fast"],answer:0,explanation:"Fastest is the superlative of fast.",check:"Short adjectives commonly add -est."},
+      {subject:"Superlatives",prompt:"Which sentence is correct?",options:["Nina is the smarter in our group.","Nina is smartest in our group.","Nina is the smartest in our group.","Nina is most smartest in our group."],answer:2,explanation:"The superlative needs the and smartest.",check:"A short adjective superlative usually uses the ... -est."},
+      {subject:"Superlatives",prompt:"The exam in March was ___ than the exam in January.",options:["easy","easier","easiest","most easy"],answer:1,explanation:"Easier compares two exams.",check:"Two items use the comparative, not the superlative."},
+      {subject:"Days",prompt:"If today is Friday, tomorrow is ___.",options:["Saturday","Thursday","Sunday","Monday"],answer:0,explanation:"Saturday follows Friday.",check:"Say the days in sequence."},
+      {subject:"Days",prompt:"The day immediately before Wednesday is ___.",options:["Tuesday","Thursday","Monday","Friday"],answer:0,explanation:"Tuesday comes before Wednesday.",check:"Move one day backward."},
+      {subject:"Days",prompt:"The school week usually starts on ___ in this calendar.",options:["Monday","Saturday","Sunday","Friday"],answer:0,explanation:"Monday is the usual start of the school week in the listed calendar.",check:"Recall the standard Monday–Friday school week."},
+      {subject:"Dates",prompt:"The eleventh month of the year is ___.",options:["October","November","December","September"],answer:1,explanation:"November is the eleventh month.",check:"Count the months from January."},
+      {subject:"Superlatives",prompt:"Complete: Among the three jars, this one is the ___ (full).",answer:["fullest","the fullest"],explanation:"Fullest is the superlative of full.",check:"Double the final consonant for full: fullest."},
+      {subject:"Comparison",prompt:"Complete: The puppy is ___ than the kitten (small).",answer:["smaller"],explanation:"Smaller compares two animals.",check:"Add -er for a short adjective when comparing two."},
+      {subject:"Dates",prompt:"Complete: The month after April is ___.",answer:["May"],explanation:"May follows April.",check:"Name the next month in calendar order."}
+    ];
+    SOAL_QUIZ.init({questions:questions});
+  </script>
+</body>
+</html>

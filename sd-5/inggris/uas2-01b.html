@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan orisinal Bahasa Inggris SD Kelas 5 — UAS 2 Bagian B.">
+  <title>Bahasa Inggris UAS 2 (Bagian B) — SD Kelas 5</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero card">
+      <div class="hero-topline"><p><strong>SD Kelas 5 • Bahasa Inggris • uas2-01b (Bagian B)</strong></p><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div>
+      <h1>Latihan Bahasa Inggris — UAS 2 (Bagian B)</h1>
+      <p class="intro">Bagian B berisi 13 soal pilihan ganda dan isian.</p>
+      <div class="chips" aria-label="Topik yang dilatih"><span class="chip">Superlatives</span><span class="chip">Days and dates</span><span class="chip">Calendar events</span></div>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>13 soal · Pilihan ganda dan isian</p></div>
+      <div id="questions"></div>
+      <div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      {subject:"Superlatives",prompt:"A giraffe is ___ than a zebra.",options:["taller","tallest","the tall","most tall"],answer:0,explanation:"Taller compares two animals.",check:"Use the comparative ending -er for two items."},
+      {subject:"Superlatives",prompt:"Among our three clocks, the red one is the ___.",options:["old","older","oldest","most old"],answer:2,explanation:"Oldest is the superlative of old.",check:"Use -est for the greatest degree among three or more."},
+      {subject:"Superlatives",prompt:"What is the superlative form of “pretty”?",options:["prettiest","prettyest","most prettiest","more pretty"],answer:0,explanation:"Pretty changes y to i and adds -est.",check:"For y after a consonant, change y to i."},
+      {subject:"Superlatives",prompt:"That was the ___ trip of the year.",options:["interesting","more interesting","most interesting","interestingest"],answer:2,explanation:"Interesting is a long adjective and uses most.",check:"Long adjectives use most instead of -est."},
+      {subject:"Superlatives",prompt:"Which is the correct superlative of “good”?",options:["goodest","better","best","most good"],answer:2,explanation:"Good has the irregular superlative best.",check:"Remember irregular superlatives."},
+      {subject:"Days",prompt:"If yesterday was Tuesday, today is ___.",options:["Monday","Wednesday","Thursday","Tuesday"],answer:1,explanation:"Wednesday follows Tuesday.",check:"Move one day forward from Tuesday."},
+      {subject:"Days",prompt:"Which day comes after Sunday?",options:["Saturday","Monday","Friday","Tuesday"],answer:1,explanation:"Monday follows Sunday.",check:"Continue the weekly sequence."},
+      {subject:"Dates",prompt:"Indonesia’s Independence Day is celebrated on August ___.",options:["17th","10th","21st","22nd"],answer:0,explanation:"Independence Day is on August 17.",check:"Recall the Indonesian Independence Day date."},
+      {subject:"Dates",prompt:"The third month of the year is ___.",options:["January","February","March","April"],answer:2,explanation:"March is the third month.",check:"Count January, February, March."},
+      {subject:"Dates",prompt:"Which date is written correctly?",options:["It is 5 of July.","It is July the fifth.","It is July fifthly.","It is on July five."],answer:1,explanation:"July the fifth is a natural spoken date form.",check:"Use a month plus an ordinal number."},
+      {subject:"Calendar events",prompt:"Complete: Kartini Day is celebrated in the month of ___.",answer:["April"],explanation:"Kartini Day is observed in April.",check:"Recall the Indonesian calendar event."},
+      {subject:"Days",prompt:"Complete: The day between Monday and Wednesday is ___.",answer:["Tuesday"],explanation:"Tuesday is between Monday and Wednesday.",check:"Use the sequence of weekdays."},
+      {subject:"Dates",prompt:"Complete: The month before June is ___.",answer:["May"],explanation:"May comes directly before June.",check:"Say the month sequence around June."}
+    ];
+    SOAL_QUIZ.init({questions:questions});
+  </script>
+</body>
+</html>

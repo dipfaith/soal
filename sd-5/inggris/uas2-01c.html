@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Paket latihan orisinal Bahasa Inggris SD Kelas 5 — UAS 2 Bagian C.">
+  <title>Bahasa Inggris UAS 2 (Bagian C) — SD Kelas 5</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+  <main class="page">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero card">
+      <div class="hero-topline"><p><strong>SD Kelas 5 • Bahasa Inggris • uas2-01c (Bagian C)</strong></p><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div>
+      <h1>Latihan Bahasa Inggris — UAS 2 (Bagian C)</h1>
+      <p class="intro">Bagian C berisi 13 soal pilihan ganda dan isian.</p>
+      <div class="chips" aria-label="Topik yang dilatih"><span class="chip">Comparisons</span><span class="chip">Days</span><span class="chip">Months and dates</span></div>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>13 soal · Pilihan ganda dan isian</p></div>
+      <div id="questions"></div>
+      <div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      {subject:"Superlatives",prompt:"Of all our pets, Luna is the ___ runner.",options:["fast","faster","fastest","more fast"],answer:2,explanation:"Fastest is used for one among more than two.",check:"Use the superlative for more than two items."},
+      {subject:"Superlatives",prompt:"Which word is the superlative form of “beautiful”?",options:["beautifuller","beautifulest","most beautiful","more beautiful"],answer:2,explanation:"Beautiful is a long adjective, so it uses most.",check:"Long adjectives use most + adjective."},
+      {subject:"Superlatives",prompt:"The city library is the ___ building in this row.",options:["tallest","taller","tall","most tall"],answer:0,explanation:"Tallest compares the library with buildings in the row.",check:"Use the superlative for the greatest degree."},
+      {subject:"Days",prompt:"Today is Thursday. The day after tomorrow is ___.",options:["Friday","Saturday","Sunday","Wednesday"],answer:1,explanation:"The day after tomorrow from Thursday is Saturday.",check:"Count forward two days."},
+      {subject:"Days",prompt:"What day comes before Saturday?",options:["Thursday","Friday","Sunday","Monday"],answer:1,explanation:"Friday comes immediately before Saturday.",check:"Move one day backward."},
+      {subject:"Dates",prompt:"National Education Day in Indonesia is observed on May ___.",options:["2nd","4th","17th","22nd"],answer:0,explanation:"National Education Day is May 2.",check:"Recall the date of National Education Day."},
+      {subject:"Dates",prompt:"The twelfth month of the year is ___.",options:["October","November","December","January"],answer:2,explanation:"December is the twelfth month.",check:"Count the months to twelve."},
+      {subject:"Dates",prompt:"Which sentence names a birthday correctly?",options:["My birthday is at June 10.","My birthday is on June tenth.","My birthday is June in tenth.","My birthday is the June ten."],answer:1,explanation:"On June tenth is a natural date phrase.",check:"Use on plus a month and ordinal date."},
+      {subject:"Calendar events",prompt:"Mother’s Day is commonly observed in December in Indonesian school calendars on December ___.",options:["22nd","10th","17th","25th"],answer:0,explanation:"The stated school-calendar date is December 22.",check:"Recall the calendar date given for Mother’s Day."},
+      {subject:"Superlatives",prompt:"Complete: This is the ___ classroom on the floor (quiet).",answer:["quietest"],explanation:"Quietest is the superlative of quiet.",check:"Add -est to a short adjective; quiet ends in et."},
+      {subject:"Dates",prompt:"Complete: The last month of the year is ___.",answer:["December"],explanation:"December is month twelve and the last month.",check:"Count to the end of the calendar."},
+      {subject:"Days",prompt:"Complete: The day after Monday is ___.",answer:["Tuesday"],explanation:"Tuesday follows Monday.",check:"Use the weekday sequence."},
+      {subject:"Superlatives",prompt:"Complete: Among all the apples, this one is the ___ (sweet).",answer:["sweetest"],explanation:"Sweetest is the superlative of sweet.",check:"Use -est for a short adjective in the highest degree."}
+    ];
+    SOAL_QUIZ.init({questions:questions});
+  </script>
+</body>
+</html>
