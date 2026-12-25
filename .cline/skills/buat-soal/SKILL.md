@@ -74,7 +74,8 @@ Jika input berupa materi pembelajaran:
 7. Sanitasi segmen folder/nama; jangan gunakan `..`, path absolut, atau pemisah direktori dari input.
 8. Salin [`assets/template.html`](../../../assets/template.html) ke setiap file paket. Sesuaikan path relatif menjadi `../../assets/quiz.css`, `../../assets/quiz.js`, `../../assets/favicon.svg`, dan `../../index.html`.
 9. Daftarkan setiap halaman pada `index.html` melalui `SUBJECTS` di `questions.js`. Gunakan `level`, `subject`, `href`, `difficulty`, `questionCount`, dan identitas kartu yang unik.
-10. Setelah `questions.js` diperbarui, ubah cache-busting pada tag utama `index.html` untuk `questions.js` dan `app.js` dengan timestamp saat perubahan dibuat dalam format `YYMMDDHHmm`, menggunakan nilai yang sama.
+10. Pastikan `.level-filter` di `index.html` memiliki tombol untuk setiap level paket yang ditambahkan. Jika belum ada, tambahkan tombol dengan `data-level` yang sama persis dengan nilai `level`, label jenjang yang sesuai, dan `aria-pressed="false"`. Jangan mengubah level default yang sudah aktif.
+11. Setelah `questions.js` diperbarui, ubah cache-busting pada tag utama `index.html` untuk `questions.js` dan `app.js` dengan timestamp saat perubahan dibuat dalam format `YYMMDDHHmm`, menggunakan nilai yang sama.
 
 ## Format soal dan engine
 
