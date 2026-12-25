@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Paket orisinal Bahasa Inggris SD Kelas 3, UAS Semester 1, Bagian C."><title>Bahasa Inggris UAS 1 Bagian C — SD Kelas 3</title><link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/quiz.css"></head>
+<body><main class="page">
+  <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+  <header class="hero card"><div class="hero-topline"><p><strong>SD Kelas 3 • Bahasa Inggris • uas1-01c</strong></p><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div><h1>Bahasa Inggris Kelas 3 — UAS 1 (Bagian C)</h1><p class="intro">Paket 15 soal pilihan ganda orisinal dengan tingkat kesulitan 110. Pilih satu jawaban untuk setiap soal.</p><div class="chips"><span class="chip">Days</span><span class="chip">Schedule</span><span class="chip">Locations</span></div></header>
+  <form id="quiz" novalidate><div class="section-heading"><h2>Soal latihan</h2><p>15 soal · Pilih satu jawaban tiap nomor</p></div><div id="questions"></div><div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div></form>
+  <section id="results" class="results card" aria-live="polite" hidden><h2>Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div><p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3>Evaluasi setiap soal</h3><div id="reviews"></div></section>
+  <footer><a href="../../index.html">Kembali ke halaman utama</a></footer>
+</main><script src="../../assets/quiz.js"></script><script>
+'use strict';
+const questions = [
+  {subject:"Days",prompt:"Which day comes after Monday?",options:["Tuesday","Wednesday","Sunday","Friday"],answer:0,explanation:"Tuesday comes after Monday.",check:"Recall the order of weekdays."},
+  {subject:"Days",prompt:"Which day comes before Friday?",options:["Thursday","Saturday","Monday","Sunday"],answer:0,explanation:"Thursday comes before Friday.",check:"Count backward from Friday."},
+  {subject:"Days",prompt:"The day between Tuesday and Thursday is ...",options:["Wednesday","Monday","Friday","Sunday"],answer:0,explanation:"Wednesday is between Tuesday and Thursday.",check:"Use the weekday sequence."},
+  {subject:"Days",prompt:"The third day of the week, if Monday is first, is ...",options:["Wednesday","Tuesday","Thursday","Friday"],answer:0,explanation:"Monday is first, Tuesday second, and Wednesday third.",check:"Count Monday as the first day."},
+  {subject:"Days",prompt:"We do not go to school on Saturday and ...",options:["Sunday","Monday","Tuesday","Wednesday"],answer:0,explanation:"Saturday and Sunday are commonly weekend days.",check:"Choose the other weekend day."},
+  {subject:"Days",prompt:"What is the first day of the week in many calendars?",options:["Monday","Sunday","Friday","Tuesday"],answer:0,explanation:"Many calendars list Monday as the first weekday.",check:"Check a common calendar order."},
+  {subject:"Schedule",prompt:"Rina swims every Saturday. When does Rina swim?",options:["Every Saturday","Every Monday","Every Friday","Every night"],answer:0,explanation:"The schedule says every Saturday.",check:"Find the day in the sentence."},
+  {subject:"Schedule",prompt:"Pak Budi gives homework on Thursday. When is homework given?",options:["Thursday","Monday","Sunday","Tuesday"],answer:0,explanation:"The sentence names Thursday.",check:"Locate the day."},
+  {subject:"Schedule",prompt:"Dito visits his grandmother on Sundays. What does Dito do on Sunday?",options:["Visits his grandmother","Swims at school","Goes to class","Reads homework"],answer:0,explanation:"The sentence says Dito visits his grandmother.",check:"Identify Dito's Sunday activity."},
+  {subject:"Schedule",prompt:"The family cooks together on Fridays. Which day do they cook together?",options:["Friday","Saturday","Wednesday","Monday"],answer:0,explanation:"The sentence says Fridays.",check:"Find the named day."},
+  {subject:"Locations",prompt:"Students borrow books from the ...",options:["library","kitchen","garage","garden"],answer:0,explanation:"Books are borrowed from a library.",check:"Choose the place for books."},
+  {subject:"Locations",prompt:"A doctor usually works in a ...",options:["hospital","park","classroom","market"],answer:0,explanation:"Doctors commonly work in hospitals.",check:"Choose the workplace for doctors."},
+  {subject:"Locations",prompt:"We buy vegetables and fruit at a ...",options:["market","library","airport","bedroom"],answer:0,explanation:"Vegetables and fruit are commonly bought at a market.",check:"Choose the place for shopping for food."},
+  {subject:"Locations",prompt:"Airplanes take off from an ...",options:["airport","school","hospital","museum"],answer:0,explanation:"Airplanes use an airport.",check:"Identify the place for airplanes."},
+  {subject:"Locations",prompt:"Children learn with a teacher in a ...",options:["classroom","garden","garage","kitchen"],answer:0,explanation:"Teaching normally happens in a classroom.",check:"Choose the place for learning."}
+];
+SOAL_QUIZ.init({ questions: questions });
+</script></body></html>

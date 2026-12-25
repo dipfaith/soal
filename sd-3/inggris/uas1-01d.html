@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Paket orisinal Bahasa Inggris SD Kelas 3, UAS Semester 1, Bagian D."><title>Bahasa Inggris UAS 1 Bagian D — SD Kelas 3</title><link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/quiz.css"></head>
+<body><main class="page">
+  <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+  <header class="hero card"><div class="hero-topline"><p><strong>SD Kelas 3 • Bahasa Inggris • uas1-01d</strong></p><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div><h1>Bahasa Inggris Kelas 3 — UAS 1 (Bagian D)</h1><p class="intro">Paket 12 soal pilihan ganda orisinal dengan tingkat kesulitan 110. Pilih satu jawaban untuk setiap soal.</p><div class="chips"><span class="chip">Vocabulary</span><span class="chip">Opposites</span><span class="chip">Weather</span><span class="chip">Days</span></div></header>
+  <form id="quiz" novalidate><div class="section-heading"><h2>Soal latihan</h2><p>12 soal · Pilih satu jawaban tiap nomor</p></div><div id="questions"></div><div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div></form>
+  <section id="results" class="results card" aria-live="polite" hidden><h2>Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div><p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3>Evaluasi setiap soal</h3><div id="reviews"></div></section>
+  <footer><a href="../../index.html">Kembali ke halaman utama</a></footer>
+</main><script src="../../assets/quiz.js"></script><script>
+'use strict';
+const questions = [
+  {subject:"Opposites",prompt:"The opposite of “hot” is ...",options:["cold","warm","sunny","dry"],answer:0,explanation:"Cold is the opposite of hot.",check:"Think of the contrasting temperature."},
+  {subject:"Opposites",prompt:"The opposite of “big” is ...",options:["small","tall","wide","large"],answer:0,explanation:"Small is the opposite of big.",check:"Choose the contrasting size."},
+  {subject:"Weather",prompt:"We open an umbrella when it ...",options:["rains","shines","snows inside","sings"],answer:0,explanation:"An umbrella protects us from rain.",check:"Choose the weather that needs an umbrella."},
+  {subject:"Weather",prompt:"When the temperature is low, the weather is ...",options:["cold","hot","bright","heavy"],answer:0,explanation:"Low temperature is described as cold.",check:"Identify the temperature word."},
+  {subject:"Clothing",prompt:"We usually wear a raincoat when it is ...",options:["rainy","windless","sunny and dry","clear"],answer:0,explanation:"A raincoat protects us in rainy weather.",check:"Match clothing to weather."},
+  {subject:"Colors",prompt:"The sky on a clear day is commonly ...",options:["blue","green","brown","purple"],answer:0,explanation:"The sky is commonly blue on a clear day.",check:"Recall the color of a clear sky."},
+  {subject:"Animals",prompt:"Which animal says “meow”?",options:["Cat","Dog","Cow","Duck"],answer:0,explanation:"A cat says meow.",check:"Recall the animal sound."},
+  {subject:"Animals",prompt:"Which animal can fly in the sky?",options:["Bird","Fish","Cow","Cat"],answer:0,explanation:"Birds can fly.",check:"Choose the flying animal."},
+  {subject:"Days",prompt:"The day after Thursday is ...",options:["Friday","Wednesday","Saturday","Sunday"],answer:0,explanation:"Friday comes after Thursday.",check:"Use the weekday sequence."},
+  {subject:"Drinks",prompt:"If you feel thirsty, you can drink ...",options:["water","bread","rice","apple"],answer:0,explanation:"Water helps satisfy thirst.",check:"Choose a drink."},
+  {subject:"Food",prompt:"A fruit that is commonly red or green and crisp is ...",options:["apple","burger","candy","chips"],answer:0,explanation:"Apples can be red or green and crisp.",check:"Choose a fruit."},
+  {subject:"Animals",prompt:"My cat likes to sleep in the garden. What is the cat's action?",options:["Sleep","Fly","Swim","Read"],answer:0,explanation:"The sentence says the cat likes to sleep.",check:"Find the action in the sentence."}
+];
+SOAL_QUIZ.init({ questions: questions });
+</script></body></html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Paket orisinal Bahasa Inggris SD Kelas 3, UAS Semester 1, Bagian B."><title>Bahasa Inggris UAS 1 Bagian B — SD Kelas 3</title><link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../assets/quiz.css"></head>
+<body><main class="page">
+  <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+  <header class="hero card"><div class="hero-topline"><p><strong>SD Kelas 3 • Bahasa Inggris • uas1-01b</strong></p><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div><h1>Bahasa Inggris Kelas 3 — UAS 1 (Bagian B)</h1><p class="intro">Paket 15 soal pilihan ganda orisinal dengan tingkat kesulitan 110. Pilih satu jawaban untuk setiap soal.</p><div class="chips"><span class="chip">Hobbies</span><span class="chip">Actions</span><span class="chip">Animals</span></div></header>
+  <form id="quiz" novalidate><div class="section-heading"><h2>Soal latihan</h2><p>15 soal · Pilih satu jawaban tiap nomor</p></div><div id="questions"></div><div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div></form>
+  <section id="results" class="results card" aria-live="polite" hidden><h2>Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div><p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3>Evaluasi setiap soal</h3><div id="reviews"></div></section>
+  <footer><a href="../../index.html">Kembali ke halaman utama</a></footer>
+</main><script src="../../assets/quiz.js"></script><script>
+'use strict';
+const questions = [
+  {subject:"Hobbies",prompt:"Lani enjoys making pictures with colored pencils. Her hobby is ...",options:["drawing","swimming","cycling","cooking"],answer:0,explanation:"Making pictures with pencils is drawing.",check:"Identify the activity described."},
+  {subject:"Hobbies",prompt:"Which hobby is done in a pool?",options:["Reading","Swimming","Drawing","Cooking"],answer:1,explanation:"Swimming is done in a pool or other water.",check:"Choose the water activity."},
+  {subject:"Hobbies",prompt:"Adi reads storybooks for fun. His hobby is ...",options:["reading","playing football","singing","cycling"],answer:0,explanation:"Reading storybooks is a reading hobby.",check:"Match the activity to its name."},
+  {subject:"Hobbies",prompt:"Tari rides a bicycle around the park. She is ...",options:["cycling","singing","swimming","drawing"],answer:0,explanation:"Riding a bicycle is cycling.",check:"Name the activity."},
+  {subject:"Hobbies",prompt:"A child sings songs at school. The hobby or activity is ...",options:["singing","drawing","reading","swimming"],answer:0,explanation:"Singing is making music with the voice.",check:"Identify the action in the sentence."},
+  {subject:"Actions",prompt:"Ibu cooks rice in the kitchen. Where does she cook?",options:["In the bedroom","In the kitchen","At the library","In the garden"],answer:1,explanation:"The sentence says in the kitchen.",check:"Find the place in the sentence."},
+  {subject:"Actions",prompt:"Which sentence means a person plays a guitar?",options:["She plays the guitar.","She eats a guitar.","She opens a guitar.","She reads a guitar."],answer:0,explanation:"“Plays the guitar” is the correct activity phrase.",check:"Choose the grammatically correct sentence."},
+  {subject:"Likes",prompt:"Bima asks, “Do you play football?” If you do, you say ...",options:["Yes, I do.","No, it isn't.","Yes, she does.","No, football."],answer:0,explanation:"“Yes, I do” answers a yes/no question about an action.",check:"Choose the correct affirmative response."},
+  {subject:"Likes",prompt:"Which answer correctly says you do not enjoy reading?",options:["Yes, I do.","No, I don't.","Yes, it is.","No, she isn't."],answer:1,explanation:"“No, I don't” expresses dislike or no activity.",check:"Choose a negative response."},
+  {subject:"Animals",prompt:"A dog says “woof”. A cat says ...",options:["meow","moo","quack","tweet"],answer:0,explanation:"A cat says meow.",check:"Recall the cat sound."},
+  {subject:"Animals",prompt:"Which animal can fly?",options:["Bird","Cow","Fish","Cat"],answer:0,explanation:"Birds can fly.",check:"Choose the flying animal."},
+  {subject:"Animals",prompt:"Which animal gives milk?",options:["Cow","Bird","Frog","Spider"],answer:0,explanation:"Cows give milk.",check:"Choose the correct farm animal."},
+  {subject:"Animals",prompt:"Which animal usually swims?",options:["Fish","Chicken","Rabbit","Horse"],answer:0,explanation:"Fish swim in water.",check:"Identify the animal adapted to water."},
+  {subject:"Actions",prompt:"A teacher is explaining a lesson. She is ...",options:["teaching","sleeping","swimming","flying"],answer:0,explanation:"Explaining a lesson is teaching.",check:"Identify the teacher's action."},
+  {subject:"Actions",prompt:"Nina is looking for a book in the library. She is ...",options:["studying","cooking","cycling","gardening"],answer:0,explanation:"Looking for or reading books can be studying.",check:"Choose the activity associated with a library."}
+];
+SOAL_QUIZ.init({ questions: questions });
+</script></body></html>
