@@ -11,6 +11,42 @@
     { id: 'penalaran', name: 'Penalaran', icon: '🧠', description: 'Numerasi, aljabar, logika, dan pemecahan masalah' },
     { id: 'semua', name: 'Semua', icon: '📚', description: 'Latihan gabungan lintas mata pelajaran' },
     {
+      id: 'sd-6-inggris-uas1-01a',
+      quizName: 'uas1-01a',
+      name: 'UAS Semester 1 — Bagian A',
+      icon: '🗣️',
+      description: '12 soal orisinal Bahasa Inggris SD Kelas 6, tingkat kesulitan 110',
+      subject: 'inggris',
+      href: 'sd-6/inggris/uas1-01a.html',
+      difficulty: 110,
+      level: 'sd-6',
+      questionCount: 12
+    },
+    {
+      id: 'sd-6-inggris-uas1-01b',
+      quizName: 'uas1-01b',
+      name: 'UAS Semester 1 — Bagian B',
+      icon: '🗣️',
+      description: '12 soal orisinal Bahasa Inggris SD Kelas 6, tingkat kesulitan 110',
+      subject: 'inggris',
+      href: 'sd-6/inggris/uas1-01b.html',
+      difficulty: 110,
+      level: 'sd-6',
+      questionCount: 12
+    },
+    {
+      id: 'sd-6-inggris-uas1-01c',
+      quizName: 'uas1-01c',
+      name: 'UAS Semester 1 — Bagian C',
+      icon: '🗣️',
+      description: '12 soal orisinal Bahasa Inggris SD Kelas 6, tingkat kesulitan 110',
+      subject: 'inggris',
+      href: 'sd-6/inggris/uas1-01c.html',
+      difficulty: 110,
+      level: 'sd-6',
+      questionCount: 12
+    },
+    {
       id: 'sd-3-inggris-uas1-01a',
       quizName: 'uas1-01a',
       name: 'UAS Semester 1 — Bagian A',
