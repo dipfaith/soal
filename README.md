@@ -31,7 +31,7 @@ Skill gabungan menerima input:
 2. **Mata pelajaran**.
 3. **Nama soal**.
 4. **URL** *(opsional)*; jika ada, diprioritaskan untuk dibaca.
-5. **Tingkat kesulitan** *(opsional)*: `30`–`200` (default `100`).
+5. **Tingkat kesulitan** *(opsional)*: `30`–`200` (default `110`).
 6. **Jumlah soal** *(opsional)*.
 
 Jika URL tidak disediakan atau tidak memadai, skill membaca file/gambar yang dilampirkan. Jika URL berisi latihan soal, komposisi format dan topiknya dipertahankan secara orisinal; jika URL atau lampiran berisi materi pembelajaran, soal diprioritaskan berdasarkan probabilitas kemunculannya pada ujian akhir/nasional.
