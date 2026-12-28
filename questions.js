@@ -539,6 +539,18 @@
       questionCount: 15
     },
     {
+      id: 'masuk-sma-semua-latihan-04',
+      quizName: 'latihan-04',
+      name: 'Latihan 04',
+      icon: '📚',
+      description: '15 soal orisinal TPA verbal, kuantitatif, dan penalaran untuk persiapan masuk SMA',
+      subject: 'semua',
+      href: 'masuk-sma/semua/latihan-04.html',
+      difficulty: 110,
+      level: 'masuk-sma',
+      questionCount: 15
+    },
+    {
       id: 'masuk-sma-penalaran-latihan-02a',
       quizName: 'latihan-02a',
       name: 'Latihan 02 (Bagian A)',

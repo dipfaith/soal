@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Latihan TPA seleksi masuk SMA: verbal, kuantitatif, dan penalaran.">
+  <title>Latihan Tes Masuk SMA — latihan-04</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body class="sma-quiz">
+  <main class="page page--sma">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero">
+      <div class="hero-topline">
+        <div class="eyebrow">Masuk SMA • Semua Mata Pelajaran • latihan-04</div>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan Tes Masuk SMA — Paket 04</h1>
+      <p class="intro">Paket orisinal berisi 15 soal TPA pilihan ganda dengan proporsi verbal, kuantitatif, dan penalaran.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Verbal</span><span class="chip">Kuantitatif</span><span class="chip">Penalaran</span>
+      </div>
+      <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban untuk setiap soal, lalu tekan <strong>Periksa Jawaban</strong>.</p>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>15 soal &middot; Pilih satu jawaban tiap nomor</p></div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><p>Kerjakan dengan teliti, lalu gunakan pembahasan untuk memeriksa cara berpikirmu.</p><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [
+      {
+        "subject": "TPA · Verbal",
+        "prompt": "Sinonim kata \"konkret\" adalah...",
+        "options": ["abstrak", "nyata", "samar", "mungkin"],
+        "answer": 1,
+        "explanation": "Konkret berarti berwujud nyata atau dapat diamati.",
+        "check": "Pilih kata yang memiliki makna paling dekat."
+      },
+      {
+        "subject": "TPA · Verbal",
+        "prompt": "Antonim kata \"konsisten\" adalah...",
+        "options": ["tetap", "stabil", "berubah-ubah", "selaras"],
+        "answer": 2,
+        "explanation": "Konsisten berarti tetap/sesuai dengan pola; lawannya adalah berubah-ubah.",
+        "check": "Cari lawan makna yang paling jelas."
+      },
+      {
+        "subject": "TPA · Verbal",
+        "prompt": "Guru : Mengajar = Dokter : ...",
+        "options": ["menulis", "mengobati", "memasak", "berlari"],
+        "answer": 1,
+        "explanation": "Hubungan profesi dan aktivitas utamanya: guru mengajar, dokter mengobati.",
+        "check": "Pertahankan hubungan profesi–tugas pokok."
+      },
+      {
+        "subject": "TPA · Verbal",
+        "prompt": "Sinonim kata \"signifikan\" adalah...",
+        "options": ["berarti", "kecil", "langka", "sementara"],
+        "answer": 0,
+        "explanation": "Signifikan berarti penting atau mempunyai arti/pengaruh yang berarti.",
+        "check": "Pilih kata yang mendekati makna penting atau bermakna."
+      },
+      {
+        "subject": "TPA · Verbal",
+        "prompt": "Tangan : Memegang = Mata : ...",
+        "options": ["melihat", "berjalan", "mendengar", "berbicara"],
+        "answer": 0,
+        "explanation": "Tangan berfungsi memegang, mata berfungsi melihat.",
+        "check": "Jaga hubungan alat anggota tubuh–fungsi utama."
+      },
+      {
+        "subject": "TPA · Kuantitatif",
+        "prompt": "Dua bilangan berikutnya dari deret 3, 6, 12, 24, ... adalah...",
+        "options": ["30 dan 36", "48 dan 96", "36 dan 72", "42 dan 84"],
+        "answer": 1,
+        "explanation": "Setiap suku dikalikan 2: 24 × 2 = 48 dan 48 × 2 = 96.",
+        "check": "Identifikasi pola perkalian."
+      },
+      {
+        "subject": "TPA · Kuantitatif",
+        "prompt": "Nilai 25% dari 240 adalah...",
+        "options": ["50", "60", "75", "80"],
+        "answer": 1,
+        "explanation": "25% × 240 = 1/4 × 240 = 60.",
+        "check": "Ubah persen menjadi pecahan."
+      },
+      {
+        "subject": "TPA · Kuantitatif",
+        "prompt": "Perbandingan jumlah buku Ana dan Bima adalah 3 : 5. Jika Bima memiliki 30 buku, Ana memiliki...",
+        "options": ["18 buku", "20 buku", "25 buku", "50 buku"],
+        "answer": 0,
+        "explanation": "Satu bagian = 30/5 = 6, sehingga Ana memiliki 3 × 6 = 18 buku.",
+        "check": "Gunakan faktor pengali perbandingan."
+      },
+      {
+        "subject": "TPA · Kuantitatif",
+        "prompt": "Jika x + 3 = 11, nilai 2x + 1 adalah...",
+        "options": ["15", "17", "19", "23"],
+        "answer": 1,
+        "explanation": "x = 8, sehingga 2x + 1 = 16 + 1 = 17.",
+        "check": "Temukan x dahulu, lalu hitung bentuk aljabar."
+      },
+      {
+        "subject": "TPA · Kuantitatif",
+        "prompt": "Harga Rp80.000 didiskon 20%, lalu pembeli membayar...",
+        "options": ["Rp64.000", "Rp66.000", "Rp72.000", "Rp76.000"],
+        "answer": 0,
+        "explanation": "Diskon = 20% × 80.000 = 16.000, sehingga pembayaran = 64.000.",
+        "check": "Kurangkan nilai diskon dari harga awal."
+      },
+      {
+        "subject": "TPA · Penalaran",
+        "prompt": "Semua peserta seminar membawa kartu identitas. Raka peserta seminar. Kesimpulan yang tepat adalah...",
+        "options": ["Raka tidak membawa kartu", "Raka membawa kartu identitas", "Semua orang bernama Raka peserta seminar", "Kartu identitas hanya untuk peserta"],
+        "answer": 1,
+        "explanation": "Jika Raka termasuk peserta dan semua peserta membawa kartu, Raka membawa kartu.",
+        "check": "Gunakan bentuk silogisme semua A adalah B."
+      },
+      {
+        "subject": "TPA · Penalaran",
+        "prompt": "Jika hujan deras turun, lapangan ditutup. Hari ini lapangan ditutup. Kesimpulan yang pasti benar adalah...",
+        "options": ["hujan deras pasti turun", "hujan deras tidak turun", "lapangan ditutup bisa disebabkan hujan deras", "lapangan terbuka"],
+        "answer": 2,
+        "explanation": "Lapangan ditutup bisa sesuai akibat hujan, tetapi penutupnya tidak membuktikan hujan sebagai penyebab tunggal.",
+        "check": "Hindari mengubah implikasi menjadi kesimpulan balik yang pasti."
+      },
+      {
+        "subject": "TPA · Penalaran",
+        "prompt": "Urutan 2, 5, 10, 17, 26, ... menggunakan pola...",
+        "options": ["n ditambah bilangan tetap", "n dikali 2", "n² ditambah 1", "n³ dikurang 1"],
+        "answer": 2,
+        "explanation": "Untuk n = 1,2,3,... hasil n² + 1 adalah 2,5,10,17,26.",
+        "check": "Cocokkan setiap nomor urut dengan rumus."
+      },
+      {
+        "subject": "TPA · Penalaran",
+        "prompt": "Empat siswa berdiri berurutan: Dina di depan Eli, Eli di depan Fara, Fara di depan Gina. Yang paling depan adalah...",
+        "options": ["Dina", "Eli", "Fara", "Gina"],
+        "answer": 0,
+        "explanation": "Urutannya Dina–Eli–Fara–Gina, sehingga Dina paling depan.",
+        "check": "Susun hubungan depan-belakang secara berantai."
+      },
+      {
+        "subject": "TPA · Penalaran",
+        "prompt": "Tidak ada bunga X berwarna biru. Beberapa bunga di taman berjenis X. Kesimpulan yang tepat adalah...",
+        "options": ["semua bunga taman biru", "tidak ada bunga X di taman", "bunga X di taman tidak berwarna biru", "setiap bunga biru berjenis X"],
+        "answer": 2,
+        "explanation": "Karena tidak ada bunga X berwarna biru, bunga X yang berada di taman pun tidak berwarna biru.",
+        "check": "Gabungkan sifat X dengan keberadaan sebagian bunga X."
+      }
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>
