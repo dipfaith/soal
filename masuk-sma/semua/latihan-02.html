@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Latihan persiapan tes masuk SMA berdasarkan topik besaran, optika, listrik, dan mekanika.">
+  <title>Latihan Tes Masuk SMA — latihan-02</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body class="sma-quiz">
+  <main class="page page--sma">
+    <nav aria-label="Navigasi halaman">
+      <a href="../../index.html">← Kembali ke halaman utama</a>
+    </nav>
+    <header class="hero">
+      <div class="hero-topline">
+        <div class="eyebrow">Masuk SMA • Semua Mata Pelajaran • latihan-02</div>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan Tes Masuk SMA — Paket 02</h1>
+      <p class="intro">Paket ini berisi 15 soal pilihan ganda orisinal pada topik besaran dan pengukuran, optika, listrik, serta mekanika.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Besaran</span><span class="chip">Optika</span><span class="chip">Listrik</span><span class="chip">Mekanika</span>
+      </div>
+      <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban untuk setiap soal, lalu tekan <strong>Periksa Jawaban</strong>.</p>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading">
+        <h2>Soal latihan</h2>
+        <p>15 soal &middot; Pilih satu jawaban tiap nomor</p>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3>
+      <div id="reviews"></div>
+    </section>
+    <footer>
+      <p>Kerjakan dengan teliti, lalu gunakan pembahasan untuk memeriksa cara berpikirmu.</p>
+      <a href="../../index.html">Kembali ke halaman utama</a>
+    </footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [
+      {
+        "subject": "IPA · Besaran dan Pengukuran",
+        "prompt": "Besaran yang merupakan besaran turunan adalah...",
+        "options": ["panjang", "massa", "waktu", "kecepatan"],
+        "answer": 3,
+        "explanation": "Kecepatan diturunkan dari panjang dibagi waktu; panjang, massa, dan waktu termasuk besaran pokok.",
+        "check": "Pisahkan besaran pokok dari besaran yang diturunkan dari dua atau lebih besaran pokok."
+      },
+      {
+        "subject": "IPA · Besaran dan Pengukuran",
+        "prompt": "Hasil pengukuran panjang sebuah balok adalah 12,34 cm. Angka 12,34 memiliki ...",
+        "options": ["dua angka penting", "tiga angka penting", "empat angka penting", "lima angka penting"],
+        "answer": 2,
+        "explanation": "Semua empat digit 1, 2, 3, dan 4 adalah angka penting karena tidak ada nol yang hanya berfungsi sebagai tempat desimal.",
+        "check": "Hitung digit bukan nol pada hasil pengukuran."
+      },
+      {
+        "subject": "IPA · Besaran dan Pengukuran",
+        "prompt": "Alat yang paling sesuai untuk mengukur diameter luar kawat tipis adalah...",
+        "options": ["mistar ukur", "jangka sorong", "mikrometer sekrup", "stopwatch"],
+        "answer": 2,
+        "explanation": "Mikrometer sekrup memiliki ketelitian tinggi untuk benda sangat tipis seperti kawat.",
+        "check": "Bandingkan ketelitian alat dengan ukuran diameter kawat."
+      },
+      {
+        "subject": "IPA · Besaran dan Pengukuran",
+        "prompt": "Sebuah benda berpindah 30 m dalam 6 s. Kecepatan rata-ratanya adalah...",
+        "options": ["0,2 m/s", "5 m/s", "36 m/s", "180 m/s"],
+        "answer": 1,
+        "explanation": "Kecepatan rata-rata = perpindahan/waktu = 30/6 = 5 m/s.",
+        "check": "Pastikan satuan hasil adalah meter per sekon."
+      },
+      {
+        "subject": "IPA · Optika",
+        "prompt": "Sinar datang sejajar sumbu utama pada cermin cekung akan dipantulkan menuju...",
+        "options": ["pusat kelengkungan", "titik fokus", "permukaan cermin", "arah sumbu yang berlawanan"],
+        "answer": 1,
+        "explanation": "Pada cermin cekung, sinar sejajar sumbu utama dikumpulkan di titik fokus.",
+        "check": "Ikuti sifat fokus cermin cekung untuk sinar sejajar sumbu."
+      },
+      {
+        "subject": "IPA · Optika",
+        "prompt": "Seberkas cahaya dari udara memasuki kaca dengan sudut datang 30°. Cahaya tersebut akan...",
+        "options": ["dibiaskan mendekati garis normal", "dibiaskan menjauhi garis normal", "selalu dipantulkan total", "bergerak lurus tanpa perubahan arah"],
+        "answer": 0,
+        "explanation": "Kaca lebih rapat optik daripada udara, sehingga cahaya dibiaskan mendekati garis normal.",
+        "check": "Bandingkan indeks bias udara dan kaca."
+      },
+      {
+        "subject": "IPA · Optika",
+        "prompt": "Seseorang dengan rabun jauh dapat dibantu dengan lensa...",
+        "options": ["cekung", "cembung", "silindris", "planar"],
+        "answer": 0,
+        "explanation": "Lensa cekung menyebarkan cahaya sehingga bayangan objek jauh terbentuk lebih dekat pada mata rabun jauh.",
+        "check": "Cocokkan lensa divergen dengan pembentukan bayangan untuk rabun jauh."
+      },
+      {
+        "subject": "IPA · Optika",
+        "prompt": "Bayangan benda yang dibentuk oleh lensa cembung dapat nyata dan terbalik jika benda berada...",
+        "options": ["tepat di titik fokus", "di depan titik fokus", "di luar titik fokus", "di dalam lensa"],
+        "answer": 2,
+        "explanation": "Benda di luar titik fokus lensa cembung umumnya membentuk bayangan nyata dan terbalik.",
+        "check": "Gunakan kondisi pembentukan bayangan pada lensa cembung."
+      },
+      {
+        "subject": "IPA · Listrik",
+        "prompt": "Tiga hambatan masing-masing 6 Ω disusun paralel. Hambatan penggantinya adalah...",
+        "options": ["2 Ω", "6 Ω", "18 Ω", "54 Ω"],
+        "answer": 0,
+        "explanation": "Untuk tiga hambatan sama R dalam paralel, Rp = R/3 = 6/3 = 2 Ω.",
+        "check": "Gunakan rumus hambatan paralel atau jumlah kebalikan hambatan."
+      },
+      {
+        "subject": "IPA · Listrik",
+        "prompt": "Pada rangkaian seri yang terdiri atas dua lampu identik, satu lampu putus. Lampu yang lain akan...",
+        "options": ["tetap menyala", "menjadi lebih terang", "padam", "menyala berkedip"],
+        "answer": 2,
+        "explanation": "Putusnya satu lampu memutus lintasan tunggal rangkaian seri sehingga arus berhenti mengalir.",
+        "check": "Telusuri lintasan arus pada rangkaian seri."
+      },
+      {
+        "subject": "IPA · Listrik",
+        "prompt": "Suatu resistor mengalirkan arus 2 A pada tegangan 12 V. Hambatan resistor adalah...",
+        "options": ["0,17 Ω", "6 Ω", "14 Ω", "24 Ω"],
+        "answer": 1,
+        "explanation": "Berdasarkan hukum Ohm R = V/I = 12/2 = 6 Ω.",
+        "check": "Bagikan tegangan dengan kuat arus."
+      },
+      {
+        "subject": "IPA · Listrik",
+        "prompt": "Energi listrik yang digunakan oleh alat 100 W selama 3 jam adalah...",
+        "options":["0,3 kWh", "300 kWh", "103 kWh", "300.000 kWh"],
+        "answer": 0,
+        "explanation": "E = Pt = 0,1 kW × 3 jam = 0,3 kWh.",
+        "check": "Ubah watt menjadi kilowatt sebelum mengalikan dengan jam."
+      },
+      {
+        "subject": "IPA · Mekanika",
+        "prompt": "Benda bermassa 5 kg diberi gaya resultan 15 N. Percepatan benda adalah...",
+        "options": ["0,33 m/s²", "3 m/s²", "10 m/s²", "75 m/s²"],
+        "answer": 1,
+        "explanation": "Menurut Hukum II Newton a = F/m = 15/5 = 3 m/s².",
+        "check": "Gaya dibagi massa menghasilkan percepatan."
+      },
+      {
+        "subject": "IPA · Mekanika",
+        "prompt": "Sebuah kotak ditarik dengan gaya 20 N sejajar lantai dan bergeser 4 m. Usaha yang dilakukan adalah...",
+        "options": ["5 J", "16 J", "24 J", "80 J"],
+        "answer": 3,
+        "explanation": "Usaha = gaya × perpindahan = 20 × 4 = 80 J.",
+        "check": "Perhatikan bahwa gaya sejajar perpindahan sehingga sudutnya 0°."
+      },
+      {
+        "subject": "IPA · Mekanika",
+        "prompt": "Benda 2 kg berada pada ketinggian 5 m. Jika percepatan gravitasi 10 m/s², energi potensialnya adalah...",
+        "options": ["1 J", "10 J", "100 J", "250 J"],
+        "answer": 2,
+        "explanation": "Energi potensial = mgh = 2 × 10 × 5 = 100 J.",
+        "check": "Kalikan massa, gravitasi, dan ketinggian."
+      }
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

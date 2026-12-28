@@ -515,6 +515,18 @@
       questionCount: 30
     },
     {
+      id: 'masuk-sma-semua-latihan-02',
+      quizName: 'latihan-02',
+      name: 'Latihan 02',
+      icon: '📚',
+      description: '15 soal orisinal besaran, optika, listrik, dan mekanika untuk persiapan masuk SMA',
+      subject: 'semua',
+      href: 'masuk-sma/semua/latihan-02.html',
+      difficulty: 110,
+      level: 'masuk-sma',
+      questionCount: 15
+    },
+    {
       id: 'masuk-sma-penalaran-latihan-02a',
       quizName: 'latihan-02a',
       name: 'Latihan 02 (Bagian A)',
