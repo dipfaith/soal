@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Latihan persiapan tes masuk SMA lintas mata pelajaran.">
+  <title>Latihan Tes Masuk SMA — latihan-03</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body class="sma-quiz">
+  <main class="page page--sma">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero">
+      <div class="hero-topline">
+        <div class="eyebrow">Masuk SMA • Semua Mata Pelajaran • latihan-03</div>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan Tes Masuk SMA — Paket 03</h1>
+      <p class="intro">Paket orisinal berisi 15 soal pilihan ganda tentang ekonomi dan nilai tukar, kebijakan publik, serta tata bahasa Indonesia.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Ekonomi</span><span class="chip">Kebijakan Publik</span><span class="chip">Bahasa Indonesia</span>
+      </div>
+      <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban untuk setiap soal, lalu tekan <strong>Periksa Jawaban</strong>.</p>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>15 soal &middot; Pilih satu jawaban tiap nomor</p></div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><p>Kerjakan dengan teliti, lalu gunakan pembahasan untuk memeriksa cara berpikirmu.</p><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+
+    const questions = [
+      {
+        "subject": "Ekonomi · Nilai Tukar",
+        "prompt": "Rupiah melemah terhadap dolar sementara harga barang impor dalam dolar tidak berubah. Jika faktor lain tetap, harga barang itu dalam rupiah cenderung...",
+        "options": ["turun", "tetap", "naik", "hilang"],
+        "answer": 2,
+        "explanation": "Untuk memperoleh jumlah dolar yang sama diperlukan lebih banyak rupiah ketika kurs rupiah melemah.",
+        "check": "Kalikan harga dolar dengan kurs rupiah per dolar."
+      },
+      {
+        "subject": "Ekonomi · Nilai Tukar",
+        "prompt": "Jika kurs adalah Rp15.000 per dolar AS dan sebuah barang berharga 20 dolar AS, perkiraan harga barang dalam rupiah adalah...",
+        "options": ["Rp300.000", "Rp750.000", "Rp1.500.000", "Rp3.000.000"],
+        "answer": 0,
+        "explanation": "20 × Rp15.000 = Rp300.000.",
+        "check": "Kalikan nilai dalam dolar dengan kurs rupiah."
+      },
+      {
+        "subject": "Ekonomi · Nilai Tukar",
+        "prompt": "Eksportir Indonesia menerima pembayaran dalam dolar AS. Saat rupiah melemah terhadap dolar dengan nilai ekspor dolar tetap, penerimaan rupiah eksportir cenderung...",
+        "options": ["lebih rendah", "tidak berubah", "lebih tinggi", "selalu nol"],
+        "answer": 2,
+        "explanation": "Jumlah dolar yang sama dikonversi menjadi lebih banyak rupiah ketika kurs rupiah melemah.",
+        "check": "Bandingkan konversi jumlah dolar pada kurs lama dan baru."
+      },
+      {
+        "subject": "Ekonomi · Nilai Tukar",
+        "prompt": "Kurs Rp14.500 per dolar AS berubah menjadi Rp15.500 per dolar AS. Pernyataan yang paling tepat adalah...",
+        "options": ["rupiah menguat", "rupiah melemah", "dolar tidak bernilai", "kurs tetap"],
+        "answer": 1,
+        "explanation": "Lebih banyak rupiah diperlukan untuk satu dolar, sehingga rupiah melemah terhadap dolar.",
+        "check": "Perhatikan apakah jumlah rupiah per satu dolar bertambah."
+      },
+      {
+        "subject": "Ekonomi · Nilai Tukar",
+        "prompt": "Diketahui kurs tetap dan harga komoditas dunia dalam dolar naik. Dengan asumsi lain tidak berubah, harga komoditas tersebut dalam rupiah cenderung...",
+        "options": ["turun", "naik", "tetap nol", "tidak dapat ditukar"],
+        "answer": 1,
+        "explanation": "Jika kurs rupiah per dolar tetap dan harga dolar naik, konversi ke rupiah juga naik.",
+        "check": "Ubah kenaikan harga dolar ke rupiah pada kurs yang sama."
+      },
+      {
+        "subject": "Kebijakan Publik · Anggaran",
+        "prompt": "Tujuan utama penyusunan anggaran pemerintah dalam masa krisis adalah...",
+        "options": ["menghapus seluruh belanja publik", "memprioritaskan kebutuhan mendesak dan pemulihan", "menambah pajak tanpa batas", "menghentikan pelayanan dasar"],
+        "answer": 1,
+        "explanation": "Anggaran krisis diarahkan pada perlindungan masyarakat, layanan penting, dan pemulihan ekonomi.",
+        "check": "Cari tujuan yang menyeimbangkan kebutuhan mendesak dan pemulihan."
+      },
+      {
+        "subject": "Kebijakan Publik · Anggaran",
+        "prompt": "Alokasi anggaran kesehatan makin besar selama pandemi. Manfaat paling langsung adalah...",
+        "options": ["meningkatkan kapasitas layanan kesehatan", "mengurangi jumlah rumah sakit", "menghilangkan tenaga medis", "menghapus vaksin"],
+        "answer": 0,
+        "explanation": "Penambahan anggaran dapat mendukung fasilitas, tenaga, alat, dan layanan kesehatan.",
+        "check": "Hubungkan alokasi kesehatan dengan peningkatan kapasitas penanganan."
+      },
+      {
+        "subject": "Kebijakan Publik · Bantuan Sosial",
+        "prompt": "Pemerintah memberikan bantuan modal kerja kepada pelaku usaha mikro. Kebijakan tersebut paling tepat bertujuan...",
+        "options": ["menambah biaya produksi tanpa tujuan", "menghambat usaha kecil", "menjaga kelangsungan usaha dan kegiatan ekonomi", "menghapus pasar"],
+        "answer": 2,
+        "explanation": "Modal kerja membantu usaha tetap beroperasi dan dapat mempertahankan kegiatan ekonomi serta lapangan kerja.",
+        "check": "Cermati tujuan langsung bantuan modal bagi usaha mikro."
+      },
+      {
+        "subject": "Kebijakan Publik · Pemulihan",
+        "prompt": "Di antara berikut, kebijakan yang paling mendukung pemulihan ekonomi setelah krisis adalah...",
+        "options": ["menutup semua kegiatan usaha", "mendorong akses pembiayaan dan aktivitas produktif", "membuang stok produksi", "menghilangkan pengawasan"],
+        "answer": 1,
+        "explanation": "Akses pembiayaan dan dukungan aktivitas produktif membantu usaha pulih dan permintaan kembali tumbuh.",
+        "check": "Pilih kebijakan yang meningkatkan produktivitas dan arus ekonomi."
+      },
+      {
+        "subject": "Kebijakan Publik · Prioritas",
+        "prompt": "Ketika anggaran terbatas pada masa krisis, prinsip penentuan prioritas yang paling tepat adalah...",
+        "options": ["mendanai kebutuhan mendesak berdasar dampak dan kelayakan", "membagi sama rata tanpa mempertimbangkan kebutuhan", "mengutamakan pengeluaran konsumsi tanpa evaluasi", "menunda semua pelayanan"],
+        "answer": 0,
+        "explanation": "Prioritas harus didasarkan pada urgensi, dampak, kelayakan, dan sasaran kebijakan.",
+        "check": "Bandingkan pilihan berdasarkan dampak kebutuhan mendesak."
+      },
+      {
+        "subject": "Bahasa Indonesia · Judul",
+        "prompt": "Penulisan judul yang paling tepat adalah...",
+        "options": [
+          "Analisis Kandungan Gizi Kulit Pisang Pada Industri Rumah Tangga di Yogyakarta",
+          "Analisis Kandungan Gizi Kulit Pisang pada Industri Rumah Tangga di Yogyakarta",
+          "Analisis kandungan gizi kulit pisang pada industri rumah tangga di Yogyakarta",
+          "analisis Kandungan Gizi Kulit Pisang Pada Industri Rumah Tangga Di Yogyakarta"
+        ],
+        "answer": 1,
+        "explanation": "Huruf awal kata utama diberi kapital; kata tugas umum seperti pada dan di ditulis kecil.",
+        "check": "Periksa kapitalisasi kata awal dan kata tugas dalam judul."
+      },
+      {
+        "subject": "Bahasa Indonesia · Judul",
+        "prompt": "Penulisan judul yang paling tepat ialah...",
+        "options": [
+          "Peningkatan Literasi Digital di Kalangan Pelajar",
+          "Peningkatan literasi digital Di Kalangan Pelajar",
+          "Peningkatan Literasi digital di Kalangan pelajar",
+          "peningkatan Literasi Digital di Kalangan Pelajar"
+        ],
+        "answer": 0,
+        "explanation": "Huruf awal kata utama dalam judul kapital, sedangkan kata tugas di ditulis dengan huruf kecil.",
+        "check": "Pastikan kata tugas tidak diberi kapital dan awal kalimat judul ditulis kapital."
+      },
+      {
+        "subject": "Bahasa Indonesia · Judul",
+        "prompt": "Manakah penulisan judul yang tepat?",
+        "options": [
+          "Pengaruh Air Terhadap Pertumbuhan Tanaman di Rumah",
+          "Pengaruh Air terhadap Pertumbuhan tanaman Di Rumah",
+          "pengaruh Air terhadap Pertumbuhan Tanaman di rumah",
+          "Pengaruh air terhadap pertumbuhan tanaman Di Rumah"
+        ],
+        "answer": 0,
+        "explanation": "Kata Air, Pertumbuhan, dan Tanaman sebagai kata utama diberi kapital; kata tugas terhadap dan di ditulis kecil.",
+        "check": "Periksa kapitalisasi kata utama dan kata tugas."
+      },
+      {
+        "subject": "Bahasa Indonesia · Judul",
+        "prompt": "Judul berikut yang mengikuti aturan kapitalisasi yang tepat adalah...",
+        "options": [
+          "Strategi Belajar Efektif untuk Siswa SMA",
+          "Strategi Belajar Efektif Untuk Siswa SMA",
+          "Strategi belajar efektif Untuk siswa SMA",
+          "strategi Belajar Efektif untuk Siswa sma"
+        ],
+        "answer": 0,
+        "explanation": "Kata untuk sebagai kata tugas ditulis kecil, sedangkan kata utama dan huruf awal kalimat ditulis kapital.",
+        "check": "Cermati kapitalisasi kata tugas untuk."
+      },
+      {
+        "subject": "Bahasa Indonesia · Judul",
+        "prompt": "Penulisan judul yang paling tepat adalah...",
+        "options": [
+          "peran Teknologi dalam Pembelajaran Masa Kini",
+          "Peran Teknologi Dalam Pembelajaran Masa Kini",
+          "Peran Teknologi dalam Pembelajaran Masa Kini",
+          "Peran teknologi dalam pembelajaran masa Kini"
+        ],
+        "answer": 2,
+        "explanation": "Huruf awal kalimat dan kata utama kapital, sedangkan kata tugas dalam ditulis kecil.",
+        "check": "Periksa huruf awal kalimat dan kata tugas dalam."
+      }
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>
