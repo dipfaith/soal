@@ -11,8 +11,6 @@
     { id: 'penalaran', name: 'Penalaran', icon: '🧠', description: 'Numerasi, aljabar, logika, dan pemecahan masalah' },
     { id: 'semua', name: 'Semua', icon: '📚', description: 'Latihan gabungan lintas mata pelajaran' },
     {
-      id: 'sd-6-inggris-uas1-01a',
-      quizName: 'uas1-01a',
       name: 'UAS Semester 1 — Bagian A',
       icon: '🗣️',
       description: '12 soal orisinal Bahasa Inggris SD Kelas 6, tingkat kesulitan 110',
@@ -23,8 +21,6 @@
       questionCount: 12
     },
     {
-      id: 'sd-6-inggris-uas1-01b',
-      quizName: 'uas1-01b',
       name: 'UAS Semester 1 — Bagian B',
       icon: '🗣️',
       description: '12 soal orisinal Bahasa Inggris SD Kelas 6, tingkat kesulitan 110',
@@ -35,8 +31,6 @@
       questionCount: 12
     },
     {
-      id: 'sd-6-inggris-uas1-01c',
-      quizName: 'uas1-01c',
       name: 'UAS Semester 1 — Bagian C',
       icon: '🗣️',
       description: '12 soal orisinal Bahasa Inggris SD Kelas 6, tingkat kesulitan 110',
@@ -47,8 +41,6 @@
       questionCount: 12
     },
     {
-      id: 'sd-3-inggris-uas1-01a',
-      quizName: 'uas1-01a',
       name: 'UAS Semester 1 — Bagian A',
       icon: '🗣️',
       description: '15 soal orisinal Bahasa Inggris SD Kelas 3, tingkat kesulitan 110',
@@ -59,8 +51,6 @@
       questionCount: 15
     },
     {
-      id: 'sd-3-inggris-uas1-01b',
-      quizName: 'uas1-01b',
       name: 'UAS Semester 1 — Bagian B',
       icon: '🗣️',
       description: '15 soal orisinal Bahasa Inggris SD Kelas 3, tingkat kesulitan 110',
@@ -71,8 +61,6 @@
       questionCount: 15
     },
     {
-      id: 'sd-3-inggris-uas1-01c',
-      quizName: 'uas1-01c',
       name: 'UAS Semester 1 — Bagian C',
       icon: '🗣️',
       description: '15 soal orisinal Bahasa Inggris SD Kelas 3, tingkat kesulitan 110',
@@ -83,8 +71,6 @@
       questionCount: 15
     },
     {
-      id: 'sd-3-inggris-uas1-01d',
-      quizName: 'uas1-01d',
       name: 'UAS Semester 1 — Bagian D',
       icon: '🗣️',
       description: '12 soal orisinal Bahasa Inggris SD Kelas 3, tingkat kesulitan 110',
@@ -95,8 +81,6 @@
       questionCount: 12
     },
     {
-      id: 'sd-2-inggris-uas1-01a',
-      quizName: 'uas1-01a',
       name: 'UAS Semester 1 — Bagian A',
       icon: '🗣️',
       description: '14 soal Bahasa Inggris SD Kelas 2',
@@ -107,8 +91,6 @@
       questionCount: 14
     },
     {
-      id: 'sd-2-inggris-uas1-01b',
-      quizName: 'uas1-01b',
       name: 'UAS Semester 1 — Bagian B',
       icon: '🗣️',
       description: '13 soal Bahasa Inggris SD Kelas 2',
@@ -119,8 +101,6 @@
       questionCount: 13
     },
     {
-      id: 'sd-2-inggris-uas1-01c',
-      quizName: 'uas1-01c',
       name: 'UAS Semester 1 — Bagian C',
       icon: '🗣️',
       description: '13 soal Bahasa Inggris SD Kelas 2',
@@ -131,8 +111,6 @@
       questionCount: 13
     },
     {
-      id: 'sd-2-matematika-uas1-01',
-      quizName: 'uas1-01',
       name: 'UAS Semester 1',
       icon: '🧮',
       description: '25 soal Matematika SD Kelas 2',
@@ -143,8 +121,6 @@
       questionCount: 25
     },
     {
-      id: 'sd-2-matematika-uas2-01',
-      quizName: 'uas2-01',
       name: 'UAS Semester 2',
       icon: '🧮',
       description: '25 soal Matematika SD Kelas 2',
@@ -155,8 +131,6 @@
       questionCount: 25
     },
     {
-      id: 'sd-2-matematika-uas2-02',
-      quizName: 'uas2-02',
       name: 'UAS Semester 2 Set 1',
       icon: '🧮',
       description: '10 soal orisinal Matematika SD Kelas 2, tingkat kesulitan 100',
@@ -167,8 +141,6 @@
       questionCount: 10
     },
     {
-      id: 'sd-2-matematika-uas2-03',
-      quizName: 'uas2-03',
       name: 'UAS Semester 2 Set 2',
       icon: '🧮',
       description: '10 soal orisinal Matematika SD Kelas 2, tingkat kesulitan 105',
@@ -179,8 +151,6 @@
       questionCount: 10
     },
     {
-      id: 'sd-2-matematika-uas2-04',
-      quizName: 'uas2-04',
       name: 'UAS Semester 2 Set 3',
       icon: '🧮',
       description: '10 soal orisinal Matematika SD Kelas 2, tingkat kesulitan 110',
@@ -191,8 +161,6 @@
       questionCount: 10
     },
     {
-      id: 'sd-2-matematika-uas2-05',
-      quizName: 'uas2-05',
       name: 'UAS Semester 2 Set 4',
       icon: '🧮',
       description: '10 soal orisinal Matematika SD Kelas 2, tingkat kesulitan 100',
@@ -203,8 +171,6 @@
       questionCount: 10
     },
     {
-      id: 'sd-5-matematika-uas1-01a',
-      quizName: 'uas1-01a',
       name: 'UAS Semester 1 (Bagian A)',
       icon: '🧮',
       description: 'Bagian A (soal 1–25) Matematika SD Kelas 5',
@@ -215,8 +181,6 @@
       questionCount: 25
     },
     {
-      id: 'sd-5-matematika-uas1-01b',
-      quizName: 'uas1-01b',
       name: 'UAS Semester 1 (Bagian B)',
       icon: '🧮',
       description: 'Bagian B (soal 26–50) Matematika SD Kelas 5',
@@ -227,8 +191,6 @@
       questionCount: 25
     },
     {
-      id: 'sd-5-matematika-uas1-01c',
-      quizName: 'uas1-01c',
       name: 'UAS Semester 1 (Bagian C)',
       icon: '🧮',
       description: 'Bagian C (soal 51–75) Matematika SD Kelas 5',
@@ -239,8 +201,6 @@
       questionCount: 25
     },
     {
-      id: 'sd-5-matematika-uas1-01d',
-      quizName: 'uas1-01d',
       name: 'UAS Semester 1 (Bagian D)',
       icon: '🧮',
       description: 'Bagian D (soal 76–100) Matematika SD Kelas 5',
@@ -251,8 +211,6 @@
       questionCount: 25
     },
     {
-      id: 'sd-5-matematika-uas1-02a',
-      quizName: 'uas1-02a',
       name: 'UAS Semester 1 Paket 2 (Bagian A)',
       icon: '🧮',
       description: 'Bagian A (pilihan ganda) Matematika SD Kelas 5',
@@ -263,8 +221,6 @@
       questionCount: 20
     },
     {
-      id: 'sd-5-matematika-uas1-02b',
-      quizName: 'uas1-02b',
       name: 'UAS Semester 1 Paket 2 (Bagian B)',
       icon: '🧮',
       description: 'Bagian B (pilihan ganda, isian & uraian) Matematika SD Kelas 5',
@@ -275,8 +231,6 @@
       questionCount: 20
     },
     {
-      id: 'sd-5-inggris-uas2-01a',
-      quizName: 'uas2-01a',
       name: 'UAS Semester 2 (Bagian A)',
       icon: '🗣️',
       description: '14 soal orisinal Bahasa Inggris SD Kelas 5',
@@ -287,8 +241,6 @@
       questionCount: 14
     },
     {
-      id: 'sd-5-inggris-uas2-01b',
-      quizName: 'uas2-01b',
       name: 'UAS Semester 2 (Bagian B)',
       icon: '🗣️',
       description: '13 soal orisinal Bahasa Inggris SD Kelas 5',
@@ -299,8 +251,6 @@
       questionCount: 13
     },
     {
-      id: 'sd-5-inggris-uas2-01c',
-      quizName: 'uas2-01c',
       name: 'UAS Semester 2 (Bagian C)',
       icon: '🗣️',
       description: '13 soal orisinal Bahasa Inggris SD Kelas 5',
@@ -311,8 +261,6 @@
       questionCount: 13
     },
     {
-      id: 'sd-5-ipa-uas1-01',
-      quizName: 'uas1-01',
       name: 'UAS Semester 1 (Set 1)',
       icon: '🔬',
       description: 'Set 1 dari 5: 10 soal orisinal IPA SD Kelas 5',
@@ -323,8 +271,6 @@
       questionCount: 10
     },
     {
-      id: 'sd-5-ipa-uas1-02',
-      quizName: 'uas1-02',
       name: 'UAS Semester 1 (Set 2)',
       icon: '🔬',
       description: 'Set 2 dari 5: 10 soal orisinal IPA SD Kelas 5',
@@ -335,8 +281,6 @@
       questionCount: 10
     },
     {
-      id: 'sd-5-ipa-uas1-03',
-      quizName: 'uas1-03',
       name: 'UAS Semester 1 (Set 3)',
       icon: '🔬',
       description: 'Set 3 dari 5: 10 soal orisinal IPA SD Kelas 5',
@@ -347,8 +291,6 @@
       questionCount: 10
     },
     {
-      id: 'sd-5-ipa-uas1-04',
-      quizName: 'uas1-04',
       name: 'UAS Semester 1 (Set 4)',
       icon: '🔬',
       description: 'Set 4 dari 5: 10 soal orisinal IPA SD Kelas 5',
@@ -359,8 +301,6 @@
       questionCount: 10
     },
     {
-      id: 'sd-5-ipa-uas1-05',
-      quizName: 'uas1-05',
       name: 'UAS Semester 1 (Set 5)',
       icon: '🔬',
       description: 'Set 5 dari 5: 10 soal orisinal IPA SD Kelas 5',
@@ -371,8 +311,6 @@
       questionCount: 10
     },
     {
-      id: 'smp-7-ipa-uas1-01',
-      quizName: 'uas1-01',
       name: 'UAS Semester 1',
       icon: '🔬',
       description: '10 soal IPA SMP Kelas 7 tentang besaran, kalor, termometer, dan reaksi kimia',
@@ -383,8 +321,6 @@
       questionCount: 10
     },
     {
-      id: 'smp-8-ipa-uas1-01',
-      quizName: 'uas1-01',
       name: 'UAS Semester 1',
       icon: '🔬',
       description: '20 soal IPA SMP Kelas 8 (Sel, Tubuh Makhluk Hidup, Usaha & Pesawat Sederhana)',
@@ -395,8 +331,6 @@
       questionCount: 20
     },
     {
-      id: 'smp-8-ipa-uas1-02',
-      quizName: 'uas1-02',
       name: 'UAS Semester 1 (Paket 2)',
       icon: '🔬',
       description: '20 soal IPA SMP Kelas 8 tentang gaya, Hukum Newton, dan ciri makhluk hidup',
@@ -407,8 +341,6 @@
       questionCount: 20
     },
     {
-      id: 'smp-8-ipa-uas1-03',
-      quizName: 'uas1-03',
       name: 'UAS Semester 1 (Paket 3)',
       icon: '🔬',
       description: '30 soal IPA SMP Kelas 8 Semester 1 berstandar nasional, 30% lebih menantang dari standar',
@@ -419,8 +351,6 @@
       questionCount: 30
     },
     {
-      id: 'smp-8-inggris-uas2-01',
-      quizName: 'uas2-01',
       name: 'UAS Semester 2',
       icon: '🗣️',
       description: '30 soal Bahasa Inggris SMP Kelas 8 dengan teks bacaan panjang dan tingkat kesulitan 120',
@@ -431,8 +361,6 @@
       questionCount: 30
     },
     {
-      id: 'smp-9-inggris-tka-smp-01a',
-      quizName: 'tka-smp-01a',
       name: 'TKA-SMP (Bagian A)',
       icon: '🗣️',
       description: 'Bagian A: soal 1–25 Bahasa Inggris SMP kelas 9 (reading, grammar, vocabulary & text structure)',
@@ -443,8 +371,6 @@
       questionCount: 25
     },
     {
-      id: 'smp-9-inggris-tka-smp-01b',
-      quizName: 'tka-smp-01b',
       name: 'TKA-SMP (Bagian B)',
       icon: '🗣️',
       description: 'Bagian B: soal 26–50 Bahasa Inggris SMP kelas 9 (narrative, procedure, cloze & text structure)',
@@ -455,8 +381,6 @@
       questionCount: 25
     },
     {
-      id: 'smp-7-ipa-uas2-01a',
-      quizName: 'uas2-01a',
       name: 'UAS Semester 2 (Bagian A)',
       icon: '🔬',
       description: 'Bagian A: 30 soal IPA SMP Kelas 7 tentang pengukuran, materi, sel, kalor, energi, ekologi, dan antariksa',
@@ -467,8 +391,6 @@
       questionCount: 30
     },
     {
-      id: 'smp-7-ipa-uas2-01b',
-      quizName: 'uas2-01b',
       name: 'UAS Semester 2 (Bagian B)',
       icon: '🔬',
       description: 'Bagian B: 30 soal IPA SMP Kelas 7 tentang cahaya, kalor, gaya, listrik, sel, ekologi, konservasi, dan antariksa',
@@ -479,8 +401,6 @@
       questionCount: 30
     },
     {
-      id: 'smp-7-ipa-uas2-02',
-      quizName: 'uas2-02',
       name: 'UAS Semester 2 (Paket 2)',
       icon: '🔬',
       description: '20 soal orisinal pilihan ganda IPA SMP kelas 7 tentang makhluk hidup, taksonomi, Tata Surya, dan fenomena astronomi',
@@ -491,8 +411,6 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-01a',
-      quizName: 'latihan-01a',
       name: 'Latihan 01 (Bagian A)',
       icon: '📚',
       description: 'Bagian A: Penalaran, Matematika & IPA persiapan masuk SMA',
@@ -503,8 +421,6 @@
       questionCount: 30
     },
     {
-      id: 'masuk-sma-semua-latihan-01b',
-      quizName: 'latihan-01b',
       name: 'Latihan 01 (Bagian B)',
       icon: '📚',
       description: 'Bagian B: IPA, IPS, Bahasa Inggris & PAI persiapan masuk SMA',
@@ -515,8 +431,6 @@
       questionCount: 30
     },
     {
-      id: 'masuk-sma-semua-latihan-02',
-      quizName: 'latihan-02',
       name: 'Latihan 02',
       icon: '📚',
       description: '15 soal orisinal besaran, optika, listrik, dan mekanika untuk persiapan masuk SMA',
@@ -527,8 +441,6 @@
       questionCount: 15
     },
     {
-      id: 'masuk-sma-semua-latihan-03',
-      quizName: 'latihan-03',
       name: 'Latihan 03',
       icon: '📚',
       description: '15 soal orisinal ekonomi, kebijakan publik, dan bahasa Indonesia untuk persiapan masuk SMA',
@@ -539,8 +451,6 @@
       questionCount: 15
     },
     {
-      id: 'masuk-sma-semua-latihan-04',
-      quizName: 'latihan-04',
       name: 'Latihan 04',
       icon: '📚',
       description: '15 soal orisinal TPA verbal, kuantitatif, dan penalaran untuk persiapan masuk SMA',
@@ -551,8 +461,6 @@
       questionCount: 15
     },
     {
-      id: 'masuk-sma-semua-latihan-05',
-      quizName: 'latihan-05',
       name: 'Latihan 05',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran untuk persiapan masuk SMA',
@@ -563,10 +471,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06a',
-      quizName: 'latihan-06a',
       name: 'Latihan 06a',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06a.html',
@@ -575,10 +481,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06b',
-      quizName: 'latihan-06b',
       name: 'Latihan 06b',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06b.html',
@@ -587,10 +491,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06c',
-      quizName: 'latihan-06c',
       name: 'Latihan 06c',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06c.html',
@@ -599,10 +501,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06d',
-      quizName: 'latihan-06d',
       name: 'Latihan 06d',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06d.html',
@@ -611,10 +511,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06e',
-      quizName: 'latihan-06e',
       name: 'Latihan 06e',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06e.html',
@@ -623,10 +521,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06f',
-      quizName: 'latihan-06f',
       name: 'Latihan 06f',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06f.html',
@@ -635,10 +531,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06g',
-      quizName: 'latihan-06g',
       name: 'Latihan 06g',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06g.html',
@@ -647,10 +541,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06h',
-      quizName: 'latihan-06h',
       name: 'Latihan 06h',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06h.html',
@@ -659,10 +551,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06i',
-      quizName: 'latihan-06i',
       name: 'Latihan 06i',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06i.html',
@@ -671,10 +561,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06j',
-      quizName: 'latihan-06j',
       name: 'Latihan 06j',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06j.html',
@@ -683,10 +571,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06k',
-      quizName: 'latihan-06k',
       name: 'Latihan 06k',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06k.html',
@@ -695,10 +581,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06l',
-      quizName: 'latihan-06l',
       name: 'Latihan 06l',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06l.html',
@@ -707,10 +591,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06m',
-      quizName: 'latihan-06m',
       name: 'Latihan 06m',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06m.html',
@@ -719,10 +601,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06n',
-      quizName: 'latihan-06n',
       name: 'Latihan 06n',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06n.html',
@@ -731,10 +611,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06o',
-      quizName: 'latihan-06o',
       name: 'Latihan 06o',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06o.html',
@@ -743,10 +621,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06p',
-      quizName: 'latihan-06p',
       name: 'Latihan 06p',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06p.html',
@@ -755,10 +631,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06q',
-      quizName: 'latihan-06q',
       name: 'Latihan 06q',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06q.html',
@@ -767,10 +641,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06r',
-      quizName: 'latihan-06r',
       name: 'Latihan 06r',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06r.html',
@@ -779,10 +651,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06s',
-      quizName: 'latihan-06s',
       name: 'Latihan 06s',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06s.html',
@@ -791,10 +661,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06t',
-      quizName: 'latihan-06t',
       name: 'Latihan 06t',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06t.html',
@@ -803,10 +671,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06u',
-      quizName: 'latihan-06u',
       name: 'Latihan 06u',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06u.html',
@@ -815,10 +681,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06v',
-      quizName: 'latihan-06v',
       name: 'Latihan 06v',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06v.html',
@@ -827,10 +691,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06w',
-      quizName: 'latihan-06w',
       name: 'Latihan 06w',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06w.html',
@@ -839,10 +701,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06x',
-      quizName: 'latihan-06x',
       name: 'Latihan 06x',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06x.html',
@@ -851,10 +711,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06y',
-      quizName: 'latihan-06y',
       name: 'Latihan 06y',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06y.html',
@@ -863,10 +721,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-06z',
-      quizName: 'latihan-06z',
       name: 'Latihan 06z',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-06z.html',
@@ -875,10 +731,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07a',
-      quizName: 'latihan-07a',
       name: 'Latihan 07a',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07a.html',
@@ -887,10 +741,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07b',
-      quizName: 'latihan-07b',
       name: 'Latihan 07b',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07b.html',
@@ -899,10 +751,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07c',
-      quizName: 'latihan-07c',
       name: 'Latihan 07c',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07c.html',
@@ -911,10 +761,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07d',
-      quizName: 'latihan-07d',
       name: 'Latihan 07d',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07d.html',
@@ -923,10 +771,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07e',
-      quizName: 'latihan-07e',
       name: 'Latihan 07e',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07e.html',
@@ -935,10 +781,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07f',
-      quizName: 'latihan-07f',
       name: 'Latihan 07f',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07f.html',
@@ -947,10 +791,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07g',
-      quizName: 'latihan-07g',
       name: 'Latihan 07g',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07g.html',
@@ -959,10 +801,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07h',
-      quizName: 'latihan-07h',
       name: 'Latihan 07h',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07h.html',
@@ -971,10 +811,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07i',
-      quizName: 'latihan-07i',
       name: 'Latihan 07i',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07i.html',
@@ -983,10 +821,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07j',
-      quizName: 'latihan-07j',
       name: 'Latihan 07j',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07j.html',
@@ -995,10 +831,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07k',
-      quizName: 'latihan-07k',
       name: 'Latihan 07k',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07k.html',
@@ -1007,10 +841,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07l',
-      quizName: 'latihan-07l',
       name: 'Latihan 07l',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07l.html',
@@ -1019,10 +851,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07m',
-      quizName: 'latihan-07m',
       name: 'Latihan 07m',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07m.html',
@@ -1031,10 +861,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07n',
-      quizName: 'latihan-07n',
       name: 'Latihan 07n',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07n.html',
@@ -1043,10 +871,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07o',
-      quizName: 'latihan-07o',
       name: 'Latihan 07o',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07o.html',
@@ -1055,10 +881,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07p',
-      quizName: 'latihan-07p',
       name: 'Latihan 07p',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07p.html',
@@ -1067,10 +891,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07q',
-      quizName: 'latihan-07q',
       name: 'Latihan 07q',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07q.html',
@@ -1079,10 +901,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07r',
-      quizName: 'latihan-07r',
       name: 'Latihan 07r',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07r.html',
@@ -1091,10 +911,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07s',
-      quizName: 'latihan-07s',
       name: 'Latihan 07s',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07s.html',
@@ -1103,10 +921,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07t',
-      quizName: 'latihan-07t',
       name: 'Latihan 07t',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07t.html',
@@ -1115,10 +931,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07u',
-      quizName: 'latihan-07u',
       name: 'Latihan 07u',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07u.html',
@@ -1127,10 +941,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07v',
-      quizName: 'latihan-07v',
       name: 'Latihan 07v',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07v.html',
@@ -1139,10 +951,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07w',
-      quizName: 'latihan-07w',
       name: 'Latihan 07w',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07w.html',
@@ -1151,10 +961,8 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-semua-latihan-07x',
-      quizName: 'latihan-07x',
       name: 'Latihan 07x',
-      icon: '??',
+      icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
       href: 'masuk-sma/semua/latihan-07x.html',
@@ -1163,8 +971,6 @@
       questionCount: 20
     },
     {
-      id: 'masuk-sma-penalaran-latihan-02a',
-      quizName: 'latihan-02a',
       name: 'Latihan 02 (Bagian A)',
       icon: '🧠',
       description: 'Bagian A: Numerasi, matematika, dan logika masuk SMA',
@@ -1175,8 +981,6 @@
       questionCount: 23
     },
     {
-      id: 'masuk-sma-penalaran-latihan-02b',
-      quizName: 'latihan-02b',
       name: 'Latihan 02 (Bagian B)',
       icon: '🧠',
       description: 'Bagian B: Numerasi, matematika, dan logika masuk SMA',
