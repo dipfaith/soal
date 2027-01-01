@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Latihan TPA seleksi masuk SMA: antonim, analogi, kuantitatif, dan penalaran.">
+  <title>Latihan Tes Masuk SMA — latihan-05</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body class="sma-quiz">
+  <main class="page page--sma">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero">
+      <div class="hero-topline">
+        <div class="eyebrow">Masuk SMA • Semua Mata Pelajaran • latihan-05</div>
+        <div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div>
+      </div>
+      <h1>Latihan Tes Masuk SMA — Paket 05</h1>
+      <p class="intro">Paket orisinal berisi 20 soal TPA pilihan ganda tentang antonim, analogi, kuantitatif, dan penalaran.</p>
+      <div class="chips" aria-label="Topik yang dilatih">
+        <span class="chip">Antonim</span><span class="chip">Analogi</span><span class="chip">Kuantitatif</span><span class="chip">Penalaran</span>
+      </div>
+      <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban untuk setiap soal, lalu tekan <strong>Periksa Jawaban</strong>.</p>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>20 soal &middot; Pilih satu jawaban tiap nomor</p></div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="submit-button" class="primary" type="submit">Periksa Jawaban</button>
+        <button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button>
+        <span id="notice" class="notice" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2>
+      <div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p>
+      <h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><p>Kerjakan dengan teliti, lalu gunakan pembahasan untuk memeriksa cara berpikirmu.</p><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [
+      {"subject":"TPA · Antonim","prompt":"Antonim kata \"mandiri\" adalah...","options":["berdaya","bergantung","berinisiatif","bertanggung jawab"],"answer":1,"explanation":"Mandiri berarti dapat berdiri sendiri; bergantung merupakan lawan yang paling tepat.","check":"Cari lawan makna yang paling langsung."},
+      {"subject":"TPA · Antonim","prompt":"Antonim kata \"temporer\" adalah...","options":["sementara","kekal","sesaat","fana"],"answer":1,"explanation":"Temporer berarti sementara atau tidak kekal; kekal adalah lawannya.","check":"Bandingkan sifat waktu sementara dengan kekal."},
+      {"subject":"TPA · Antonim","prompt":"Antonim kata \"ekspansif\" adalah...","options":["meluas","menyempit","berkembang","melimpah"],"answer":1,"explanation":"Ekspansif cenderung meluas; menyempit merupakan lawan makna yang tepat.","check":"Pilih lawan makna yang berhubungan dengan luas atau sempit."},
+      {"subject":"TPA · Antonim","prompt":"Antonim kata \"koheren\" adalah...","options":["selaras","runtut","terputus-putus","logis"],"answer":2,"explanation":"Koheren berarti saling berkaitan dan runtut; terputus-putus adalah lawannya.","check":"Cari kata yang menunjukkan hubungan antarbagian tidak utuh."},
+      {"subject":"TPA · Antonim","prompt":"Antonim kata \"progresif\" adalah...","options":["maju","dinamis","mundur","inovatif"],"answer":2,"explanation":"Progresif berarti bergerak maju atau berkembang; mundur adalah lawannya.","check":"Bandingkan arah maju dengan arah mundur."},
+      {"subject":"TPA · Analogi","prompt":"Kunci : Pintu = Pena : ...","options":["buku","tinta","menulis","kertas"],"answer":2,"explanation":"Kunci digunakan untuk membuka pintu; pena digunakan untuk menulis.","check":"Pertahankan hubungan alat–fungsi utama."},
+      {"subject":"TPA · Analogi","prompt":"Hujan : Basah = Panas : ...","options":["dingin","kering","terbakar","lembap"],"answer":2,"explanation":"Hujan dapat menyebabkan sesuatu basah; panas dapat menyebabkan sesuatu terbakar.","check":"Hubungkan sebab dengan akibat yang umum."},
+      {"subject":"TPA · Analogi","prompt":"Dokter : Rumah Sakit = Guru : ...","options":["kelas","sekolah","pelajar","buku"],"answer":1,"explanation":"Dokter bekerja terutama di rumah sakit; guru bekerja terutama di sekolah.","check":"Jaga hubungan profesi–tempat kerja utama."},
+      {"subject":"TPA · Analogi","prompt":"Biji : Pohon = Telur : ...","options":["ayam","sarang","anak ayam","burung"],"answer":2,"explanation":"Biji dapat tumbuh menjadi pohon; telur dapat menetas menjadi anak ayam.","check":"Hubungkan tahap awal dengan hasil perkembangan."},
+      {"subject":"TPA · Analogi","prompt":"Kompas : Arah = Termometer : ...","options":["suhu","panjang","waktu","massa"],"answer":0,"explanation":"Kompas mengukur arah; termometer mengukur suhu.","check":"Pertahankan hubungan alat–besaran yang diukur."},
+      {"subject":"TPA · Kuantitatif","prompt":"Jika sebuah bus menempuh 240 km dalam 6 jam, kecepatan rata-ratanya adalah...","options":["30 km/jam","40 km/jam","45 km/jam","60 km/jam"],"answer":1,"explanation":"Kecepatan rata-rata = jarak/waktu = 240/6 = 40 km/jam.","check":"Bagikan jarak dengan waktu."},
+      {"subject":"TPA · Kuantitatif","prompt":"Nilai 35% dari 400 adalah...","options":["120","140","150","175"],"answer":1,"explanation":"35% × 400 = 0,35 × 400 = 140.","check":"Ubah persen menjadi desimal lalu kalikan."},
+      {"subject":"TPA · Kuantitatif","prompt":"Perbandingan usia Ana dan Budi adalah 4 : 7. Jika Budi 28 tahun, usia Ana adalah...","options":["14 tahun","16 tahun","18 tahun","21 tahun"],"answer":1,"explanation":"Satu bagian = 28/7 = 4; Ana = 4 × 4 = 16 tahun.","check":"Gunakan faktor pengali perbandingan."},
+      {"subject":"TPA · Kuantitatif","prompt":"Jika 3x - 7 = 20, nilai x adalah...","options":["7","9","11","13"],"answer":1,"explanation":"3x = 27, sehingga x = 9.","check":"Pindahkan konstanta lalu bagi koefisien."},
+      {"subject":"TPA · Kuantitatif","prompt":"Harga Rp240.000 didiskon 25%. Harga yang dibayar adalah...","options":["Rp180.000","Rp190.000","Rp200.000","Rp210.000"],"answer":0,"explanation":"Diskon = 25% × 240.000 = 60.000; pembayaran = 240.000 - 60.000 = 180.000.","check":"Kurangkan nilai diskon dari harga awal."},
+      {"subject":"TPA · Penalaran","prompt":"Semua peserta workshop membawa kartu. Nila adalah peserta workshop. Kesimpulan yang tepat adalah...","options":["Nila tidak membawa kartu","Nila membawa kartu","Kartu hanya untuk Nila","Semua orang bernama Nila peserta"],"answer":1,"explanation":"Jika Nila termasuk peserta dan semua peserta membawa kartu, Nila membawa kartu.","check":"Gunakan silogisme semua A adalah B."},
+      {"subject":"TPA · Penalaran","prompt":"Urutan 2, 6, 12, 20, 30, ... menggunakan pola...","options":["n² + n","n² - n","2n + 1","n³ + 1"],"answer":0,"explanation":"Untuk n = 1,2,3,..., n² + n menghasilkan 2,6,12,20,30.","check":"Cocokkan nomor urut dengan rumus."},
+      {"subject":"TPA · Penalaran","prompt":"Jika hujan deras turun, jalan dibanjiri. Jalan dibanjiri. Kesimpulan yang pasti benar adalah...","options":["hujan deras pasti turun","hujan deras tidak turun","jalan dibanjiri dapat disebabkan hujan deras","jalan kering"],"answer":2,"explanation":"Pernyataan awal tidak menutup kemungkinan penyebab lain, sehingga hanya dapat disimpulkan bahwa hujan deras merupakan salah satu kemungkinan penyebab.","check":"Hindari mengubah implikasi menjadi kesimpulan balik."},
+      {"subject":"TPA · Penalaran","prompt":"Empat buku disusun: buku A di kiri B, B di kiri C, C di kiri D. Buku paling kiri adalah...","options":["A","B","C","D"],"answer":0,"explanation":"Urutan dari kiri adalah A–B–C–D, sehingga A paling kiri.","check":"Susun hubungan kiri-kanan secara berantai."},
+      {"subject":"TPA · Penalaran","prompt":"Tidak ada siswa kelas X yang datang terlambat. Beberapa siswa di aula adalah kelas X. Kesimpulan yang tepat adalah...","options":["semua siswa aula datang terlambat","tidak ada siswa kelas X di aula","siswa kelas X di aula tidak datang terlambat","setiap siswa terlambat kelas X"],"answer":2,"explanation":"Jika tidak ada siswa kelas X yang terlambat, siswa kelas X yang berada di aula pun tidak terlambat.","check":"Gabungkan sifat kelas X dengan keberadaan sebagian siswa kelas X."}
+    ];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>
