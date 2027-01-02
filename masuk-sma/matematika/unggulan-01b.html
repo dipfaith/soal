@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Latihan Matematika seleksi masuk SMA unggulan.">
+  <title>Latihan Tes Masuk SMA — unggulan-01b</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body class="sma-quiz">
+  <main class="page page--sma">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero">
+      <div class="hero-topline"><div class="eyebrow">Masuk SMA • Matematika • unggulan-01b</div><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div>
+      <h1>Latihan Matematika Masuk SMA Unggulan — Unggulan 01 (Bagian B)</h1>
+      <p class="intro">Paket orisinal berisi 15 soal pilihan ganda dari kompetensi Matematika seleksi masuk SMA unggulan.</p>
+      <div class="chips"><span class="chip">Aljabar</span><span class="chip">Geometri</span><span class="chip">Statistika</span><span class="chip">Logika</span></div>
+      <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban untuk setiap soal, lalu tekan <strong>Periksa Jawaban</strong>.</p>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>15 soal &middot; Pilih satu jawaban tiap nomor</p></div>
+      <div id="questions"></div>
+      <div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><p>Kerjakan dengan teliti, lalu gunakan pembahasan untuk memeriksa cara berpikirmu.</p><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [{"subject":"Matematika · Trigonometri","prompt":"Jika tan x=3/4 dengan x lancip, nilai sin x·cos x adalah...","options":["12/25","9/25","7/25","3/4"],"answer":0,"explanation":"Segitiga 3-4-5: sin=3/5, cos=4/5, hasil 12/25.","check":"Gunakan segitiga siku-siku."},{"subject":"Matematika · Barisan Aritmetika","prompt":"Suku tengah barisan aritmetika adalah 20, suku terakhir 38, dan suku ketiga 14. Banyak suku adalah...","options":["9","10","11","12"],"answer":2,"explanation":"a=8,b=3; 38=8+(n-1)3, n=11.","check":"Temukan a dan beda."},{"subject":"Matematika · Sudut Jarum Jam","prompt":"Sudut terkecil pada pukul 03.20 adalah...","options":["10°","20°","30°","40°"],"answer":0,"explanation":"Jarum panjang 120°, jarum pendek 110°, selisih 10°.","check":"Hitung posisi kedua jarum."},{"subject":"Matematika · Perbandingan Luas","prompt":"Luas bujur sangkar besar 9 kali kecil. Perbandingan sisi panjang dan pendek persegi panjang pembentuknya adalah...","options":["2:1","3:2","4:3","5:4"],"answer":0,"explanation":"Jika sisi panjang a dan pendek b, (a+b)=3(b-a), sehingga a:b=2:1.","check":"Gunakan hubungan sisi besar dan kecil."},{"subject":"Matematika · Tabung","prompt":"Tabung berjari-jari 10 cm dan tinggi 50 cm. Jika π=3,14, volumenya adalah...","options":["15.700 cm³","31.400 cm³","47.100 cm³","62.800 cm³"],"answer":0,"explanation":"V=3,14×10²×50=15.700 cm³.","check":"Gunakan rumus πr²t."},{"subject":"Matematika · Lingkaran","prompt":"Sudut keliling menghadap busur yang sama dengan sudut pusat 80°. Sudut keliling adalah...","options":["40°","80°","120°","160°"],"answer":0,"explanation":"Sudut keliling setengah sudut pusat: 80/2=40°.","check":"Sudut pusat dua kali sudut keliling."},{"subject":"Matematika · Barisan Geometri","prompt":"Pada barisan geometri 2,6,18,54,... nilai (u3-u6)/(u2-u4) adalah...","options":["3","-3","1/3","-1/3"],"answer":0,"explanation":"u3-u6=18-162=-144; u2-u4=6-54=-48; rasio 3.","check":"Hitung selisih suku lalu bagi."},{"subject":"Matematika · Statistik","prompt":"Enam nilai memiliki rata-rata 7, median 7, jangkauan 8, dan IQR 4. Jumlah dua nilai tertinggi adalah...","options":["18","20","22","24"],"answer":1,"explanation":"Jumlah total42. Dengan x1=x6-8 dan x2=x5-4, diperoleh x5+x6=20.","check":"Gunakan hubungan rata-rata, jangkauan, dan IQR."},{"subject":"Matematika · Kesebangunan","prompt":"Dua segitiga sebangun memiliki alas 8 cm dan 4 cm serta jarak antara alas 6 cm. Jumlah luasnya adalah...","options":["20 cm²","24 cm²","28 cm²","32 cm²"],"answer":0,"explanation":"Tinggi segitiga 4 cm dan 2 cm; luas=1/2×8×4 +1/2×4×2=20.","check":"Gunakan perbandingan tinggi dengan alas."},{"subject":"Matematika · Bentuk Akar","prompt":"Bentuk sederhana dari √(12+√140) adalah...","options":["√7+√5","√8+√4","√10+√2","√6+√6"],"answer":0,"explanation":"√140=2√35 dan 12=7+5, sehingga √7+√5.","check":"Cari dua bilangan dengan jumlah 12 dan hasil kali35."},{"subject":"Matematika · Bentuk Akar","prompt":"Nilai dari (∛x^6)(∛x^3)/x adalah...","options":["x","x²","x³","1"],"answer":1,"explanation":"∛x^6=x², ∛x^3=x, hasil x²·x/x=x².","check":"Ubah akar menjadi pangkat pecahan."},{"subject":"Matematika · Sistem Garis","prompt":"Garis 2x+y=4 dan x-y=1 berpotongan di (5/3,2/3). Agar garis 3x+my=7 melalui titik itu, nilai m adalah...","options":["2","3","4","5"],"answer":1,"explanation":"3(5/3)+m(2/3)=7 =>5+2m/3=7 =>m=3.","check":"Substitusi titik potong ke garis ketiga."},{"subject":"Matematika · Persamaan Garis","prompt":"Garis melalui titik potong 2x+y=7 dan x-y=2 serta tegak lurus x-y=2 mempunyai persamaan...","options":["x+y-4=0","x-y-2=0","2x+y-7=0","x+y+4=0"],"answer":0,"explanation":"Titik potong (3,1). x-y=2 bergradien1, garis tegak bergradien-1: y-1=-1(x-3) =>x+y-4=0.","check":"Gunakan perkalian gradien -1."},{"subject":"Matematika · Garis dan Parabola","prompt":"Garis y=x+1 memotong parabola y=x²-2x+1 pada titik dengan x=0 dan x=3. Titik lain selain (0,1) adalah...","options":["(3,4)","(3,5)","(4,3)","(4,5)"],"answer":0,"explanation":"Untuk x=3, y=3+1=4.","check":"Substitusi nilai x ke garis."},{"subject":"Matematika · Fungsi Kuadrat","prompt":"Jika akar-akar x²-px+2p=0 positif, jumlah kuadrat akar mempunyai minimum...","options":["-4","-2","0","4"],"answer":0,"explanation":"Jumlah kuadrat=p²-4p=(p-2)²-4, minimum -4.","check":"Gunakan jumlah dan hasil kali akar."}];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

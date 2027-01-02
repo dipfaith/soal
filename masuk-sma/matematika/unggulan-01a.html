@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Latihan Matematika seleksi masuk SMA unggulan.">
+  <title>Latihan Tes Masuk SMA — unggulan-01a</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body class="sma-quiz">
+  <main class="page page--sma">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero">
+      <div class="hero-topline"><div class="eyebrow">Masuk SMA • Matematika • unggulan-01a</div><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div>
+      <h1>Latihan Matematika Masuk SMA Unggulan — Unggulan 01 (Bagian A)</h1>
+      <p class="intro">Paket orisinal berisi 15 soal pilihan ganda dari kompetensi Matematika seleksi masuk SMA unggulan.</p>
+      <div class="chips"><span class="chip">Aljabar</span><span class="chip">Geometri</span><span class="chip">Statistika</span><span class="chip">Logika</span></div>
+      <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban untuk setiap soal, lalu tekan <strong>Periksa Jawaban</strong>.</p>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>15 soal &middot; Pilih satu jawaban tiap nomor</p></div>
+      <div id="questions"></div>
+      <div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><p>Kerjakan dengan teliti, lalu gunakan pembahasan untuk memeriksa cara berpikirmu.</p><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [{"subject":"Matematika · Sistem Persamaan","prompt":"Dalam kandang ada ayam dan kambing. Jika jumlah kepala 18 dan jumlah kaki 52, banyak ayam adalah...","options":["8","10","12","14"],"answer":1,"explanation":"Misalkan ayam x dan kambing y: x+y=18, 2x+4y=52; diperoleh x=10.","check":"Susun dua persamaan dari kepala dan kaki."},{"subject":"Matematika · Segitiga","prompt":"Sebuah segitiga siku-siku memiliki sisi 9 cm, 12 cm, dan 15 cm. Luasnya adalah...","options":["54 cm²","72 cm²","108 cm²","135 cm²"],"answer":0,"explanation":"Luas = 1/2 × 9 × 12 = 54 cm².","check":"Gunakan dua sisi tegak sebagai alas dan tinggi."},{"subject":"Matematika · Statistik","prompt":"Empat nilai memiliki rata-rata 10. Setelah nilai terkecil dikeluarkan, rata-rata tiga nilai menjadi 11. Setelah nilai terbesar dikeluarkan, rata-rata tiga nilai menjadi 8,5. Jangkauan data adalah...","options":["7,5","8","8,5","9"],"answer":0,"explanation":"Jumlah 40. Nilai terkecil 7; nilai terbesar 14,5; jangkauan 7,5.","check":"Hitung jumlah total lalu nilai ekstrem."},{"subject":"Matematika · Lingkaran","prompt":"Dua tali busur berpotongan di dalam lingkaran. Sudut yang terbentuk sama dengan setengah jumlah busur yang diapit. Jika busur yang diapit 50° dan 70°, sudutnya...","options":["60°","70°","80°","120°"],"answer":0,"explanation":"Sudut = 1/2(50+70)=60°.","check":"Jumlah kedua busur lalu dibagi dua."},{"subject":"Matematika · Eksponen","prompt":"Jika A^(2x)=3, nilai A^(6x)-A^(-2x) adalah...","options":["26 2/3","27 1/3","28","29"],"answer":0,"explanation":"A^(6x)=3³=27 dan A^(-2x)=1/3, sehingga 27-1/3=26 2/3.","check":"Gunakan pangkat kelipatan 2x."},{"subject":"Matematika · Persamaan Garis","prompt":"Gradien garis melalui (2,3) dan (6,11) adalah...","options":["1","2","3","4"],"answer":1,"explanation":"m=(11-3)/(6-2)=8/4=2.","check":"Selisih y dibagi selisih x."},{"subject":"Matematika · Segitiga","prompt":"Segitiga dengan sisi 7 cm, 8 cm, dan 9 cm. Panjang ruas singgung dari titik sudut antara sisi 7 cm dan 8 cm adalah...","options":["3 cm","4 cm","5 cm","6 cm"],"answer":0,"explanation":"Ruas singgung = (7+8-9)/2=3 cm.","check":"Gunakan selisih semiperimeter dengan sisi depan."},{"subject":"Matematika · Pekerjaan Bersama","prompt":"Budi menyelesaikan pekerjaan dalam 20 hari dan Toni dalam 30 hari. Bersama-sama selesai dalam...","options":["10 hari","12 hari","15 hari","18 hari"],"answer":1,"explanation":"1/t=1/20+1/30=1/12, sehingga t=12 hari.","check":"Jumlah laju pekerjaan."},{"subject":"Matematika · Perbandingan","prompt":"Budi:Rani=2:3 dan Rani:Tini=4:5. Jika Rani-Budi=20, Budi+Tini adalah...","options":["95","105","115","125"],"answer":2,"explanation":"Samakan Rani: B:R=8:12, R:T=12:15. R-B=4 bagian=20, satu bagian5; B+T=40+75=115.","check":"Samakan bagian Rani."},{"subject":"Matematika · Eksponen dan Logaritma","prompt":"Jika 2^(x+1)=32, nilai x adalah...","options":["3","4","5","6"],"answer":1,"explanation":"2^(x+1)=2^5, sehingga x+1=5 dan x=4.","check":"Samakan basis."},{"subject":"Matematika · Aritmetika Sosial","prompt":"Barang dibeli Rp200.000 dan dijual dengan untung 15%. Harga jual adalah...","options":["Rp220.000","Rp230.000","Rp240.000","Rp250.000"],"answer":1,"explanation":"Untung=15%×200.000=30.000; jual=230.000.","check":"Tambahkan untung pada harga beli."},{"subject":"Matematika · Barisan Geometri","prompt":"Dua suku berikutnya dari 2, 6, 18, 54, ... adalah...","options":["108 dan 162","162 dan 486","162 dan 324","216 dan 648"],"answer":1,"explanation":"Rasio 3; suku berikut 162 dan 486.","check":"Kalikan setiap suku dengan rasio."},{"subject":"Matematika · Segitiga","prompt":"Untuk segitiga dengan sisi 5 cm dan 7 cm, bilangan bulat terbesar yang dapat menjadi sisi ketiga adalah...","options":["11 cm","12 cm","13 cm","14 cm"],"answer":0,"explanation":"Syarat x<5+7=12, sehingga terbesar 11.","check":"Gunakan ketaksamaan segitiga."},    {"subject":"Matematika · Statistik","prompt":"Empat muatan truk 4, 6, 8, dan 10 ton. Muatan kelima 1 ton di atas rata-rata kelima truk. Muatan A 4 ton ditambah muatan kelima adalah...","options":["11,25 ton","12 ton","12,25 ton","13 ton"],"answer":2,"explanation":"Misalkan muatan kelima E dan rata-rata m. E=m+1 dan m=(28+E)/5, sehingga E=8,25 dan A+E=12,25.","check":"Nyatakan muatan kelima dari rata-rata lima truk."},{"subject":"Matematika · Persamaan Kuadrat","prompt":"Nilai minimum x²-6x+10 adalah...","options":["-1","1","10","19"],"answer":1,"explanation":"x²-6x+10=(x-3)²+1, minimum 1.","check":"Lengkapi kuadrat."}];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

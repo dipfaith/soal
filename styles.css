@@ -432,6 +432,10 @@ input {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+.quiz-date-pill {
+  white-space: nowrap;
+}
+
 .empty-state-msg {
   margin: 0;
   padding: 16px;

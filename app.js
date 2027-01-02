@@ -72,6 +72,19 @@
     return (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
   }
 
+  function formatCreatedAt(value) {
+    var parts = String(value || '').split('-');
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
+    if (parts.length !== 3) {
+      return value || '';
+    }
+    var month = Number(parts[1]);
+    if (!parts[0] || !parts[2] || month < 1 || month > 12) {
+      return value || '';
+    }
+    return parts[2] + ' ' + months[month - 1] + ' ' + parts[0];
+  }
+
   function getOneMonthAgo(now) {
     var cutoff = new Date(now.getTime());
     var day = cutoff.getDate();
@@ -162,7 +175,7 @@
     var packages = getPackagesForLevel(state.selectedLevel);
     var filtered = [];
     var totalQuestions = 0;
-    var i, pkg, card, iconEl, infoEl, topEl, codeEl, countEl, nameEl, metaEl;
+    var i, pkg, card, iconEl, infoEl, topEl, codeEl, countEl, dateEl, nameEl, metaEl;
 
     els.quizGrid.innerHTML = '';
 
@@ -212,8 +225,14 @@
       countEl.className = 'pill pill-neutral quiz-count-pill';
       countEl.textContent = (pkg.questionCount || 0) + ' soal';
 
+      dateEl = doc.createElement('span');
+      dateEl.className = 'pill pill-neutral quiz-date-pill';
+      dateEl.textContent = pkg.createdAt ? 'Dibuat ' + formatCreatedAt(pkg.createdAt) : '';
+      dateEl.hidden = !pkg.createdAt;
+
       topEl.appendChild(codeEl);
       topEl.appendChild(countEl);
+      topEl.appendChild(dateEl);
 
       nameEl = doc.createElement('span');
       nameEl.className = 'subject-name';

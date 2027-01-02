@@ -12,6 +12,7 @@
     { id: 'semua', name: 'Semua', icon: '📚', description: 'Latihan gabungan lintas mata pelajaran' },
     {
       name: 'UAS Semester 1 — Bagian A',
+      createdAt: '2026-12-26',
       icon: '🗣️',
       description: '12 soal orisinal Bahasa Inggris SD Kelas 6, tingkat kesulitan 110',
       subject: 'inggris',
@@ -22,6 +23,7 @@
     },
     {
       name: 'UAS Semester 1 — Bagian B',
+      createdAt: '2026-12-26',
       icon: '🗣️',
       description: '12 soal orisinal Bahasa Inggris SD Kelas 6, tingkat kesulitan 110',
       subject: 'inggris',
@@ -32,6 +34,7 @@
     },
     {
       name: 'UAS Semester 1 — Bagian C',
+      createdAt: '2026-12-26',
       icon: '🗣️',
       description: '12 soal orisinal Bahasa Inggris SD Kelas 6, tingkat kesulitan 110',
       subject: 'inggris',
@@ -42,6 +45,7 @@
     },
     {
       name: 'UAS Semester 1 — Bagian A',
+      createdAt: '2026-12-26',
       icon: '🗣️',
       description: '15 soal orisinal Bahasa Inggris SD Kelas 3, tingkat kesulitan 110',
       subject: 'inggris',
@@ -52,6 +56,7 @@
     },
     {
       name: 'UAS Semester 1 — Bagian B',
+      createdAt: '2026-12-26',
       icon: '🗣️',
       description: '15 soal orisinal Bahasa Inggris SD Kelas 3, tingkat kesulitan 110',
       subject: 'inggris',
@@ -62,6 +67,7 @@
     },
     {
       name: 'UAS Semester 1 — Bagian C',
+      createdAt: '2026-12-26',
       icon: '🗣️',
       description: '15 soal orisinal Bahasa Inggris SD Kelas 3, tingkat kesulitan 110',
       subject: 'inggris',
@@ -72,6 +78,7 @@
     },
     {
       name: 'UAS Semester 1 — Bagian D',
+      createdAt: '2026-12-26',
       icon: '🗣️',
       description: '12 soal orisinal Bahasa Inggris SD Kelas 3, tingkat kesulitan 110',
       subject: 'inggris',
@@ -82,6 +89,7 @@
     },
     {
       name: 'UAS Semester 1 — Bagian A',
+      createdAt: '2026-12-25',
       icon: '🗣️',
       description: '14 soal Bahasa Inggris SD Kelas 2',
       subject: 'inggris',
@@ -92,6 +100,7 @@
     },
     {
       name: 'UAS Semester 1 — Bagian B',
+      createdAt: '2026-12-25',
       icon: '🗣️',
       description: '13 soal Bahasa Inggris SD Kelas 2',
       subject: 'inggris',
@@ -102,6 +111,7 @@
     },
     {
       name: 'UAS Semester 1 — Bagian C',
+      createdAt: '2026-12-25',
       icon: '🗣️',
       description: '13 soal Bahasa Inggris SD Kelas 2',
       subject: 'inggris',
@@ -112,6 +122,7 @@
     },
     {
       name: 'UAS Semester 1',
+      createdAt: '2026-12-18',
       icon: '🧮',
       description: '25 soal Matematika SD Kelas 2',
       subject: 'matematika',
@@ -122,6 +133,7 @@
     },
     {
       name: 'UAS Semester 2',
+      createdAt: '2026-12-18',
       icon: '🧮',
       description: '25 soal Matematika SD Kelas 2',
       subject: 'matematika',
@@ -132,6 +144,7 @@
     },
     {
       name: 'UAS Semester 2 Set 1',
+      createdAt: '2026-12-21',
       icon: '🧮',
       description: '10 soal orisinal Matematika SD Kelas 2, tingkat kesulitan 100',
       subject: 'matematika',
@@ -142,6 +155,7 @@
     },
     {
       name: 'UAS Semester 2 Set 2',
+      createdAt: '2026-12-21',
       icon: '🧮',
       description: '10 soal orisinal Matematika SD Kelas 2, tingkat kesulitan 105',
       subject: 'matematika',
@@ -152,6 +166,7 @@
     },
     {
       name: 'UAS Semester 2 Set 3',
+      createdAt: '2026-12-21',
       icon: '🧮',
       description: '10 soal orisinal Matematika SD Kelas 2, tingkat kesulitan 110',
       subject: 'matematika',
@@ -162,6 +177,7 @@
     },
     {
       name: 'UAS Semester 2 Set 4',
+      createdAt: '2026-12-23',
       icon: '🧮',
       description: '10 soal orisinal Matematika SD Kelas 2, tingkat kesulitan 100',
       subject: 'matematika',
@@ -172,6 +188,7 @@
     },
     {
       name: 'UAS Semester 1 (Bagian A)',
+      createdAt: '2026-12-18',
       icon: '🧮',
       description: 'Bagian A (soal 1–25) Matematika SD Kelas 5',
       subject: 'matematika',
@@ -182,6 +199,7 @@
     },
     {
       name: 'UAS Semester 1 (Bagian B)',
+      createdAt: '2026-12-18',
       icon: '🧮',
       description: 'Bagian B (soal 26–50) Matematika SD Kelas 5',
       subject: 'matematika',
@@ -192,6 +210,7 @@
     },
     {
       name: 'UAS Semester 1 (Bagian C)',
+      createdAt: '2026-12-18',
       icon: '🧮',
       description: 'Bagian C (soal 51–75) Matematika SD Kelas 5',
       subject: 'matematika',
@@ -202,6 +221,7 @@
     },
     {
       name: 'UAS Semester 1 (Bagian D)',
+      createdAt: '2026-12-18',
       icon: '🧮',
       description: 'Bagian D (soal 76–100) Matematika SD Kelas 5',
       subject: 'matematika',
@@ -212,6 +232,7 @@
     },
     {
       name: 'UAS Semester 1 Paket 2 (Bagian A)',
+      createdAt: '2026-12-18',
       icon: '🧮',
       description: 'Bagian A (pilihan ganda) Matematika SD Kelas 5',
       subject: 'matematika',
@@ -222,6 +243,7 @@
     },
     {
       name: 'UAS Semester 1 Paket 2 (Bagian B)',
+      createdAt: '2026-12-18',
       icon: '🧮',
       description: 'Bagian B (pilihan ganda, isian & uraian) Matematika SD Kelas 5',
       subject: 'matematika',
@@ -232,6 +254,7 @@
     },
     {
       name: 'UAS Semester 2 (Bagian A)',
+      createdAt: '2026-12-25',
       icon: '🗣️',
       description: '14 soal orisinal Bahasa Inggris SD Kelas 5',
       subject: 'inggris',
@@ -242,6 +265,7 @@
     },
     {
       name: 'UAS Semester 2 (Bagian B)',
+      createdAt: '2026-12-25',
       icon: '🗣️',
       description: '13 soal orisinal Bahasa Inggris SD Kelas 5',
       subject: 'inggris',
@@ -252,6 +276,7 @@
     },
     {
       name: 'UAS Semester 2 (Bagian C)',
+      createdAt: '2026-12-25',
       icon: '🗣️',
       description: '13 soal orisinal Bahasa Inggris SD Kelas 5',
       subject: 'inggris',
@@ -262,6 +287,7 @@
     },
     {
       name: 'UAS Semester 1 (Set 1)',
+      createdAt: '2026-12-21',
       icon: '🔬',
       description: 'Set 1 dari 5: 10 soal orisinal IPA SD Kelas 5',
       subject: 'ipa',
@@ -272,6 +298,7 @@
     },
     {
       name: 'UAS Semester 1 (Set 2)',
+      createdAt: '2026-12-21',
       icon: '🔬',
       description: 'Set 2 dari 5: 10 soal orisinal IPA SD Kelas 5',
       subject: 'ipa',
@@ -282,6 +309,7 @@
     },
     {
       name: 'UAS Semester 1 (Set 3)',
+      createdAt: '2026-12-21',
       icon: '🔬',
       description: 'Set 3 dari 5: 10 soal orisinal IPA SD Kelas 5',
       subject: 'ipa',
@@ -292,6 +320,7 @@
     },
     {
       name: 'UAS Semester 1 (Set 4)',
+      createdAt: '2026-12-21',
       icon: '🔬',
       description: 'Set 4 dari 5: 10 soal orisinal IPA SD Kelas 5',
       subject: 'ipa',
@@ -302,6 +331,7 @@
     },
     {
       name: 'UAS Semester 1 (Set 5)',
+      createdAt: '2026-12-21',
       icon: '🔬',
       description: 'Set 5 dari 5: 10 soal orisinal IPA SD Kelas 5',
       subject: 'ipa',
@@ -312,6 +342,7 @@
     },
     {
       name: 'UAS Semester 1',
+      createdAt: '2026-12-18',
       icon: '🔬',
       description: '10 soal IPA SMP Kelas 7 tentang besaran, kalor, termometer, dan reaksi kimia',
       subject: 'ipa',
@@ -322,6 +353,7 @@
     },
     {
       name: 'UAS Semester 1',
+      createdAt: '2026-12-18',
       icon: '🔬',
       description: '20 soal IPA SMP Kelas 8 (Sel, Tubuh Makhluk Hidup, Usaha & Pesawat Sederhana)',
       subject: 'ipa',
@@ -332,6 +364,7 @@
     },
     {
       name: 'UAS Semester 1 (Paket 2)',
+      createdAt: '2026-12-18',
       icon: '🔬',
       description: '20 soal IPA SMP Kelas 8 tentang gaya, Hukum Newton, dan ciri makhluk hidup',
       subject: 'ipa',
@@ -342,6 +375,7 @@
     },
     {
       name: 'UAS Semester 1 (Paket 3)',
+      createdAt: '2026-12-18',
       icon: '🔬',
       description: '30 soal IPA SMP Kelas 8 Semester 1 berstandar nasional, 30% lebih menantang dari standar',
       subject: 'ipa',
@@ -352,6 +386,7 @@
     },
     {
       name: 'UAS Semester 2',
+      createdAt: '2026-12-21',
       icon: '🗣️',
       description: '30 soal Bahasa Inggris SMP Kelas 8 dengan teks bacaan panjang dan tingkat kesulitan 120',
       subject: 'inggris',
@@ -362,6 +397,7 @@
     },
     {
       name: 'TKA-SMP (Bagian A)',
+      createdAt: '2026-12-19',
       icon: '🗣️',
       description: 'Bagian A: soal 1–25 Bahasa Inggris SMP kelas 9 (reading, grammar, vocabulary & text structure)',
       subject: 'inggris',
@@ -372,6 +408,7 @@
     },
     {
       name: 'TKA-SMP (Bagian B)',
+      createdAt: '2026-12-19',
       icon: '🗣️',
       description: 'Bagian B: soal 26–50 Bahasa Inggris SMP kelas 9 (narrative, procedure, cloze & text structure)',
       subject: 'inggris',
@@ -382,6 +419,7 @@
     },
     {
       name: 'UAS Semester 2 (Bagian A)',
+      createdAt: '2026-12-18',
       icon: '🔬',
       description: 'Bagian A: 30 soal IPA SMP Kelas 7 tentang pengukuran, materi, sel, kalor, energi, ekologi, dan antariksa',
       subject: 'ipa',
@@ -392,6 +430,7 @@
     },
     {
       name: 'UAS Semester 2 (Bagian B)',
+      createdAt: '2026-12-18',
       icon: '🔬',
       description: 'Bagian B: 30 soal IPA SMP Kelas 7 tentang cahaya, kalor, gaya, listrik, sel, ekologi, konservasi, dan antariksa',
       subject: 'ipa',
@@ -402,6 +441,7 @@
     },
     {
       name: 'UAS Semester 2 (Paket 2)',
+      createdAt: '2026-12-19',
       icon: '🔬',
       description: '20 soal orisinal pilihan ganda IPA SMP kelas 7 tentang makhluk hidup, taksonomi, Tata Surya, dan fenomena astronomi',
       subject: 'ipa',
@@ -412,6 +452,7 @@
     },
     {
       name: 'Latihan 01 (Bagian A)',
+      createdAt: '2026-12-18',
       icon: '📚',
       description: 'Bagian A: Penalaran, Matematika & IPA persiapan masuk SMA',
       subject: 'semua',
@@ -422,6 +463,7 @@
     },
     {
       name: 'Latihan 01 (Bagian B)',
+      createdAt: '2026-12-18',
       icon: '📚',
       description: 'Bagian B: IPA, IPS, Bahasa Inggris & PAI persiapan masuk SMA',
       subject: 'semua',
@@ -432,6 +474,7 @@
     },
     {
       name: 'Latihan 02',
+      createdAt: '2026-12-29',
       icon: '📚',
       description: '15 soal orisinal besaran, optika, listrik, dan mekanika untuk persiapan masuk SMA',
       subject: 'semua',
@@ -442,6 +485,7 @@
     },
     {
       name: 'Latihan 03',
+      createdAt: '2026-12-29',
       icon: '📚',
       description: '15 soal orisinal ekonomi, kebijakan publik, dan bahasa Indonesia untuk persiapan masuk SMA',
       subject: 'semua',
@@ -452,6 +496,7 @@
     },
     {
       name: 'Latihan 04',
+      createdAt: '2026-12-29',
       icon: '📚',
       description: '15 soal orisinal TPA verbal, kuantitatif, dan penalaran untuk persiapan masuk SMA',
       subject: 'semua',
@@ -462,6 +507,7 @@
     },
     {
       name: 'Latihan 05',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran untuk persiapan masuk SMA',
       subject: 'semua',
@@ -472,6 +518,7 @@
     },
     {
       name: 'Latihan 06a',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -482,6 +529,7 @@
     },
     {
       name: 'Latihan 06b',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -492,6 +540,7 @@
     },
     {
       name: 'Latihan 06c',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -502,6 +551,7 @@
     },
     {
       name: 'Latihan 06d',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -512,6 +562,7 @@
     },
     {
       name: 'Latihan 06e',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -522,6 +573,7 @@
     },
     {
       name: 'Latihan 06f',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -532,6 +584,7 @@
     },
     {
       name: 'Latihan 06g',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -542,6 +595,7 @@
     },
     {
       name: 'Latihan 06h',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -552,6 +606,7 @@
     },
     {
       name: 'Latihan 06i',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -562,6 +617,7 @@
     },
     {
       name: 'Latihan 06j',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -572,6 +628,7 @@
     },
     {
       name: 'Latihan 06k',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -582,6 +639,7 @@
     },
     {
       name: 'Latihan 06l',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -592,6 +650,7 @@
     },
     {
       name: 'Latihan 06m',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -602,6 +661,7 @@
     },
     {
       name: 'Latihan 06n',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -612,6 +672,7 @@
     },
     {
       name: 'Latihan 06o',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -622,6 +683,7 @@
     },
     {
       name: 'Latihan 06p',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -632,6 +694,7 @@
     },
     {
       name: 'Latihan 06q',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -642,6 +705,7 @@
     },
     {
       name: 'Latihan 06r',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -652,6 +716,7 @@
     },
     {
       name: 'Latihan 06s',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -662,6 +727,7 @@
     },
     {
       name: 'Latihan 06t',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -672,6 +738,7 @@
     },
     {
       name: 'Latihan 06u',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -682,6 +749,7 @@
     },
     {
       name: 'Latihan 06v',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -692,6 +760,7 @@
     },
     {
       name: 'Latihan 06w',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -702,6 +771,7 @@
     },
     {
       name: 'Latihan 06x',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -712,6 +782,7 @@
     },
     {
       name: 'Latihan 06y',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -722,6 +793,7 @@
     },
     {
       name: 'Latihan 06z',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -732,6 +804,7 @@
     },
     {
       name: 'Latihan 07a',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -742,6 +815,7 @@
     },
     {
       name: 'Latihan 07b',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -752,6 +826,7 @@
     },
     {
       name: 'Latihan 07c',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -762,6 +837,7 @@
     },
     {
       name: 'Latihan 07d',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -772,6 +848,7 @@
     },
     {
       name: 'Latihan 07e',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -782,6 +859,7 @@
     },
     {
       name: 'Latihan 07f',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -792,6 +870,7 @@
     },
     {
       name: 'Latihan 07g',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -802,6 +881,7 @@
     },
     {
       name: 'Latihan 07h',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -812,6 +892,7 @@
     },
     {
       name: 'Latihan 07i',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -822,6 +903,7 @@
     },
     {
       name: 'Latihan 07j',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -832,6 +914,7 @@
     },
     {
       name: 'Latihan 07k',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -842,6 +925,7 @@
     },
     {
       name: 'Latihan 07l',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -852,6 +936,7 @@
     },
     {
       name: 'Latihan 07m',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -862,6 +947,7 @@
     },
     {
       name: 'Latihan 07n',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -872,6 +958,7 @@
     },
     {
       name: 'Latihan 07o',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -882,6 +969,7 @@
     },
     {
       name: 'Latihan 07p',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -892,6 +980,7 @@
     },
     {
       name: 'Latihan 07q',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -902,6 +991,7 @@
     },
     {
       name: 'Latihan 07r',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -912,6 +1002,7 @@
     },
     {
       name: 'Latihan 07s',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -922,6 +1013,7 @@
     },
     {
       name: 'Latihan 07t',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -932,6 +1024,7 @@
     },
     {
       name: 'Latihan 07u',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -942,6 +1035,7 @@
     },
     {
       name: 'Latihan 07v',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -952,6 +1046,7 @@
     },
     {
       name: 'Latihan 07w',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -962,6 +1057,7 @@
     },
     {
       name: 'Latihan 07x',
+      createdAt: '2027-01-01',
       icon: '📚',
       description: '20 soal orisinal TPA antonim, analogi, kuantitatif, dan penalaran tingkat kesulitan 120',
       subject: 'semua',
@@ -971,7 +1067,41 @@
       questionCount: 20
     },
     {
+      name: 'Unggulan 01 (Bagian A)',
+      createdAt: '2027-01-02',
+      icon: '🧮',
+      description: '15 soal orisinal Matematika seleksi masuk SMA unggulan tingkat kesulitan 120',
+      subject: 'matematika',
+      href: 'masuk-sma/matematika/unggulan-01a.html',
+      difficulty: 120,
+      level: 'masuk-sma',
+      questionCount: 15
+    },
+    {
+      name: 'Unggulan 01 (Bagian B)',
+      createdAt: '2027-01-02',
+      icon: '🧮',
+      description: '15 soal orisinal Matematika seleksi masuk SMA unggulan tingkat kesulitan 120',
+      subject: 'matematika',
+      href: 'masuk-sma/matematika/unggulan-01b.html',
+      difficulty: 120,
+      level: 'masuk-sma',
+      questionCount: 15
+    },
+    {
+      name: 'Unggulan 01 (Bagian C)',
+      createdAt: '2027-01-02',
+      icon: '🧮',
+      description: '10 soal orisinal Matematika seleksi masuk SMA unggulan tingkat kesulitan 120',
+      subject: 'matematika',
+      href: 'masuk-sma/matematika/unggulan-01c.html',
+      difficulty: 120,
+      level: 'masuk-sma',
+      questionCount: 10
+    },
+    {
       name: 'Latihan 02 (Bagian A)',
+      createdAt: '2026-12-18',
       icon: '🧠',
       description: 'Bagian A: Numerasi, matematika, dan logika masuk SMA',
       subject: 'penalaran',
@@ -982,6 +1112,7 @@
     },
     {
       name: 'Latihan 02 (Bagian B)',
+      createdAt: '2026-12-18',
       icon: '🧠',
       description: 'Bagian B: Numerasi, matematika, dan logika masuk SMA',
       subject: 'penalaran',
