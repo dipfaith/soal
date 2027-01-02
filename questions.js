@@ -1067,6 +1067,94 @@
       questionCount: 20
     },
     {
+      name: 'Unggulan 02 (Bagian A)',
+      createdAt: '2027-01-02',
+      icon: '📖',
+      description: '15 soal orisinal Bahasa Indonesia seleksi masuk SMA unggulan tingkat kesulitan 120',
+      subject: 'indonesia',
+      href: 'masuk-sma/indonesia/unggulan-02a.html',
+      difficulty: 120,
+      level: 'masuk-sma',
+      questionCount: 15
+    },
+    {
+      name: 'Unggulan 02 (Bagian B)',
+      createdAt: '2027-01-02',
+      icon: '📖',
+      description: '15 soal orisinal Bahasa Indonesia seleksi masuk SMA unggulan tingkat kesulitan 120',
+      subject: 'indonesia',
+      href: 'masuk-sma/indonesia/unggulan-02b.html',
+      difficulty: 120,
+      level: 'masuk-sma',
+      questionCount: 15
+    },
+    {
+      name: 'Unggulan 02 (Bagian C)',
+      createdAt: '2027-01-02',
+      icon: '📖',
+      description: '15 soal orisinal Bahasa Indonesia seleksi masuk SMA unggulan tingkat kesulitan 120',
+      subject: 'indonesia',
+      href: 'masuk-sma/indonesia/unggulan-02c.html',
+      difficulty: 120,
+      level: 'masuk-sma',
+      questionCount: 15
+    },
+    {
+      name: 'Unggulan 02 (Bagian D)',
+      createdAt: '2027-01-02',
+      icon: '📖',
+      description: '5 soal orisinal Bahasa Indonesia seleksi masuk SMA unggulan tingkat kesulitan 120',
+      subject: 'indonesia',
+      href: 'masuk-sma/indonesia/unggulan-02d.html',
+      difficulty: 120,
+      level: 'masuk-sma',
+      questionCount: 5
+    },
+    {
+      name: 'Unggulan 01 (Bagian A)',
+      createdAt: '2027-01-02',
+      icon: '📖',
+      description: '15 soal orisinal Bahasa Indonesia seleksi masuk SMA unggulan tingkat kesulitan 120',
+      subject: 'indonesia',
+      href: 'masuk-sma/indonesia/unggulan-01a.html',
+      difficulty: 120,
+      level: 'masuk-sma',
+      questionCount: 15
+    },
+    {
+      name: 'Unggulan 01 (Bagian B)',
+      createdAt: '2027-01-02',
+      icon: '📖',
+      description: '15 soal orisinal Bahasa Indonesia seleksi masuk SMA unggulan tingkat kesulitan 120',
+      subject: 'indonesia',
+      href: 'masuk-sma/indonesia/unggulan-01b.html',
+      difficulty: 120,
+      level: 'masuk-sma',
+      questionCount: 15
+    },
+    {
+      name: 'Unggulan 01 (Bagian C)',
+      createdAt: '2027-01-02',
+      icon: '📖',
+      description: '15 soal orisinal Bahasa Indonesia seleksi masuk SMA unggulan tingkat kesulitan 120',
+      subject: 'indonesia',
+      href: 'masuk-sma/indonesia/unggulan-01c.html',
+      difficulty: 120,
+      level: 'masuk-sma',
+      questionCount: 15
+    },
+    {
+      name: 'Unggulan 01 (Bagian D)',
+      createdAt: '2027-01-02',
+      icon: '📖',
+      description: '15 soal orisinal Bahasa Indonesia seleksi masuk SMA unggulan tingkat kesulitan 120',
+      subject: 'indonesia',
+      href: 'masuk-sma/indonesia/unggulan-01d.html',
+      difficulty: 120,
+      level: 'masuk-sma',
+      questionCount: 15
+    },
+    {
       name: 'Unggulan 01 (Bagian A)',
       createdAt: '2027-01-02',
       icon: '🧮',

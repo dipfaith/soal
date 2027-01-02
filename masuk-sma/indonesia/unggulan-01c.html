@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Latihan Bahasa Indonesia seleksi masuk SMA unggulan.">
+  <title>Latihan Tes Masuk SMA — unggulan-01c</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body class="sma-quiz">
+  <main class="page page--sma">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero">
+      <div class="hero-topline"><div class="eyebrow">Masuk SMA • Bahasa Indonesia • unggulan-01c</div><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div>
+      <h1>Latihan Bahasa Indonesia Masuk SMA Unggulan — Unggulan 01 (Bagian C)</h1>
+      <p class="intro">Paket orisinal berisi 15 soal pilihan ganda dari kompetensi Bahasa Indonesia seleksi masuk SMA unggulan.</p>
+      <div class="chips"><span class="chip">Membaca</span><span class="chip">Tata Bahasa</span><span class="chip">Kebahasaan</span><span class="chip">Sastra</span></div>
+      <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban untuk setiap soal, lalu tekan <strong>Periksa Jawaban</strong>.</p>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>15 soal &middot; Pilih satu jawaban tiap nomor</p></div>
+      <div id="questions"></div>
+      <div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><p>Kerjakan dengan teliti, lalu gunakan pembahasan untuk memeriksa cara berpikirmu.</p><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [{"subject":"Bahasa Indonesia · Daftar Pustaka","prompt":"Penulisan daftar pustaka yang tepat untuk buku 'Anak Perawan di Sarang Penyamun' adalah...","options":["Alisyahbana, Sutan Takdir. 1992. Anak Perawan di Sarang Penyamun. Jakarta: Dian Rakyat.","Sutan Takdir Alisyahbana. 1992. Anak Perawan di Sarang Penyamun.","Alisyahbana. Sutan Takdir. Jakarta. 1992.","Sutan Takdir, Alisyahbana. Anak Perawan di Sarang Penyamun."],"answer":0,"explanation":"Urutan nama belakang, koma, nama depan, tahun, judul, kota, penerbit.","check":"Periksa urutan unsur daftar pustaka."},{"subject":"Bahasa Indonesia · Ejaan","prompt":"Penulisan 'di rumah sakit' yang tepat adalah...","options":["dirumah sakit","di rumah sakit","di rumahsakit","dirumahsakit"],"answer":1,"explanation":"Di sebagai kata depan ditulis terpisah.","check":"Bedakan di sebagai awalan dan kata depan."},{"subject":"Bahasa Indonesia · Kalimat Efektif","prompt":"Kalimat efektif yang paling tepat adalah...","options":["Para siswa-siswa sedang mengerjakan tugas.","Siswa sedang mengerjakan tugas.","Siswa-siswa sedang mengerjakan tugas-tugas.","Para siswa-siswa sedang mengerjakan tugas-tugas."],"answer":1,"explanation":"Kalimat ini tidak redundan dan memiliki subjek-predikat jelas.","check":"Hilangkan pengulangan yang tidak perlu."},{"subject":"Bahasa Indonesia · Hubungan Paragraf","prompt":"Paragraf yang menunjukkan hubungan sebab-akibat ditandai...","options":["karena, sehingga","jika, apabila","dan, atau","tetapi, namun"],"answer":0,"explanation":"Karena dan sehingga menunjukkan sebab dan akibat.","check":"Cari konjungsi hubungan sebab-akibat."},{"subject":"Bahasa Indonesia · Kata Kerja","prompt":"Kata berimbuhan yang tergolong kata kerja terdapat pada...","options":["Ibu membelikan adik baju.","Gambar itu telah diwarnai.","Buku itu sangat menarik.","Rumah itu besar."],"answer":0,"explanation":"Membelikan merupakan kata kerja berimbuhan.","check":"Cari kata yang menyatakan tindakan."},{"subject":"Bahasa Indonesia · Imbuhan Ber","prompt":"Imbuhan ber- pada 'bercermin' mempunyai makna...","options":["memakai","melakukan untuk diri sendiri","menjadi","memiliki"],"answer":1,"explanation":"Bercermin berarti melakukan kegiatan mencerminkan diri sendiri.","check":"Bandingkan makna ber- pada berdandan."},{"subject":"Bahasa Indonesia · Hipernim","prompt":"Hipernim dari ayam dan itik adalah...","options":["unggas","hewan","burung","ternak"],"answer":0,"explanation":"Unggas mencakup ayam dan itik.","check":"Cari kata umum yang mencakup keduanya."},{"subject":"Bahasa Indonesia · Homonim","prompt":"Kalimat yang memuat homonim adalah...","options":["Perawat itu belum bisa mengeluarkan bisa ular.","Ia membeli buku baru.","Matahari bersinar terang.","Anak itu rajin belajar."],"answer":0,"explanation":"Bisa berarti dapat dan racun ular.","check":"Cari kata sama tulisan/ucapan dengan makna berbeda."},{"subject":"Bahasa Indonesia · Konotasi","prompt":"Kalimat yang menggunakan kata berkonotasi adalah...","options":["Upah buruh masih sangat rendah.","Buruh bekerja di pabrik.","Jumlah buruh 200 orang.","Buruh pulang pukul 17.00."],"answer":0,"explanation":"Buruh memiliki konotasi sosial yang lebih rendah daripada karyawan.","check":"Cari kata dengan nilai rasa."},{"subject":"Bahasa Indonesia · Imbuhan Asing","prompt":"Imbuhan asing yang berarti paham adalah...","options":["-is","-isme","-isasi","-wan"],"answer":1,"explanation":"-isme menunjukkan paham atau aliran.","check":"Cocokkan makna imbuhan."},{"subject":"Bahasa Indonesia · Ameliorasi","prompt":"Contoh ameliorasi adalah perubahan kata...","options":["bini menjadi istri","buruk menjadi jelek","besar menjadi tinggi","jalan menjadi lorong"],"answer":0,"explanation":"Istri dianggap lebih halus daripada bini.","check":"Cari makna baru yang lebih baik."},{"subject":"Bahasa Indonesia · Sinestesia","prompt":"Contoh sinestesia adalah...","options":["suara lembut","warna panas","kata kasar","jalan panjang"],"answer":1,"explanation":"Warna panas memindahkan rasa panas dari indera peraba ke penglihatan.","check":"Cari pertukaran dua indera."},{"subject":"Bahasa Indonesia · Istilah Baku","prompt":"Bentuk baku yang tepat adalah...","options":["merubah","mengubah","dirubah","merobah"],"answer":1,"explanation":"Mengubah adalah bentuk baku.","check":"Periksa bentuk baku dalam KBBI."},{"subject":"Bahasa Indonesia · Silogisme","prompt":"Premis umum semua siswa rajin; premis khusus Rani siswa; kesimpulan yang tepat adalah...","options":["Rani rajin","Rani bukan siswa","Semua Rani rajin","Rani tidak rajin"],"answer":0,"explanation":"Silogisme: semua siswa rajin, Rani siswa, maka Rani rajin.","check":"Tarik kesimpulan dari premis umum dan khusus."},{"subject":"Bahasa Indonesia · Kalimat Majemuk Bertingkat","prompt":"Kalimat majemuk bertingkat ditandai konjungsi...","options":["sejak","dan","atau","tetapi"],"answer":0,"explanation":"Sejak memperkenalkan anak kalimat waktu.","check":"Cari konjungsi yang membentuk induk-anak kalimat."}];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>

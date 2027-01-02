@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Latihan Bahasa Indonesia seleksi masuk SMA unggulan.">
+  <title>Latihan Tes Masuk SMA — unggulan-01d</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body class="sma-quiz">
+  <main class="page page--sma">
+    <nav aria-label="Navigasi halaman"><a href="../../index.html">← Kembali ke halaman utama</a></nav>
+    <header class="hero">
+      <div class="hero-topline"><div class="eyebrow">Masuk SMA • Bahasa Indonesia • unggulan-01d</div><div class="quiz-timer" aria-label="Waktu pengerjaan">⏱ <span id="quiz-timer">00:00</span></div></div>
+      <h1>Latihan Bahasa Indonesia Masuk SMA Unggulan — Unggulan 01 (Bagian D)</h1>
+      <p class="intro">Paket orisinal berisi 15 soal pilihan ganda dari kompetensi Bahasa Indonesia seleksi masuk SMA unggulan.</p>
+      <div class="chips"><span class="chip">Membaca</span><span class="chip">Tata Bahasa</span><span class="chip">Kebahasaan</span><span class="chip">Sastra</span></div>
+      <p class="instructions"><strong>Petunjuk:</strong> Pilih satu jawaban untuk setiap soal, lalu tekan <strong>Periksa Jawaban</strong>.</p>
+    </header>
+    <form id="quiz" novalidate>
+      <div class="section-heading"><h2>Soal latihan</h2><p>15 soal &middot; Pilih satu jawaban tiap nomor</p></div>
+      <div id="questions"></div>
+      <div class="actions"><button id="submit-button" class="primary" type="submit">Periksa Jawaban</button><button id="reset-quiz-btn" class="secondary" type="button" hidden>Ulangi Latihan</button><span id="notice" class="notice" role="status" aria-live="polite"></span></div>
+    </form>
+    <section id="results" class="results card" aria-live="polite" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Hasil latihan</h2><div class="score-row"><div id="score" class="score"></div><div id="score-note" class="score-note"></div></div>
+      <p class="score-time">Waktu pengerjaan: <strong id="result-time">00:00</strong></p><h3 class="review-title">Evaluasi setiap soal</h3><div id="reviews"></div>
+    </section>
+    <footer><p>Kerjakan dengan teliti, lalu gunakan pembahasan untuk memeriksa cara berpikirmu.</p><a href="../../index.html">Kembali ke halaman utama</a></footer>
+  </main>
+  <script src="../../assets/quiz.js"></script>
+  <script>
+    'use strict';
+    const questions = [{"subject":"Bahasa Indonesia · Keterangan","prompt":"Kata 'dengan' pada 'memetik buah dengan tongkat' menyatakan...","options":["alat","cara","kesertaan","waktu"],"answer":0,"explanation":"Tongkat adalah alat untuk memetik.","check":"Tentukan makna keterangan."},{"subject":"Bahasa Indonesia · Kata Kajian","prompt":"Contoh kata kajian adalah...","options":["kriminalitas","jalan","rumah","makan"],"answer":0,"explanation":"Kriminalitas lebih teknis dan tidak selalu populer.","check":"Cari kata teknis atau ilmiah."},{"subject":"Bahasa Indonesia · Peribahasa","prompt":"Peribahasa yang berarti hidup segan mati tak mau adalah...","options":["seperti lampu kekurangan minyak","bagai air di daun talas","bagai pinang dibelah dua","bagai kacang lupa kulit"],"answer":0,"explanation":"Peribahasa itu menggambarkan hidup tanpa daya dan mati pun tidak mau.","check":"Cocokkan makna peribahasa."},{"subject":"Bahasa Indonesia · Kata Ulang","prompt":"Kata ulang 'tolong-menolong' menyatakan...","options":["saling","berulang","menyerupai","jumlah"],"answer":0,"explanation":"Tolong-menolong menyatakan kegiatan saling menolong.","check":"Tentukan makna kata ulang."},{"subject":"Bahasa Indonesia · Partikel","prompt":"Penulisan partikel -pun yang benar adalah...","options":["Kapal-kapal yang besar pun dapat berlayar.","Kapal-kapal yang besarpun dapat berlayar.","Kapal-kapal yang besar-pun dapat berlayar.","Kapal-kapal yang besar pun dapat berlayar."],"answer":3,"explanation":"Pun ditulis terpisah, kecuali kata padu tertentu.","check":"Periksa aturan penulisan partikel."},{"subject":"Bahasa Indonesia · Kalimat Langsung","prompt":"Penulisan kalimat langsung yang tepat adalah...","options":["Silakan masuk, Budi kata Bu Nita.","Silakan masuk, Budi! kata Bu Nita.","\"Silakan masuk, Budi!\" kata Bu Nita.","\"Silakan masuk, Budi!\" Kata Bu Nita."],"answer":2,"explanation":"Kalimat langsung diapit tanda petik dan diikuti kata pengiring.","check":"Periksa tanda petik dan kapitalisasi."},{"subject":"Bahasa Indonesia · Ironi","prompt":"Kalimat yang menggunakan ironi adalah...","options":["Tulisanmu sangat rapi dan mudah dibaca.","Tulisanmu terlalu bagus sampai-sampai tak bisa dibaca.","Tulisanmu bagus sekali.","Tulisanmu perlu diperbaiki."],"answer":1,"explanation":"Kalimat menyatakan kebalikan untuk menyindir.","check":"Cari penyataan yang bermaksud sebaliknya."},{"subject":"Bahasa Indonesia · Imbuhan Me-Nasal","prompt":"Bentuk imbuhan me- nasal yang tepat adalah...","options":["mengecat","mencat","mengcat","mencat"],"answer":0,"explanation":"Mengecat terbentuk dari me- + cat karena cat satu suku kata.","check":"Periksa perubahan me- dengan bentuk dasar."},{"subject":"Bahasa Indonesia · Kata Depan","prompt":"Penulisan kata depan yang tepat adalah...","options":["dirumah sakit","di rumah sakit","ketempat belajar","keseolah"],"answer":1,"explanation":"Di sebagai kata depan ditulis terpisah.","check":"Bedakan kata depan dan awalan."},{"subject":"Bahasa Indonesia · Citraan","prompt":"Kata 'berbau' pada puisi menggambarkan citraan...","options":["penglihatan","pendengaran","penciuman","perabaan"],"answer":2,"explanation":"Berbau berkaitan dengan indera penciuman.","check":"Cocokkan kata dengan indera."},{"subject":"Bahasa Indonesia · Pantun","prompt":"Pantun yang tepat memiliki rima...","options":["a-b-a-b","a-a-a-a","a-b-b-a","b-a-a-b"],"answer":0,"explanation":"Pantun empat baris berima a-b-a-b.","check":"Periksa pola rima baris 1-4."},{"subject":"Bahasa Indonesia · Konflik","prompt":"Konflik dalam kutipan novel tentang pendapat Yusuf dan pengalaman pada Liam Min adalah...","options":["konflik ide","konflik fisik","konflik sosial","konflik lingkungan"],"answer":0,"explanation":"Pertentangan pendapat merupakan konflik ide.","check":"Cari jenis pertentangan."},{"subject":"Bahasa Indonesia · Sudut Pandang","prompt":"Sudut pandang orang pertama pelaku utama ditandai kata...","options":["dia","mereka","aku","ia"],"answer":2,"explanation":"Aku menunjukkan narator sebagai pelaku utama.","check":"Cari kata ganti orang pertama."},{"subject":"Bahasa Indonesia · Isi Pokok Puisi","prompt":"Isi pokok puisi tentang anak yang sukses tetap membutuhkan kasih sayang adalah...","options":["kesuksesan menghapus kasih sayang","anak tetap membutuhkan kasih sayang","kasih sayang hanya untuk anak kecil","anak sukses tidak perlu keluarga"],"answer":1,"explanation":"Isi pokok menekankan kebutuhan kasih sayang meski sukses.","check":"Ringkas gagasan utama puisi."},{"subject":"Bahasa Indonesia · Watak","prompt":"Watak tokoh yang tidak mudah menyerah dan tegas disebut...","options":["keras","pemalu","pendiam","sabar"],"answer":0,"explanation":"Keras dapat berarti teguh dan tidak mudah menyerah.","check":"Cocokkan sifat dengan tindakan tokoh."}];
+    SOAL_QUIZ.init({ questions: questions });
+  </script>
+</body>
+</html>
